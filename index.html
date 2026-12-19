@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Star Tutorial Quiz — Mobile View</title>
+<style>
+  :root {
+    --bg: #040b24;
+    --card: #0c1b4d;
+    --card-2: #122666;
+    --blue: #00d2ff;
+    --blue-2: #1d4ed8;
+    --gold: #facc15;
+    --amber: #f59e0b;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: #3b82f6;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Nirmala UI, Noto Sans Oriya, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: radial-gradient(circle at 50% 0%, #1e40af, var(--bg) 70%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: linear-gradient(90deg, #06133a, #1d1459);
+    border-bottom: 2px solid var(--gold);
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .brand { font-size: 1.02rem; font-weight: 900; color: var(--gold); }
+  .brand-sub { font-size: 0.74rem; color: #e2e8f0; margin-top: 2px; }
+  .top-badge {
+    background: rgba(250, 204, 21, 0.16); border: 1px solid var(--gold);
+    color: var(--gold); font-size: 0.72rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+  }
+
+  .capsules {
+    position: sticky; top: 56px; z-index: 39;
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px;
+    background: #040b24; border-bottom: 1px solid #2563eb; scrollbar-width: none;
+  }
+  .capsules::-webkit-scrollbar { display: none; }
+  .cap {
+    flex-shrink: 0; padding: 8px 14px; border-radius: 999px;
+    background: var(--card-2); border: 1.5px solid #3b82f6; color: #e2e8f0;
+    font-size: 0.85rem; font-weight: 800; cursor: pointer;
+  }
+  .cap.active {
+    background: linear-gradient(90deg, var(--gold), var(--amber));
+    color: #071029; border-color: #fff; box-shadow: 0 0 14px rgba(250,204,21,0.55);
+  }
+
+  .wrap { padding: 12px; max-width: 760px; margin: 0 auto; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .card-title { font-size: 1rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+  label { display: block; font-size: 0.78rem; color: var(--muted); margin: 7px 0 3px; font-weight: 700; }
+  input, select, textarea {
+    width: 100%; padding: 10px 11px; border-radius: 10px;
+    border: 1.5px solid #3b82f6; background: #14286b; color: #fff; font-size: 0.92rem;
+  }
+  textarea { min-height: 74px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .btn {
+    width: 100%; padding: 11px 14px; border-radius: 12px; border: none;
+    font-size: 0.92rem; font-weight: 900; cursor: pointer; margin-top: 10px;
+  }
+  .btn-gold { background: linear-gradient(180deg, #fde047, #d97706); color: #090d16; }
+  .btn-ok { background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; }
+  .btn-bad { background: linear-gradient(180deg, #f87171, #b91c1c); color: #fff; }
+  .btn-blue { background: linear-gradient(180deg, #38bdf8, #1d4ed8); color: #fff; }
+  .btn-ghost { background: #16265c; border: 1.5px solid #4c6fd8; color: #e2e8f0; }
+  .btn-sm { padding: 7px 12px; width: auto; margin-top: 0; font-size: 0.82rem; border-radius: 999px; }
+
+  .item-card {
+    background: var(--card-2); border: 1.5px solid #3b82f6;
+    border-radius: 12px; padding: 12px; margin-bottom: 10px;
+  }
+  .meta-badge {
+    display: inline-block; background: #071233; color: var(--blue);
+    font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .q-chk-row { display: flex; gap: 10px; align-items: flex-start; }
+  .q-chk-row input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+
+  .act-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .act-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
+    cursor: pointer; border: 1.5px solid #475569; background: #0f172a; color: #cbd5e1;
+  }
+  .act-pill input { width: auto; margin: 0; }
+  .act-pill.verify-on { border-color: var(--ok); background: rgba(34,197,94,0.22); color: #bbf7d0; }
+  .act-pill.delete-on { border-color: var(--bad); background: rgba(239,68,68,0.22); color: #fecaca; }
+
+  .summary-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.78rem; font-weight: 800; }
+  .sum-pill { padding: 4px 10px; border-radius: 999px; background: #0a1433; border: 1px solid #3b82f6; }
+
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .mark-chip {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--gold);
+    background: var(--card-2); color: var(--gold); font-weight: 800; cursor: pointer;
+  }
+  .mark-chip.active { background: var(--gold); color: #05091a; }
+
+  /* SOLID OPAQUE DARK ROYAL BLUE ARENA */
+  #arenaOverlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background-color: #040b24;
+    background-image: radial-gradient(circle at 50% 25%, #0c1f5c, #040b24 72%);
+    flex-direction: column; justify-content: space-between; padding: 10px 12px; overflow-y: auto;
+  }
+  #arenaOverlay.show { display: flex; }
+
+  .ribbon-head {
+    position: relative; text-align: center;
+    background: linear-gradient(180deg, #ef4444, #b91c1c 68%, #7f1d1d);
+    border: 3px solid var(--gold); border-radius: 26px 26px 14px 14px;
+    padding: 8px 12px 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+  }
+  .arena-school { font-size: 1.05rem; font-weight: 900; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.65); line-height: 1.15; }
+  .arena-sub-tag { font-size: 1.22rem; font-weight: 900; color: var(--gold); text-shadow: 0 2px 6px rgba(0,0,0,0.75); line-height: 1.1; }
+  .arena-phones {
+    display: inline-block; margin-top: 4px; padding: 3px 14px; border-radius: 999px;
+    background: linear-gradient(180deg, #fef08a, #f59e0b); color: #0f172a;
+    border: 2px solid #92400e; font-size: 0.84rem; font-weight: 900;
+  }
+
+  .cam-stage {
+    position: relative; display: flex; flex-direction: column; align-items: center; margin: 10px 0 4px;
+  }
+  .cam-ring {
+    width: 260px; height: 260px; border-radius: 50%; padding: 6px;
+    background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a);
+    box-shadow: 0 0 0 3px #78350f, 0 0 28px rgba(250,204,21,0.85);
+    display: flex; align-items: center; justify-content: center; transition: 0.2s ease;
+  }
+  .cam-ring.playing { width: 285px; height: 285px; }
+  .cam-box {
+    width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+    background: #050d26; position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .cam-circle { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .cam-photo { width: 100%; height: 100%; object-fit: cover; display: none; }
+  .cam-status {
+    position: absolute; inset: 0; display: none; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 14px; font-size: 0.78rem; line-height: 1.35; color: #fde68a; background: #07112e;
+  }
+  .arena-player {
+    margin-top: -12px; z-index: 3; padding: 5px 18px; border-radius: 999px;
+    background: linear-gradient(180deg, #9333ea, #4c1d95);
+    border: 2.5px solid var(--gold); color: #fff; font-size: 0.92rem; font-weight: 900;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  }
+  .cam-btns { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+
+  #arenaPlayArea { display: none; }
+  #arenaPlayArea.show { display: block; }
+
+  .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 6px 0 8px; }
+  .pill-timer {
+    background: linear-gradient(180deg, #fef08a, #d97706); border: 2.5px solid #fff;
+    padding: 6px 8px; border-radius: 999px; font-weight: 900; font-size: 0.96rem; color: #090d16; text-align: center;
+  }
+  .pill-timer.warn { background: linear-gradient(180deg, #fde047, #ca8a04); }
+  .pill-timer.crit { background: linear-gradient(180deg, #ef4444, #991b1b); color: #fff; }
+  .pill-prog {
+    background: linear-gradient(180deg, #1d4ed8, #0f172a); border: 2.5px solid var(--gold);
+    padding: 6px 8px; border-radius: 999px; font-weight: 900; color: #fff; text-align: center;
+  }
+  .pill-score {
+    background: linear-gradient(180deg, #fef08a, #d97706); border: 2.5px solid #fff;
+    padding: 6px 8px; border-radius: 999px; font-weight: 900; color: #090d16; text-align: center;
+  }
+
+  .arena-q {
+    background: linear-gradient(180deg, #172554, #071133);
+    border: 2.5px solid var(--gold); border-radius: 999px; padding: 10px 16px;
+    font-size: clamp(0.88rem, 3.6vw, 1.06rem); font-weight: 800; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; text-align: center;
+  }
+  .arena-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .a-opt {
+    padding: 10px 12px; border-radius: 999px; border: 2.5px solid var(--gold);
+    background: linear-gradient(180deg, #2563eb, #1e3a8a); color: #fff;
+    font-size: clamp(0.76rem, 3.1vw, 0.94rem); font-weight: 800; text-align: left;
+    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .a-opt .opt-key { font-size: 0.9em; margin-right: 3px; color: var(--gold); }
+  .a-opt.selected { outline: 3px solid #fff; background: linear-gradient(180deg, #f59e0b, #92400e); }
+  .a-opt.correct { background: linear-gradient(180deg, #22c55e, #15803d) !important; border-color: #fef08a !important; }
+  .a-opt.wrong { background: linear-gradient(180deg, #ef4444, #991b1b) !important; border-color: #fecaca !important; }
+
+  #arenaResultCard {
+    display: none; background: linear-gradient(180deg, #172554, #091336);
+    border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px;
+    text-align: center; margin: 8px 0; box-shadow: 0 0 28px rgba(250,204,21,0.45);
+  }
+  #arenaResultCard.show { display: block; }
+  .res-name { font-size: 1.25rem; font-weight: 900; color: #fff; }
+  .res-score-box {
+    margin: 12px auto; padding: 12px 18px; border-radius: 16px;
+    background: linear-gradient(90deg, #facc15, #f59e0b); color: #090d16;
+    font-size: 1.8rem; font-weight: 900; display: inline-block;
+  }
+  .res-pct { font-size: 1.15rem; font-weight: 900; color: #4ade80; margin-top: 6px; }
+
+  .arena-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
+
+  /* PRINT AREA */
+  #printArea { display: none; }
+  @media print {
+    html, body {
+      width: 100% !important; height: auto !important; overflow: visible !important;
+      background: #fff !important; padding: 0 !important; margin: 0 !important;
+    }
+    .topbar, .capsules, .wrap, #arenaOverlay { display: none !important; }
+    #printArea { display: block !important; width: 100% !important; color: #000 !important; background: #fff !important; }
+    .two-up-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; width: 100%; }
+    .a5-sheet {
+      border: 1.5px solid #000; padding: 6px 8px; min-height: 198mm;
+      display: flex; flex-direction: column; justify-content: space-between;
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .a5-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
+    .a5-school { font-size: 14px; font-weight: 900; text-transform: uppercase; line-height: 1.2; }
+    .a5-exam { font-size: 11.5px; font-weight: 800; line-height: 1.2; }
+    .a5-meta { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; margin-top: 3px; }
+    .a5-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .a5-q { font-size: 10.2px; line-height: 1.32; margin-bottom: 2px; }
+    .a5-opts { font-size: 9.4px; line-height: 1.22; padding-left: 10px; }
+    .learn-a4-sheet { border: 1.5px solid #000; padding: 8px 10px; background: #fff; color: #000; }
+    .learn-a4-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 8px; }
+    .learn-a4-title { font-size: 16px; font-weight: 900; }
+    .qa-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .qa-table th, .qa-table td { border: 1px solid #333; padding: 5px 7px; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="brand">🏆 STAR TUTORIAL QUIZ</div>
+    <div class="brand-sub">📞 9040004567 | 9040022883</div>
+  </div>
+  <div class="top-badge">MOBILE VIEW</div>
+</div>
+
+<!-- EXACT CAPSULE ORDER -->
+<div class="capsules">
+  <button class="cap active" data-tab="tQuiz" onclick="openTab('tQuiz', this)">🎮 Quiz</button>
+  <button class="cap" data-tab="tLearn" onclick="openTab('tLearn', this)">📚 Learn</button>
+  <button class="cap" data-tab="tDaily" onclick="openTab('tDaily', this)">📅 Daily Exam</button>
+  <button class="cap" data-tab="tAddQ" onclick="openTab('tAddQ', this)">➕ Add Question</button>
+  <button class="cap" data-tab="tCreateQ" onclick="openTab('tCreateQ', this)">🖨️ Create Question</button>
+  <button class="cap" data-tab="tWinners" onclick="openTab('tWinners', this)">🏅 Winners</button>
+  <button class="cap" data-tab="tAddGift" onclick="openTab('tAddGift', this)">🎁 Add Gift</button>
+  <button class="cap" data-tab="tVerifyGift" onclick="openTab('tVerifyGift', this)">🛡️ Verify Gift</button>
+  <button class="cap" data-tab="tVerifyQ" onclick="openTab('tVerifyQ', this)">✅ Verify Question</button>
+</div>
+
+<div class="wrap">
+  <!-- 1. QUIZ -->
+  <div id="tQuiz" class="tab-pane active">
+    <div class="card">
+      <div class="card-title">🎮 Quiz Mode (15s Timer • No Record Saved)</div>
+      <div class="row2">
+        <button class="btn btn-blue" onclick="setQuizMode('single')">👤 Single Person</button>
+        <button class="btn btn-gold" onclick="setQuizMode('dual')">👥 Dual Person</button>
+      </div>
+      <div class="row2" style="margin-top:6px;">
+        <div>
+          <label>School</label>
+          <select id="qzSchool" onchange="syncClassDropdown('qzSchool','qzClass'); refreshTopics('qz');">
+            <option value="SSVM">Saraswati Sishu Vidya Mandir</option>
+            <option value="Xavier">St. Xavier's International Play School</option>
+            <option value="Star Tutorial">Star Tutorial</option>
+          </select>
+        </div>
+        <div><label>Class</label><select id="qzClass" onchange="refreshTopics('qz')"></select></div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Subject</label>
+          <select id="qzSubject" onchange="refreshTopics('qz')">
+            <option value="All">All Subjects</option>
+            <option>MIL</option><option>Math</option><option>English</option>
+            <option>Science</option><option>History</option><option>Geography</option>
+            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
+          </select>
+        </div>
+        <div><label>Topic</label><select id="qzTopic"><option value="All">All Topics</option></select></div>
+      </div>
+      <label>Marks / Total Questions</label>
+      <div class="chip-row">
+        <button class="mark-chip active" onclick="setQuizMarks(10, this)">10</button>
+        <button class="mark-chip" onclick="setQuizMarks(15, this)">15</button>
+        <button class="mark-chip" onclick="setQuizMarks(20, this)">20</button>
+        <button class="mark-chip" onclick="setQuizMarks(25, this)">25</button>
+      </div>
+      <input id="qzMarks" type="number" value="10" min="1" max="100" />
+      <div id="qzSingleFields"><label>Student Name</label><input id="qzP1Name" placeholder="ପିଲାର ନାଁ" /></div>
+      <div id="qzDualFields" style="display:none;">
+        <div class="row2">
+          <div><label>Player 1</label><input id="qzD1Name" /></div>
+          <div><label>Player 2</label><input id="qzD2Name" /></div>
+        </div>
+      </div>
+      <button class="btn btn-ok" onclick="openQuizSetup()">▶ Setup Camera & Quiz</button>
+    </div>
+  </div>
+
+  <!-- 2. LEARN -->
+  <div id="tLearn" class="tab-pane">
+    <div class="card">
+      <div class="card-title">📚 Learn (Verified Q&A)</div>
+      <div class="row2">
+        <div>
+          <label>School</label>
+          <select id="lnSchool" onchange="syncClassDropdown('lnSchool','lnClass'); refreshTopics('ln');">
+            <option value="SSVM">SSVM (ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର)</option>
+            <option value="Xavier">St. Xavier's International Play School</option>
+            <option value="Star Tutorial">Star Tutorial</option>
+          </select>
+        </div>
+        <div><label>Class</label><select id="lnClass" onchange="refreshTopics('ln')"></select></div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Subject</label>
+          <select id="lnSubject" onchange="refreshTopics('ln')">
+            <option value="All">All Subjects</option>
+            <option>MIL</option><option>Math</option><option>English</option>
+            <option>Science</option><option>History</option><option>Geography</option>
+            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
+          </select>
+        </div>
+        <div><label>Topic</label><select id="lnTopic"><option value="All">All Topics</option></select></div>
+      </div>
+      <div class="row2">
+        <button class="btn btn-blue" onclick="loadLearnQs()">OK — Load Q&A</button>
+        <button class="btn btn-gold" onclick="printLearnA4()">🖨️ Print A4</button>
+      </div>
+    </div>
+    <div style="margin-bottom:8px; display:flex; gap:8px;">
+      <button class="btn btn-sm btn-ok" onclick="toggleAllChk('lnChk', true)">Select All</button>
+      <button class="btn btn-sm btn-bad" onclick="toggleAllChk('lnChk', false)">Clear</button>
+    </div>
+    <div id="learnList"></div>
+  </div>
+
+  <!-- 3. DAILY EXAM -->
+  <div id="tDaily" class="tab-pane">
+    <div class="card">
+      <div class="card-title">📅 Daily Exam (20 Random Qs • 15s Each)</div>
+      <label>School</label>
+      <select id="deSchool" onchange="syncClassDropdown('deSchool','deClass'); loadDailyStudents();">
+        <option value="SSVM">ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨</option>
+        <option value="Xavier">St. Xavier's International Play School, Dumduma Phase 2</option>
+      </select>
+      <label>Class</label>
+      <select id="deClass" onchange="loadDailyStudents()"></select>
+      <label>Student Name (Class List)</label>
+      <select id="deStudentSelect" onchange="syncDailyStudentInput()">
+        <option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>
+      </select>
+      <input id="deName" placeholder="ପିଲାର ସମ୍ପୂର୍ଣ୍ଣ ନାଁ" />
+      <button class="btn btn-gold" onclick="openDailySetup()">▶ Setup Camera & Exam</button>
+    </div>
+  </div>
+
+  <!-- 4. ADD QUESTION -->
+  <div id="tAddQ" class="tab-pane">
+    <div class="card">
+      <div class="card-title">➕ Add Question (Sticky Meta)</div>
+      <div class="row2">
+        <div>
+          <label>School</label>
+          <select id="aqSchool" onchange="syncClassDropdown('aqSchool','aqClass'); saveAddQMeta();">
+            <option value="SSVM">SSVM (ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର)</option>
+            <option value="Xavier">St. Xavier's International Play School</option>
+            <option value="Star Tutorial">Star Tutorial</option>
+          </select>
+        </div>
+        <div><label>Class</label><select id="aqClass" onchange="saveAddQMeta()"></select></div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Subject</label>
+          <select id="aqSubject" onchange="saveAddQMeta()">
+            <option>MIL</option><option>Math</option><option>English</option>
+            <option>Science</option><option>History</option><option>Geography</option>
+            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
+          </select>
+        </div>
+        <div><label>Topic (Manual Entry)</label><input id="aqTopic" placeholder="Topic ଲେଖନ୍ତୁ" oninput="saveAddQMeta()" /></div>
+      </div>
+      <label>Question</label><textarea id="aqText" placeholder="ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ..."></textarea>
+      <div class="row2">
+        <div><label>Option 1 (A)</label><input id="aqOpt1" /></div>
+        <div><label>Option 2 (B)</label><input id="aqOpt2" /></div>
+      </div>
+      <div class="row2">
+        <div><label>Option 3 (C)</label><input id="aqOpt3" /></div>
+        <div><label>Option 4 (D)</label><input id="aqOpt4" /></div>
+      </div>
+      <label>Answer</label>
+      <select id="aqAns">
+        <option value="A">Option 1 (A)</option><option value="B">Option 2 (B)</option>
+        <option value="C">Option 3 (C)</option><option value="D">Option 4 (D)</option>
+      </select>
+      <button class="btn btn-ok" onclick="saveNewQuestion()">💾 Save Question (Pending)</button>
+    </div>
+  </div>
+
+  <!-- 5. CREATE QUESTION PAPER -->
+  <div id="tCreateQ" class="tab-pane">
+    <div class="card">
+      <div class="card-title">🖨️ Create Question Paper (2× A5 Side-by-Side on A4)</div>
+      <div class="row2">
+        <div>
+          <label>Pick Questions From (School)</label>
+          <select id="cqPickSchool" onchange="syncClassDropdown('cqPickSchool','cqClass'); refreshTopics('cq');">
+            <option value="SSVM">SSVM (ଶିଶୁ ମନ୍ଦିର)</option>
+            <option value="Xavier">St. Xavier's International Play School</option>
+          </select>
+        </div>
+        <div><label>Class</label><select id="cqClass" onchange="refreshTopics('cq')"></select></div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Subject</label>
+          <select id="cqSubject" onchange="refreshTopics('cq')">
+            <option value="All">All Subjects</option>
+            <option>MIL</option><option>Math</option><option>English</option>
+            <option>Science</option><option>History</option><option>Geography</option>
+            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
+          </select>
+        </div>
+        <div><label>Topic</label><select id="cqTopic"><option value="All">All Topics</option></select></div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Print Header Name</label>
+          <select id="cqPrintSchool">
+            <option value="Star Tutorial">Star Tutorial</option>
+            <option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option>
+            <option value="St. Xavier's International Play School">St. Xavier's International Play School</option>
+          </select>
+        </div>
+        <div>
+          <label>Exam Title</label>
+          <input id="cqExamTitle" list="examOptions" value="Third Monthly Exam" />
+          <datalist id="examOptions">
+            <option value="First Monthly Exam">
+            <option value="Second Monthly Exam">
+            <option value="Third Monthly Exam">
+            <option value="Fourth Monthly Exam">
+          </datalist>
+        </div>
+      </div>
+      <label style="margin-top:8px;">Option Mode (Default: Without Options)</label>
+      <div class="act-row" style="margin-top:4px;">
+        <label class="act-pill verify-on">
+          <input type="radio" name="cqOptMode" value="without" checked /> Without Options
+        </label>
+        <label class="act-pill">
+          <input type="radio" name="cqOptMode" value="with" /> With Options (A,B,C,D)
+        </label>
+      </div>
+      <button class="btn btn-blue" onclick="loadCreateQs()">OK — Load Verified Pool</button>
+      <div class="row2">
+        <button class="btn btn-gold" onclick="printTwoUpA4()">📄 Print Question Sheet (2× A5)</button>
+        <button class="btn btn-ok" onclick="printAnswerSheetA4()">🔑 Print Answer Sheet (A4)</button>
+      </div>
+    </div>
+    <div style="margin-bottom:8px; display:flex; gap:8px;">
+      <button class="btn btn-sm btn-ok" onclick="toggleAllChk('cqChk', true)">Select All</button>
+      <button class="btn btn-sm btn-bad" onclick="toggleAllChk('cqChk', false)">Clear</button>
+    </div>
+    <div id="createQList"></div>
+  </div>
+
+  <!-- 6. WINNERS -->
+  <div id="tWinners" class="tab-pane">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="card-title" style="margin:0;">🏅 Winners List</div>
+        <button class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button>
+      </div>
+    </div>
+    <div id="winnersList"></div>
+  </div>
+
+  <!-- 7. ADD GIFT -->
+  <div id="tAddGift" class="tab-pane">
+    <div class="card">
+      <div class="card-title">🎁 Add Gift</div>
+      <label>Gift Item</label><input id="agItem" />
+      <label>Donated By</label><input id="agDonor" />
+      <button class="btn btn-gold" onclick="saveNewGift()">💾 Add Gift</button>
+    </div>
+  </div>
+
+  <!-- 8. VERIFY GIFT -->
+  <div id="tVerifyGift" class="tab-pane">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="card-title" style="margin:0;">🛡️ Pending Gifts</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-ok btn-sm" onclick="selectAllVerify('g')">☑️ Select All Verify</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearBulkSelection('g')">↺ Clear</button>
+          <button class="btn btn-blue btn-sm" onclick="loadPendingGifts()">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="summary-bar" id="gBulkSummary"></div>
+      <button class="btn btn-gold" onclick="saveBulkGifts()">💾 Save Changes (Verify / Delete)</button>
+    </div>
+    <div id="pendingGiftList"></div>
+  </div>
+
+  <!-- 9. VERIFY QUESTION -->
+  <div id="tVerifyQ" class="tab-pane">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="card-title" style="margin:0;">✅ Pending Questions</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-ok btn-sm" onclick="selectAllVerify('q')">☑️ Select All Verify</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearBulkSelection('q')">↺ Clear</button>
+          <button class="btn btn-blue btn-sm" onclick="loadPendingQs()">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="summary-bar" id="qBulkSummary"></div>
+      <button class="btn btn-gold" onclick="saveBulkQuestions()">💾 Save Changes (Verify / Delete)</button>
+    </div>
+    <div id="pendingQList"></div>
+  </div>
+</div>
+
+<!-- QUIZ COMPETITION ARENA -->
+<div id="arenaOverlay">
+  <div>
+    <div class="ribbon-head">
+      <div class="arena-school" id="arSchoolTitle">Saraswati Sishu Vidya Mandir</div>
+      <div class="arena-sub-tag" id="arModeTag">Quiz Competition</div>
+      <div class="arena-phones">📞 9040004567 | 9040022883</div>
+    </div>
+
+    <div class="cam-stage" id="arCamWrap">
+      <div class="cam-ring" id="arCamRing">
+        <div class="cam-box">
+          <video id="arVideo" class="cam-circle" autoplay playsinline muted></video>
+          <img id="arPhotoPreview" class="cam-photo" alt="Student Photo" />
+          <div id="arCamStatus" class="cam-status"></div>
+        </div>
+      </div>
+      <div class="arena-player" id="arPlayerInfo">Student - Class 8</div>
+      <input id="arNativeCamInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="handleNativePhoto(this)" />
+      <div class="cam-btns" id="arCamControls">
+        <button class="btn btn-sm btn-blue" onclick="flipCamera()">🔄 Switch</button>
+        <button class="btn btn-sm btn-gold" onclick="startCamera()">📷 Retry Cam</button>
+        <button class="btn btn-sm btn-ok" id="arSnapBtn" onclick="openNativeCamera()">📸 Snap Photo</button>
+      </div>
+    </div>
+
+    <div id="arenaPlayArea">
+      <div class="arena-stats">
+        <div class="pill-timer" id="arTimer">⏱ 15s</div>
+        <div class="pill-prog" id="arProgress">Q 1/10</div>
+        <div class="pill-score" id="arScore">Score: 0</div>
+      </div>
+      <div class="arena-q" id="arQText" title="">Loading...</div>
+      <div class="arena-opts">
+        <button class="a-opt" id="aoA" onclick="pickArenaOpt('A')"><span class="opt-key">A)</span> <span id="aoATxt"></span></button>
+        <button class="a-opt" id="aoB" onclick="pickArenaOpt('B')"><span class="opt-key">B)</span> <span id="aoBTxt"></span></button>
+        <button class="a-opt" id="aoC" onclick="pickArenaOpt('C')"><span class="opt-key">C)</span> <span id="aoCTxt"></span></button>
+        <button class="a-opt" id="aoD" onclick="pickArenaOpt('D')"><span class="opt-key">D)</span> <span id="aoDTxt"></span></button>
+      </div>
+    </div>
+
+    <div id="arenaResultCard">
+      <div style="color:var(--gold); font-weight:900; font-size:1rem;">🏆 RESULT SUMMARY</div>
+      <div class="res-name" id="resName">Student Name</div>
+      <div class="res-score-box" id="resScore">0 / 10</div>
+      <div class="res-pct" id="resPct">0% Correct</div>
+    </div>
+  </div>
+
+  <div class="arena-foot">
+    <button class="btn btn-ok" id="arStartGameBtn" onclick="beginGameQuestions()">▶ Start Game</button>
+    <button class="btn btn-ok" id="arLockBtn" style="display:none;" onclick="lockArenaAnswer(false)">🔒 Lock</button>
+    <button class="btn btn-gold" id="arNextBtn" style="display:none;" onclick="nextArenaQ()">Next ➔</button>
+    <button class="btn btn-blue" id="arSubmitDeBtn" style="display:none;" onclick="submitDailyExamToSheet()">✅ Submit</button>
+    <button class="btn btn-ghost" id="arResetDeBtn" style="display:none;" onclick="resetDailyExam()">🔁 Reset</button>
+    <button class="btn btn-bad" onclick="closeArena()">✕ Exit</button>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
+const SSVM_CLASSES = ['ଅଙ୍କୁର','ଅରୁଣ','ଉଦୟ','1','2','3','4','5','6','7','8','9','10'];
+const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'];
+const QUIZ_TIMER_SEC = 15;
+const STORAGE_TAB_KEY = 'sts_mobile_active_tab_v1';
+const STORAGE_ADDQ_KEY = 'sts_mobile_addq_meta_v1';
+
+let learnCache = [], createCache = [];
+let pendingQRows = [], pendingGiftRows = [];
+let qActionMap = {}, gActionMap = {};
+let quizMode = 'single', camStream = null, useFrontCam = true;
+let ar = { type:'quiz', school:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:QUIZ_TIMER_SEC, iv:null };
+
+function isStandaloneHostedEnv() {
+  return /^https?:/i.test(window.location.protocol) && !/script\.google\.com|googleusercontent\.com/i.test(window.location.hostname);
+}
+
+function callBackend(action, payload, onSuccess, onError) {
+  if (!isStandaloneHostedEnv() && typeof google !== 'undefined' && google.script && google.script.run) {
+    const map = {
+      getTopics: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getTopics(payload.school, payload.className, payload.subject),
+      getVerifiedQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getVerifiedQuestions(payload.school, payload.className, payload.subject, payload.topic),
+      getClassStudents: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getClassStudents(payload.school, payload.className),
+      startDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_startDailyExam(payload.school, payload.className, payload.studentName),
+      submitDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_submitDailyExam(payload.school, payload.className, payload.studentName, payload.score, payload.total),
+      addQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_addQuestion(payload),
+      getPendingQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getPendingQuestions(),
+      bulkUpdateQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_bulkUpdateQuestions(payload.actions),
+      addGift: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_addGift(payload.item, payload.donor),
+      getPendingGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getPendingGifts(),
+      bulkUpdateGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_bulkUpdateGifts(payload.actions),
+      getWinners: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getWinners()
+    };
+    if (map[action]) map[action]();
+    return;
+  }
+
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, payload })
+  })
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.ok) onSuccess(res.data);
+      else if (onError) onError(res && res.error ? res.error : 'API Error');
+      else alert('Error: ' + (res && res.error ? res.error : 'API Error'));
+    })
+    .catch(err => {
+      if (onError) onError(err);
+      else alert('Network Error: ' + err);
+    });
+}
+
+function syncClassDropdown(schoolId, classId, preferredVal) {
+  const sch = document.getElementById(schoolId).value;
+  const clsEl = document.getElementById(classId);
+  const arr = (sch === 'SSVM') ? SSVM_CLASSES : XAVIER_CLASSES;
+  const prev = preferredVal || clsEl.value;
+  clsEl.innerHTML = arr.map(c => `<option value="${c}">${c}</option>`).join('');
+  if (arr.includes(prev)) clsEl.value = prev;
+}
+
+function saveAddQMeta() {
+  try {
+    localStorage.setItem(STORAGE_ADDQ_KEY, JSON.stringify({
+      school: document.getElementById('aqSchool').value,
+      className: document.getElementById('aqClass').value,
+      subject: document.getElementById('aqSubject').value,
+      topic: document.getElementById('aqTopic').value
+    }));
+  } catch (e) {}
+}
+
+function restoreAddQMeta() {
+  try {
+    const raw = localStorage.getItem(STORAGE_ADDQ_KEY);
+    if (!raw) return;
+    const m = JSON.parse(raw);
+    if (m.school) document.getElementById('aqSchool').value = m.school;
+    syncClassDropdown('aqSchool', 'aqClass', m.className);
+    if (m.subject) document.getElementById('aqSubject').value = m.subject;
+    if (m.topic !== undefined) document.getElementById('aqTopic').value = m.topic;
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  syncClassDropdown('aqSchool','aqClass');
+  syncClassDropdown('lnSchool','lnClass');
+  syncClassDropdown('cqPickSchool','cqClass');
+  syncClassDropdown('qzSchool','qzClass');
+  syncClassDropdown('deSchool','deClass');
+  restoreAddQMeta();
+  loadDailyStudents();
+  try {
+    const savedTab = localStorage.getItem(STORAGE_TAB_KEY);
+    if (savedTab && document.getElementById(savedTab)) {
+      const btn = document.querySelector(`.cap[data-tab="${savedTab}"]`);
+      openTab(savedTab, btn);
+    }
+  } catch (e) {}
+});
+
+function loadDailyStudents() {
+  const s = document.getElementById('deSchool').value;
+  const c = document.getElementById('deClass').value;
+  const sel = document.getElementById('deStudentSelect');
+  sel.innerHTML = '<option value="">Loading students...</option>';
+  callBackend('getClassStudents', { school: s, className: c }, names => {
+    sel.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' +
+      (names || []).map(n => `<option value="${n}">${n}</option>`).join('');
+  }, () => {
+    sel.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>';
+  });
+}
+
+function syncDailyStudentInput() {
+  const v = document.getElementById('deStudentSelect').value;
+  if (v) document.getElementById('deName').value = v;
+}
+
+function refreshTopics(prefix) {
+  const schoolId = prefix === 'cq' ? 'cqPickSchool' : prefix + 'School';
+  const s = document.getElementById(schoolId).value;
+  const c = document.getElementById(prefix + 'Class').value;
+  const sub = document.getElementById(prefix + 'Subject').value;
+  const topEl = document.getElementById(prefix + 'Topic');
+  topEl.innerHTML = '<option value="All">Loading...</option>';
+  callBackend('getTopics', { school: s, className: c, subject: sub }, list => {
+    topEl.innerHTML = '<option value="All">All Topics</option>' +
+      (list || []).map(t => `<option value="${t}">${t}</option>`).join('');
+  }, () => {
+    topEl.innerHTML = '<option value="All">All Topics</option>';
+  });
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cap').forEach(c => c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  try { localStorage.setItem(STORAGE_TAB_KEY, id); } catch (e) {}
+  if (id === 'tVerifyQ') loadPendingQs();
+  if (id === 'tVerifyGift') loadPendingGifts();
+  if (id === 'tWinners') loadWinners();
+  if (id === 'tLearn') refreshTopics('ln');
+  if (id === 'tCreateQ') refreshTopics('cq');
+  if (id === 'tQuiz') refreshTopics('qz');
+  if (id === 'tDaily') loadDailyStudents();
+}
+
+function toggleAllChk(cls, val) { document.querySelectorAll('.' + cls).forEach(el => el.checked = val); }
+
+function saveNewQuestion() {
+  saveAddQMeta();
+  const payload = {
+    school: document.getElementById('aqSchool').value,
+    className: document.getElementById('aqClass').value,
+    subject: document.getElementById('aqSubject').value,
+    topic: document.getElementById('aqTopic').value.trim(),
+    question: document.getElementById('aqText').value.trim(),
+    optA: document.getElementById('aqOpt1').value.trim(),
+    optB: document.getElementById('aqOpt2').value.trim(),
+    optC: document.getElementById('aqOpt3').value.trim(),
+    optD: document.getElementById('aqOpt4').value.trim(),
+    correct: document.getElementById('aqAns').value
+  };
+  if (!payload.question || !payload.optA) return alert('Question ଓ Option 1 ଲେଖନ୍ତୁ।');
+  callBackend('addQuestion', payload, r => {
+    alert('Saved (Pending) Sl no: ' + r.slNo);
+    ['aqText','aqOpt1','aqOpt2','aqOpt3','aqOpt4'].forEach(i => document.getElementById(i).value = '');
+    restoreAddQMeta();
+  });
+}
+
+function updateBulkSummary(type) {
+  const rows = (type === 'q') ? pendingQRows : pendingGiftRows;
+  const map = (type === 'q') ? qActionMap : gActionMap;
+  const el = document.getElementById(type === 'q' ? 'qBulkSummary' : 'gBulkSummary');
+  let v = 0, d = 0;
+  Object.keys(map).forEach(k => { if (map[k] === 'verify') v++; if (map[k] === 'delete') d++; });
+  el.innerHTML = `<span class="sum-pill">Total: ${rows.length}</span><span class="sum-pill">Verify: ${v}</span><span class="sum-pill">Delete: ${d}</span><span class="sum-pill">Pending: ${Math.max(0, rows.length - v - d)}</span>`;
+}
+
+function loadPendingQs() {
+  qActionMap = {};
+  const box = document.getElementById('pendingQList');
+  box.innerHTML = '<div class="card">Loading...</div>';
+  callBackend('getPendingQuestions', {}, list => {
+    pendingQRows = list || [];
+    updateBulkSummary('q');
+    box.innerHTML = pendingQRows.length ? '' : '<div class="card">କୌଣସି Pending ପ୍ରଶ୍ନ ନାହିଁ।</div>';
+    pendingQRows.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `<div class="meta-badge">${q.school} • Class ${q.className} • ${q.subject} • ${q.topic}</div>
+        <div style="font-weight:800;">${q.question}</div>
+        <div style="font-size:0.84rem; color:#cbd5e1;">1) ${q.opt1} | 2) ${q.opt2}<br>3) ${q.opt3} | 4) ${q.opt4}</div>
+        <div style="margin:5px 0; color:var(--ok); font-weight:800;">Answer: ${q.answer}</div>
+        <div class="act-row">
+          <label class="act-pill" id="qv_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="verify" onchange="setRowAction('q', ${q.rowIndex}, 'verify')" /> ✅ Verify</label>
+          <label class="act-pill" id="qd_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="delete" onchange="setRowAction('q', ${q.rowIndex}, 'delete')" /> 🗑️ Delete</label>
+        </div>`;
+      box.appendChild(div);
+    });
+  });
+}
+
+function setRowAction(type, rowIndex, action) {
+  if (type === 'q') {
+    qActionMap[rowIndex] = action;
+    document.getElementById('qv_' + rowIndex).classList.toggle('verify-on', action === 'verify');
+    document.getElementById('qd_' + rowIndex).classList.toggle('delete-on', action === 'delete');
+  } else {
+    gActionMap[rowIndex] = action;
+    document.getElementById('gv_' + rowIndex).classList.toggle('verify-on', action === 'verify');
+    document.getElementById('gd_' + rowIndex).classList.toggle('delete-on', action === 'delete');
+  }
+  updateBulkSummary(type);
+}
+
+function selectAllVerify(type) {
+  const arr = (type === 'q') ? pendingQRows : pendingGiftRows;
+  arr.forEach(item => {
+    const r = document.querySelector(`input[name="${type}a_${item.rowIndex}"][value="verify"]`);
+    if (r) { r.checked = true; setRowAction(type, item.rowIndex, 'verify'); }
+  });
+}
+
+function clearBulkSelection(type) {
+  if (type === 'q') qActionMap = {}; else gActionMap = {};
+  document.querySelectorAll(`input[name^="${type}a_"]`).forEach(el => el.checked = false);
+  document.querySelectorAll(`[id^="${type}v_"], [id^="${type}d_"]`).forEach(el => el.classList.remove('verify-on', 'delete-on'));
+  updateBulkSummary(type);
+}
+
+function saveBulkQuestions() {
+  const actions = Object.keys(qActionMap).map(k => ({ rowIndex: Number(k), action: qActionMap[k] }));
+  if (!actions.length) return alert('Verify କିମ୍ବା Delete ପାଇଁ ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
+  callBackend('bulkUpdateQuestions', { actions }, res => {
+    alert(`Saved! Verified: ${res.verified}, Deleted: ${res.deleted}`);
+    loadPendingQs();
+  });
+}
+
+function saveNewGift() {
+  const item = document.getElementById('agItem').value.trim();
+  const donor = document.getElementById('agDonor').value.trim();
+  if (!item) return alert('Gift item ଲେଖନ୍ତୁ।');
+  callBackend('addGift', { item, donor }, r => {
+    alert('Gift added Sl no: ' + r.slNo);
+    document.getElementById('agItem').value = ''; document.getElementById('agDonor').value = '';
+  });
+}
+
+function loadPendingGifts() {
+  gActionMap = {};
+  const box = document.getElementById('pendingGiftList');
+  box.innerHTML = '<div class="card">Loading...</div>';
+  callBackend('getPendingGifts', {}, list => {
+    pendingGiftRows = list || [];
+    updateBulkSummary('g');
+    box.innerHTML = pendingGiftRows.length ? '' : '<div class="card">କୌଣସି Pending Gift ନାହିଁ।</div>';
+    pendingGiftRows.forEach(g => {
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `<b>🎁 ${g.item}</b><div style="font-size:0.84rem; color:#cbd5e1;">Donated by: ${g.donor}</div>
+        <div class="act-row">
+          <label class="act-pill" id="gv_${g.rowIndex}"><input type="radio" name="ga_${g.rowIndex}" value="verify" onchange="setRowAction('g', ${g.rowIndex}, 'verify')" /> ✅ Verify</label>
+          <label class="act-pill" id="gd_${g.rowIndex}"><input type="radio" name="ga_${g.rowIndex}" value="delete" onchange="setRowAction('g', ${g.rowIndex}, 'delete')" /> 🗑️ Delete</label>
+        </div>`;
+      box.appendChild(div);
+    });
+  });
+}
+
+function saveBulkGifts() {
+  const actions = Object.keys(gActionMap).map(k => ({ rowIndex: Number(k), action: gActionMap[k] }));
+  if (!actions.length) return alert('Verify କିମ୍ବା Delete ପାଇଁ Gift select କରନ୍ତୁ।');
+  callBackend('bulkUpdateGifts', { actions }, res => {
+    alert(`Saved! Verified: ${res.verified}, Deleted: ${res.deleted}`);
+    loadPendingGifts();
+  });
+}
+
+function loadLearnQs() {
+  const s = document.getElementById('lnSchool').value;
+  const c = document.getElementById('lnClass').value;
+  const sub = document.getElementById('lnSubject').value;
+  const top = document.getElementById('lnTopic').value;
+  callBackend('getVerifiedQuestions', { school: s, className: c, subject: sub, topic: top }, list => {
+    learnCache = list || [];
+    const box = document.getElementById('learnList');
+    box.innerHTML = learnCache.length ? '' : '<div class="card">Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>';
+    learnCache.forEach((q, i) => {
+      const div = document.createElement('div');
+      div.className = 'item-card q-chk-row';
+      div.innerHTML = `<input type="checkbox" class="lnChk" data-idx="${i}" checked />
+        <div><div class="meta-badge">${q.subject} • ${q.topic}</div>
+        <div style="font-weight:800;">${i+1}. ${q.question}</div>
+        <div style="color:var(--ok); font-weight:800; margin-top:4px;">ଉତ୍ତର: ${q.answerText}</div></div>`;
+      box.appendChild(div);
+    });
+  });
+}
+
+function printLearnA4() {
+  const sel = [...document.querySelectorAll('.lnChk:checked')].map(e => learnCache[+e.dataset.idx]);
+  if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
+  const sch = document.getElementById('lnSchool').selectedOptions[0].text;
+  const cls = document.getElementById('lnClass').value;
+  const rows = sel.map((q, i) =>
+    `<tr><td style="width:36px;">${i + 1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.answerText}</td></tr>`
+  ).join('');
+  document.getElementById('printArea').innerHTML = `
+    <style>@page { size: A4 portrait; margin: 6mm; }</style>
+    <div class="learn-a4-sheet">
+      <div class="learn-a4-head">
+        <div class="learn-a4-title">${sch}</div>
+        <div style="font-size:12px; font-weight:700; margin-top:3px;">Class: ${cls} | Total Q&A: ${sel.length}</div>
+      </div>
+      <table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  window.print();
+}
+
+function loadCreateQs() {
+  const s = document.getElementById('cqPickSchool').value;
+  const c = document.getElementById('cqClass').value;
+  const sub = document.getElementById('cqSubject').value;
+  const top = document.getElementById('cqTopic').value;
+  callBackend('getVerifiedQuestions', { school: s, className: c, subject: sub, topic: top }, list => {
+    createCache = list || [];
+    const box = document.getElementById('createQList');
+    box.innerHTML = createCache.length ? '' : '<div class="card">Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>';
+    createCache.forEach((q, i) => {
+      const div = document.createElement('div');
+      div.className = 'item-card q-chk-row';
+      div.innerHTML = `<input type="checkbox" class="cqChk" data-idx="${i}" checked />
+        <div><div style="font-weight:800;">${i+1}. ${q.question}</div>
+        <div style="font-size:0.82rem; color:#cbd5e1;">A) ${q.options.A} | B) ${q.options.B} | C) ${q.options.C} | D) ${q.options.D}</div></div>`;
+      box.appendChild(div);
+    });
+  });
+}
+
+function printTwoUpA4() {
+  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]);
+  if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
+  const printSchool = document.getElementById('cqPrintSchool').value;
+  const cls = document.getElementById('cqClass').value;
+  const sub = document.getElementById('cqSubject').value;
+  const examTitle = document.getElementById('cqExamTitle').value.trim() || 'Third Monthly Exam';
+  const withOpt = (document.querySelector('input[name="cqOptMode"]:checked').value === 'with');
+  const qFont = sel.length <= 25 ? '10.4px' : '8.8px';
+  const qGap = sel.length <= 25 ? '2px' : '1px';
+
+  const headHtml = `<div class="a5-head">
+    <div class="a5-school">${printSchool}</div>
+    <div class="a5-exam">${examTitle}</div>
+    <div class="a5-meta"><span>Class: ${cls}</span><span>Sub: ${sub}</span><span>Full Mark: ${sel.length}</span></div>
+  </div>`;
+  const bodyHtml = `<div class="a5-body">` + sel.map((q, i) =>
+    `<div class="a5-q" style="font-size:${qFont}; margin-bottom:${qGap};"><b>${i+1}. ${q.question}</b>${withOpt
+      ? `<div class="a5-opts">A) ${q.options.A} &nbsp; B) ${q.options.B} &nbsp; C) ${q.options.C} &nbsp; D) ${q.options.D}</div>`
+      : ''}</div>`
+  ).join('') + `</div>`;
+  const half = `<div class="a5-sheet">${headHtml}${bodyHtml}</div>`;
+  document.getElementById('printArea').innerHTML = `<style>@page { size: A4 landscape; margin: 3mm; }</style><div class="two-up-grid">${half}${half}</div>`;
+  window.print();
+}
+
+function printAnswerSheetA4() {
+  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]);
+  if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
+  const printSchool = document.getElementById('cqPrintSchool').value;
+  const cls = document.getElementById('cqClass').value;
+  const sub = document.getElementById('cqSubject').value;
+  const examTitle = document.getElementById('cqExamTitle').value.trim() || 'Third Monthly Exam';
+  const rows = sel.map((q, i) =>
+    `<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.correct}) ${q.answerText}</td></tr>`
+  ).join('');
+  document.getElementById('printArea').innerHTML = `
+    <style>@page { size: A4 portrait; margin: 6mm; }</style>
+    <div class="learn-a4-sheet">
+      <div class="learn-a4-head">
+        <div class="learn-a4-title">${printSchool}</div>
+        <div style="font-size:12px; font-weight:800; margin-top:2px;">${examTitle} — Answer Sheet</div>
+        <div style="font-size:11px; font-weight:700; margin-top:2px;">Class: ${cls} | Sub: ${sub} | Full Mark: ${sel.length}</div>
+      </div>
+      <table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+  window.print();
+}
+
+function loadWinners() {
+  const box = document.getElementById('winnersList');
+  box.innerHTML = '<div class="card">Loading...</div>';
+  callBackend('getWinners', {}, list => {
+    box.innerHTML = (list && list.length) ? '' : '<div class="card">କୌଣସି Winner record ନାହିଁ।</div>';
+    (list || []).forEach(w => {
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `<b>🏅 ${w.name}</b> (Class ${w.className})<br><span style="color:var(--gold); font-weight:800;">Prize: ${w.prize}</span><br><small style="color:var(--muted);">${w.date} • ${w.details}</small>`;
+      box.appendChild(div);
+    });
+  });
+}
+
+/* ---- CAMERA (GITHUB PAGES LIVE VIDEO + NATIVE PHOTO FALLBACK) ---- */
+function startCamera() {
+  stopCamera();
+  const statusEl = document.getElementById('arCamStatus');
+  const videoEl = document.getElementById('arVideo');
+  const photoEl = document.getElementById('arPhotoPreview');
+  const snapBtn = document.getElementById('arSnapBtn');
+  photoEl.style.display = 'none';
+  videoEl.style.display = 'block';
+  statusEl.style.display = 'flex';
+  statusEl.innerHTML = '📷 Starting live video...';
+  snapBtn.style.outline = '';
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    statusEl.innerHTML = '⚠️ Camera API unavailable.<br>"Snap Photo" ବ୍ୟବହାର କରନ୍ତୁ।';
+    snapBtn.style.outline = '3px solid #fef08a';
+    return;
+  }
+
+  const constraintsList = [
+    { video: { facingMode: { ideal: useFrontCam ? 'user' : 'environment' }, width: { ideal: 640 }, height: { ideal: 640 } }, audio: false },
+    { video: { facingMode: useFrontCam ? 'user' : 'environment' }, audio: false },
+    { video: true, audio: false }
+  ];
+
+  const tryConstraint = (idx) => {
+    if (idx >= constraintsList.length) {
+      statusEl.innerHTML = isStandaloneHostedEnv()
+        ? '⚠️ Camera permission denied.<br>Browser settings ରେ Allow କରନ୍ତୁ ବା "Snap Photo" ଦବାନ୍ତୁ।'
+        : '⚠️ NotAllowedError (iframe)<br>GitHub Pages URL ରୁ ଖୋଲିଲେ live video ଚାଲିବ।';
+      snapBtn.style.outline = '3px solid #fef08a';
+      return;
+    }
+    navigator.mediaDevices.getUserMedia(constraintsList[idx]).then(stream => {
+      camStream = stream;
+      videoEl.srcObject = stream;
+      videoEl.setAttribute('playsinline', '');
+      videoEl.muted = true;
+      videoEl.play().then(() => { statusEl.style.display = 'none'; }).catch(() => { statusEl.style.display = 'none'; });
+    }).catch(() => tryConstraint(idx + 1));
+  };
+
+  tryConstraint(0);
+}
+
+function openNativeCamera() {
+  const inp = document.getElementById('arNativeCamInput');
+  inp.setAttribute('capture', useFrontCam ? 'user' : 'environment');
+  inp.click();
+}
+
+function handleNativePhoto(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    stopCamera();
+    document.getElementById('arVideo').style.display = 'none';
+    document.getElementById('arCamStatus').style.display = 'none';
+    const photoEl = document.getElementById('arPhotoPreview');
+    photoEl.src = e.target.result;
+    photoEl.style.display = 'block';
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function stopCamera() { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
+function flipCamera() { useFrontCam = !useFrontCam; startCamera(); }
+
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById('qzSingleFields').style.display = m === 'single' ? 'block' : 'none';
+  document.getElementById('qzDualFields').style.display = m === 'dual' ? 'block' : 'none';
+}
+function setQuizMarks(n, el) {
+  document.getElementById('qzMarks').value = n;
+  document.querySelectorAll('.mark-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function enterArenaSetupMode(schoolName, modeTag, playerText, showCam) {
+  document.getElementById('arenaOverlay').classList.add('show');
+  document.getElementById('arSchoolTitle').textContent = schoolName;
+  document.getElementById('arModeTag').textContent = modeTag;
+  document.getElementById('arPlayerInfo').textContent = playerText;
+  document.getElementById('arCamWrap').style.display = showCam ? 'flex' : 'none';
+  document.getElementById('arCamRing').classList.remove('playing');
+  document.getElementById('arCamControls').style.display = 'flex';
+  document.getElementById('arenaPlayArea').classList.remove('show');
+  document.getElementById('arenaResultCard').classList.remove('show');
+
+  document.getElementById('arStartGameBtn').style.display = 'inline-block';
+  document.getElementById('arLockBtn').style.display = 'none';
+  document.getElementById('arNextBtn').style.display = 'none';
+  document.getElementById('arSubmitDeBtn').style.display = 'none';
+  document.getElementById('arResetDeBtn').style.display = 'none';
+
+  if (showCam) startCamera(); else stopCamera();
+}
+
+function openQuizSetup() {
+  const s = document.getElementById('qzSchool').value;
+  const c = document.getElementById('qzClass').value;
+  const sub = document.getElementById('qzSubject').value;
+  const top = document.getElementById('qzTopic').value;
+  const marks = Math.max(1, parseInt(document.getElementById('qzMarks').value || '10', 10));
+  const schEnglish = s === 'SSVM' ? 'Saraswati Sishu Vidya Mandir' : (s === 'Xavier' ? "St. Xavier's International Play School" : 'Star Tutorial');
+
+  callBackend('getVerifiedQuestions', { school: s, className: c, subject: sub, topic: top }, list => {
+    if (!list || !list.length) return alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [list[i],list[j]] = [list[j],list[i]]; }
+    const p1 = quizMode === 'single' ? (document.getElementById('qzP1Name').value.trim() || 'Student') : (document.getElementById('qzD1Name').value.trim() || 'Player 1');
+    const p2 = quizMode === 'dual' ? (document.getElementById('qzD2Name').value.trim() || 'Player 2') : '';
+    ar = { type:'quiz', school:s, className:c, p1, p2, qs:list.slice(0, marks), idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:QUIZ_TIMER_SEC, iv:null };
+    enterArenaSetupMode(schEnglish, quizMode === 'dual' ? 'Duel Quiz Competition' : 'Quiz Competition', p2 ? `${p1} vs ${p2} - Class ${c}` : `${p1} - Class ${c}`, quizMode === 'single');
+  });
+}
+
+function openDailySetup() {
+  const s = document.getElementById('deSchool').value;
+  const c = document.getElementById('deClass').value;
+  const n = document.getElementById('deName').value.trim();
+  if (!n) return alert('ପିଲାର ନାଁ ବାଛନ୍ତୁ କିମ୍ବା ଲେଖନ୍ତୁ।');
+  callBackend('startDailyExam', { school: s, className: c, studentName: n }, res => {
+    if (res.alreadySubmitted) return alert(`ଆପଣ ଆଜି Daily Exam Submit କରିସାରିଛନ୍ତି! (Score: ${res.score}/${res.total})`);
+    if (!res.questions || !res.questions.length) return alert('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।');
+    ar = { type:'daily', school:s, className:c, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:QUIZ_TIMER_SEC, iv:null };
+    const schoolName = s === 'SSVM'
+      ? 'ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨'
+      : "St. Xavier's International Play School, Dumduma Phase 2";
+    enterArenaSetupMode(schoolName, 'Daily Exam', `${n} - Class ${c}`, true);
+  });
+}
+
+function beginGameQuestions() {
+  document.getElementById('arCamControls').style.display = 'none';
+  document.getElementById('arCamRing').classList.add('playing');
+  document.getElementById('arStartGameBtn').style.display = 'none';
+  document.getElementById('arenaResultCard').classList.remove('show');
+  document.getElementById('arenaPlayArea').classList.add('show');
+  renderArenaQ();
+}
+
+function renderArenaQ() {
+  const q = ar.qs[ar.idx];
+  ar.sel = null; ar.locked = false;
+  document.getElementById('arPlayerInfo').textContent = ar.p2
+    ? `${ar.p1} (${ar.score1}) vs ${ar.p2} (${ar.score2}) • Turn: ${ar.turn===1?ar.p1:ar.p2}`
+    : `${ar.p1} - Class ${ar.className}`;
+  document.getElementById('arProgress').textContent = `Q ${ar.idx+1}/${ar.qs.length}`;
+  document.getElementById('arScore').textContent = ar.p2 ? `${ar.score1} - ${ar.score2}` : `Score: ${ar.score1}`;
+  const qEl = document.getElementById('arQText');
+  qEl.textContent = q.question;
+  qEl.title = q.question;
+
+  ['A','B','C','D'].forEach(k => {
+    const b = document.getElementById('ao' + k);
+    const txt = q.options[k] || '';
+    b.className = 'a-opt';
+    document.getElementById('ao' + k + 'Txt').textContent = txt;
+    b.style.fontSize = txt.length > 26 ? '0.72rem' : '';
+  });
+
+  document.getElementById('arLockBtn').style.display = 'inline-block';
+  document.getElementById('arNextBtn').style.display = 'none';
+  document.getElementById('arSubmitDeBtn').style.display = 'none';
+  document.getElementById('arResetDeBtn').style.display = 'none';
+  startArenaTimer();
+}
+
+function pickArenaOpt(k) {
+  if (ar.locked) return;
+  ar.sel = k;
+  ['A','B','C','D'].forEach(x => document.getElementById('ao' + x).classList.toggle('selected', x === k));
+}
+
+function startArenaTimer() {
+  clearInterval(ar.iv); ar.timer = QUIZ_TIMER_SEC;
+  const el = document.getElementById('arTimer');
+  el.className = 'pill-timer'; el.textContent = `⏱ ${QUIZ_TIMER_SEC}s`;
+  ar.iv = setInterval(() => {
+    ar.timer--; el.textContent = `⏱ ${ar.timer}s`;
+    if (ar.timer <= 7 && ar.timer > 3) el.className = 'pill-timer warn';
+    if (ar.timer <= 3) el.className = 'pill-timer crit';
+    if (ar.timer <= 0) { clearInterval(ar.iv); lockArenaAnswer(true); }
+  }, 1000);
+}
+
+function lockArenaAnswer() {
+  if (ar.locked) return;
+  ar.locked = true; clearInterval(ar.iv);
+  const q = ar.qs[ar.idx];
+  const ok = !!(ar.sel && ar.sel === q.correct);
+  ['A','B','C','D'].forEach(k => {
+    const b = document.getElementById('ao' + k);
+    if (k === q.correct) b.classList.add('correct');
+    else if (k === ar.sel && !ok) b.classList.add('wrong');
+  });
+  if (ok) { if (ar.turn === 1) ar.score1++; else ar.score2++; }
+  document.getElementById('arScore').textContent = ar.p2 ? `${ar.score1} - ${ar.score2}` : `Score: ${ar.score1}`;
+  document.getElementById('arLockBtn').style.display = 'none';
+
+  const isLast = ar.idx >= ar.qs.length - 1;
+  if (!isLast) document.getElementById('arNextBtn').style.display = 'inline-block';
+  else showResultSummaryCard();
+}
+
+function showResultSummaryCard() {
+  document.getElementById('arenaPlayArea').classList.remove('show');
+  const card = document.getElementById('arenaResultCard');
+  card.classList.add('show');
+  const total = ar.qs.length;
+  if (ar.p2) {
+    const p1Pct = Math.round((ar.score1 / total) * 100);
+    const p2Pct = Math.round((ar.score2 / total) * 100);
+    document.getElementById('resName').textContent = `${ar.p1} vs ${ar.p2}`;
+    document.getElementById('resScore').textContent = `${ar.score1} - ${ar.score2} / ${total}`;
+    document.getElementById('resPct').textContent = `${ar.p1}: ${p1Pct}% • ${ar.p2}: ${p2Pct}%`;
+  } else {
+    const pct = Math.round((ar.score1 / total) * 100);
+    document.getElementById('resName').textContent = `${ar.p1} - Class ${ar.className}`;
+    document.getElementById('resScore').textContent = `Total Mark: ${ar.score1} / ${total}`;
+    document.getElementById('resPct').textContent = `${pct}% ଠିକ୍ ଉତ୍ତର (${ar.score1}/${total})`;
+  }
+  if (ar.type === 'daily') {
+    document.getElementById('arSubmitDeBtn').style.display = 'inline-block';
+    document.getElementById('arResetDeBtn').style.display = 'inline-block';
+  }
+}
+
+function nextArenaQ() { ar.idx++; if (ar.p2) ar.turn = ar.turn === 1 ? 2 : 1; renderArenaQ(); }
+function resetDailyExam() { ar.idx = 0; ar.score1 = 0; ar.score2 = 0; for (let i = ar.qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ar.qs[i],ar.qs[j]] = [ar.qs[j],ar.qs[i]]; } beginGameQuestions(); }
+function submitDailyExamToSheet() {
+  callBackend('submitDailyExam', {
+    school: ar.school, className: ar.className, studentName: ar.p1, score: ar.score1, total: ar.qs.length
+  }, res => {
+    if (!res.success) return alert(res.message);
+    alert(`Submitted! Score: ${ar.score1}/${ar.qs.length}`);
+    closeArena();
+  });
+}
+function closeArena() { clearInterval(ar.iv); stopCamera(); document.getElementById('arenaOverlay').classList.remove('show'); }
+</script>
+</body>
+</html>
