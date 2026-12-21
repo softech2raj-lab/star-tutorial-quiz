@@ -140,7 +140,6 @@
   }
   .mark-chip.active { background: var(--gold); color: #05091a; }
 
-  /* SMARTBOARD LANDSCAPE REMOTE STAGE */
   .board-stage {
     width: 100%; aspect-ratio: 16 / 9; max-height: 62vh;
     background: linear-gradient(180deg, #0b1c54, #040b24);
@@ -160,7 +159,6 @@
   .board-q-box.flash-right { animation: blinkGreenArena 0.45s ease 3; background: var(--ok); border-radius: 12px; }
   .board-q-box.flash-wrong { background: var(--bad); border-radius: 12px; }
 
-  /* TRANSPARENT ARENA OVER BACKGROUND GRAPHIC */
   #arenaOverlay {
     display: none; position: fixed; inset: 0; z-index: 200;
     background-color: transparent;
@@ -177,7 +175,6 @@
     50% { background-color: rgba(22, 163, 74, 0.75); }
   }
 
-  /* CAMERA CIRCLE LOWERED TO FIT BACKGROUND ARCH CLEANLY */
   .cam-stage {
     position: relative; display: flex; flex-direction: column; align-items: center;
     margin: 108px 0 14px;
@@ -202,7 +199,6 @@
     padding: 14px; font-size: 0.78rem; line-height: 1.35; color: #fde68a; background: rgba(7, 17, 46, 0.72);
   }
 
-  /* STUDENT ROW WITH SIDE LOGOS (LEFT: SWITCH CAM, RIGHT: READ) */
   .player-meta-row {
     margin-top: -14px; z-index: 4;
     display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -271,7 +267,6 @@
   .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; flex-wrap: wrap; }
   .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
 
-  /* PRINT AREA */
   #printArea { display: none; }
   @media print {
     html, body {
@@ -317,7 +312,6 @@
   </div>
 </div>
 
-<!-- CAPSULES -->
 <div class="capsules">
   <button class="cap active" data-tab="tQuiz" onclick="openTab('tQuiz', this)">🎮 Quiz</button>
   <button class="cap" data-tab="tLearn" onclick="openTab('tLearn', this)">📚 Learn</button>
@@ -333,7 +327,6 @@
 </div>
 
 <div class="wrap">
-  <!-- 1. QUIZ -->
   <div id="tQuiz" class="tab-pane active">
     <div class="card">
       <div class="card-title">🎮 Quiz Mode (Default 25s Timer • Random / Serial)</div>
@@ -404,7 +397,6 @@
     </div>
   </div>
 
-  <!-- 2. LEARN -->
   <div id="tLearn" class="tab-pane">
     <div class="card">
       <div class="card-title">📚 Learn (Verified Q&A)</div>
@@ -443,7 +435,6 @@
     <div id="learnList"></div>
   </div>
 
-  <!-- 3. DAILY EXAM -->
   <div id="tDaily" class="tab-pane">
     <div class="card">
       <div class="card-title">📅 Daily Exam (20 Random Qs • 25s Each)</div>
@@ -463,7 +454,6 @@
     </div>
   </div>
 
-  <!-- 4. ADD QUESTION -->
   <div id="tAddQ" class="tab-pane">
     <div class="card">
       <div class="card-title">➕ Add Question (Sticky Meta)</div>
@@ -507,7 +497,6 @@
     </div>
   </div>
 
-  <!-- 5. CREATE QUESTION PAPER -->
   <div id="tCreateQ" class="tab-pane">
     <div class="card">
       <div class="card-title">🖨️ Create Question Paper (2× A5 Side-by-Side on A4)</div>
@@ -575,7 +564,6 @@
     <div id="createQList"></div>
   </div>
 
-  <!-- 6. WINNERS -->
   <div id="tWinners" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -586,7 +574,6 @@
     <div id="winnersList"></div>
   </div>
 
-  <!-- 7. ADD GIFT -->
   <div id="tAddGift" class="tab-pane">
     <div class="card">
       <div class="card-title">🎁 Add Gift</div>
@@ -596,7 +583,6 @@
     </div>
   </div>
 
-  <!-- 8. VERIFY GIFT -->
   <div id="tVerifyGift" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -613,7 +599,6 @@
     <div id="pendingGiftList"></div>
   </div>
 
-  <!-- 9. VERIFY QUESTION -->
   <div id="tVerifyQ" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -630,7 +615,6 @@
     <div id="pendingQList"></div>
   </div>
 
-  <!-- 10. PASSWORD TAB -->
   <div id="tPassword" class="tab-pane">
     <div class="card">
       <div class="card-title">🔐 Password Management (Sheet: Password Tab)</div>
@@ -652,7 +636,6 @@
     </div>
   </div>
 
-  <!-- 11. OPERATE SMARTBOARD QUIZ (LANDSCAPE 16:9 + 2-WAY SYNC) -->
   <div id="tBoardRemote" class="tab-pane">
     <div class="card">
       <div class="card-title">📺 Operate Smartboard Quiz (Landscape Remote + 2-Way Sync)</div>
@@ -696,7 +679,6 @@
   </div>
 </div>
 
-<!-- QUIZ COMPETITION ARENA (NO RED HEADER TEXT — CLEAN BACKGROUND) -->
 <div id="arenaOverlay">
   <div>
     <div class="cam-stage" id="arCamWrap">
@@ -758,7 +740,6 @@
 <script>
 const BASE_URL = 'https://softech2raj-lab.github.io/star-tutorial-quiz/';
 const API_URL  = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
-const TTS_AUDIO_ENDPOINT = '';
 const SSVM_CLASSES = ['ଅଙ୍କୁର','ଅରୁଣ','ଉଦୟ','1','2','3','4','5','6','7','8','9','10'];
 const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'];
 const DEFAULT_TIMER_SEC = 25;
@@ -782,96 +763,93 @@ const AUDIO_MAP = {
 const bgAudio = new Audio(AUDIO_MAP.bg);
 bgAudio.loop = true;
 
-/* ---- DUAL-VOICE SWEET FEMALE ANCHOR TTS (INSTANT, NORMAL SPEED) ---- */
+/* ---- SINGLE FEMALE VOICE (NO SWITCHING, NO UNDERSCORE/DASH SPEECH, NORMAL SPEED) ---- */
 const TTS_CONFIG = {
   femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'aria', 'samantha', 'google हिन्दी', 'microsoft'],
-  odiaRate: 1.0,
+  odiaRate: 1.08,
   odiaPitch: 1.12,
-  englishRate: 1.0,
-  englishPitch: 1.14
+  englishRate: 1.06,
+  englishPitch: 1.12
 };
-let anchorVoices = { odia: null, english: null };
+let singleFemaleVoice = null;
 let ttsVoicesLoaded = false;
-let ttsFallbackAudio = null;
 let ttsSessionId = 0;
 
-function pickAnchorVoices() {
-  if (!('speechSynthesis' in window)) return anchorVoices;
+function cleanSpeechText(raw) {
+  return String(raw || '')
+    .replace(/[_–—\-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isOdiaQuestion(q) {
+  const o = (q && q.options) ? q.options : {};
+  const combined = `${(q && q.question) || ''} ${o.A || ''} ${o.B || ''} ${o.C || ''} ${o.D || ''}`;
+  return /[\u0B00-\u0B7F]/.test(combined);
+}
+
+function pickSingleFemaleVoice(preferOdia) {
+  if (!('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
-  if (!voices.length) return anchorVoices;
+  if (!voices.length) return null;
   ttsVoicesLoaded = true;
 
-  const scoreFor = (v, mode) => {
+  const score = (v) => {
     const lang = String(v.lang || '').toLowerCase();
     const name = String(v.name || '').toLowerCase();
-    let score = 0;
-    if (mode === 'odia') {
-      if (lang.startsWith('or') || lang.startsWith('od')) score += 130;
-      else if (lang === 'hi-in') score += 50;
-      else if (lang === 'en-in') score += 25;
+    let s = 0;
+    if (preferOdia) {
+      if (lang.startsWith('or') || lang.startsWith('od')) s += 130;
+      else if (lang === 'hi-in') s += 45;
+      else if (lang === 'en-in') s += 30;
     } else {
-      if (lang === 'en-in') score += 110;
-      else if (lang.startsWith('en')) score += 95;
-      else if (lang === 'hi-in') score += 30;
+      if (lang === 'en-in') s += 120;
+      else if (lang.startsWith('en')) s += 100;
     }
-    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) score += 65;
-    if (name.includes('google')) score += 20;
-    if (name.includes('natural') || name.includes('neural')) score += 25;
-    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat') || name.includes('david')) score -= 60;
-    return score;
+    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) s += 70;
+    if (name.includes('google')) s += 15;
+    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat') || name.includes('david')) s -= 80;
+    return s;
   };
 
-  const odiaSorted = voices.slice().sort((a, b) => scoreFor(b, 'odia') - scoreFor(a, 'odia'));
-  const engSorted  = voices.slice().sort((a, b) => scoreFor(b, 'english') - scoreFor(a, 'english'));
-  anchorVoices.odia = odiaSorted[0] || null;
-  anchorVoices.english = engSorted[0] || odiaSorted[0] || null;
-  return anchorVoices;
+  const sorted = voices.slice().sort((a, b) => score(b) - score(a));
+  singleFemaleVoice = sorted[0] || null;
+  return singleFemaleVoice;
 }
 
 if ('speechSynthesis' in window) {
-  pickAnchorVoices();
-  window.speechSynthesis.onvoiceschanged = () => { pickAnchorVoices(); };
+  pickSingleFemaleVoice(true);
+  window.speechSynthesis.onvoiceschanged = () => { pickSingleFemaleVoice(true); };
 }
 
-function splitByScript(text) {
-  const clean = String(text || '').trim();
-  if (!clean) return [];
-  const regex = /([\u0B00-\u0B7F\u0900-\u097F।]+)|([A-Za-z0-9\s\.,\?\-':/()]+)|([^\u0B00-\u0B7F\u0900-\u097FA-Za-z0-9\s\.,\?\-':/()]+)/g;
-  const segments = [];
-  let m;
-  while ((m = regex.exec(clean)) !== null) {
-    const seg = m[0].trim();
-    if (!seg) continue;
-    const isOdia = /[\u0B00-\u0B7F]/.test(seg);
-    const isHindi = /[\u0900-\u097F]/.test(seg);
-    segments.push({ text: seg, kind: (isOdia || isHindi) ? 'odia' : 'english' });
-  }
-  return segments;
-}
-
-function buildQuestionSpeechQueue(q) {
+function buildSingleLanguageSpeech(q) {
+  const odiaMode = isOdiaQuestion(q);
   const o = (q && q.options) ? q.options : {};
-  const qText = String((q && q.question) || '').trim();
-  const blocks = [
-    qText ? { label: 'A', text: qText } : null,
-    o.A ? { label: 'A', text: `Option A. ${o.A}` } : null,
-    o.B ? { label: 'B', text: `Option B. ${o.B}` } : null,
-    o.C ? { label: 'C', text: `Option C. ${o.C}` } : null,
-    o.D ? { label: 'D', text: `Option D. ${o.D}` } : null
+  const qText = cleanSpeechText(q && q.question);
+  const optA = cleanSpeechText(o.A);
+  const optB = cleanSpeechText(o.B);
+  const optC = cleanSpeechText(o.C);
+  const optD = cleanSpeechText(o.D);
+
+  if (odiaMode) {
+    const parts = [
+      qText ? `ପ୍ରଶ୍ନ: ${qText}।` : '',
+      optA ? `କ, ${optA}।` : '',
+      optB ? `ଖ, ${optB}।` : '',
+      optC ? `ଗ, ${optC}।` : '',
+      optD ? `ଘ, ${optD}।` : ''
+    ].filter(Boolean);
+    return { text: parts.join(' '), isOdia: true };
+  }
+
+  const parts = [
+    qText ? `Question: ${qText}.` : '',
+    optA ? `Option A, ${optA}.` : '',
+    optB ? `Option B, ${optB}.` : '',
+    optC ? `Option C, ${optC}.` : '',
+    optD ? `Option D, ${optD}.` : ''
   ].filter(Boolean);
-
-  const queue = [];
-  blocks.forEach((b, idx) => {
-    const prefix = idx === 0 ? ( /[\u0B00-\u0B7F]/.test(qText) ? [{ text: 'ପ୍ରଶ୍ନ. ', kind: 'odia' }] : [{ text: 'Question. ', kind: 'english' }] ) : [];
-    prefix.concat(splitByScript(b.text)).forEach(item => queue.push(item));
-  });
-  return queue;
-}
-
-function prewarmSpeechForQuestion(q) {
-  if (!q) return;
-  if (!ttsVoicesLoaded) pickAnchorVoices();
-  buildQuestionSpeechQueue(q);
+  return { text: parts.join(' '), isOdia: false };
 }
 
 let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
@@ -911,7 +889,6 @@ function toggleTts() {
 function stopSpeechNow() {
   ttsSessionId++;
   if (window.speechSynthesis) window.speechSynthesis.cancel();
-  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
 }
 function playBgm(stage) {
   if (!audioEnabled) { bgAudio.pause(); return; }
@@ -928,53 +905,31 @@ function playSfx(kind) {
   sfx.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
 }
 function speakQuestionObj(q) {
-  if (!ttsEnabled || !q) return;
+  if (!ttsEnabled || !q || !('speechSynthesis' in window)) return;
   stopSpeechNow();
   const session = ttsSessionId;
 
-  const queue = buildQuestionSpeechQueue(q);
-  if (!queue.length) return;
+  const built = buildSingleLanguageSpeech(q);
+  if (!built.text) return;
 
-  if (TTS_AUDIO_ENDPOINT) {
-    playBgm('duck');
-    const fullText = queue.map(x => x.text).join(' ');
-    ttsFallbackAudio = new Audio(`${TTS_AUDIO_ENDPOINT}?text=${encodeURIComponent(fullText)}`);
-    ttsFallbackAudio.volume = Math.max(0.3, Math.min(1, masterVol));
-    ttsFallbackAudio.play().catch(() => {});
-    ttsFallbackAudio.onended = () => { if (session === ttsSessionId && audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
-    return;
+  if (!ttsVoicesLoaded) pickSingleFemaleVoice(built.isOdia);
+  const voice = pickSingleFemaleVoice(built.isOdia) || singleFemaleVoice;
+
+  const utter = new SpeechSynthesisUtterance(built.text);
+  if (voice) {
+    utter.voice = voice;
+    utter.lang = voice.lang || (built.isOdia ? 'or-IN' : 'en-IN');
+  } else {
+    utter.lang = built.isOdia ? 'or-IN' : 'en-IN';
   }
-
-  if (!('speechSynthesis' in window)) return;
-  if (!ttsVoicesLoaded) pickAnchorVoices();
+  utter.rate = built.isOdia ? TTS_CONFIG.odiaRate : TTS_CONFIG.englishRate;
+  utter.pitch = built.isOdia ? TTS_CONFIG.odiaPitch : TTS_CONFIG.englishPitch;
+  utter.volume = Math.max(0.3, Math.min(1, masterVol));
 
   playBgm('duck');
-  let i = 0;
-  const speakNext = () => {
-    if (session !== ttsSessionId || !ttsEnabled) return;
-    if (i >= queue.length) {
-      if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer');
-      return;
-    }
-    const seg = queue[i++];
-    const utter = new SpeechSynthesisUtterance(seg.text);
-    if (seg.kind === 'odia') {
-      if (anchorVoices.odia) { utter.voice = anchorVoices.odia; utter.lang = anchorVoices.odia.lang || 'or-IN'; }
-      else utter.lang = 'or-IN';
-      utter.rate = TTS_CONFIG.odiaRate;
-      utter.pitch = TTS_CONFIG.odiaPitch;
-    } else {
-      if (anchorVoices.english) { utter.voice = anchorVoices.english; utter.lang = anchorVoices.english.lang || 'en-IN'; }
-      else utter.lang = 'en-IN';
-      utter.rate = TTS_CONFIG.englishRate;
-      utter.pitch = TTS_CONFIG.englishPitch;
-    }
-    utter.volume = Math.max(0.3, Math.min(1, masterVol));
-    utter.onend = speakNext;
-    utter.onerror = speakNext;
-    window.speechSynthesis.speak(utter);
-  };
-  speakNext();
+  utter.onend = () => { if (session === ttsSessionId && audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
+  utter.onerror = () => { if (session === ttsSessionId && audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
+  window.speechSynthesis.speak(utter);
 }
 function speakCurrentArenaQ() {
   if (ar.qs && typeof ar.idx === 'number' && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]);
@@ -1408,7 +1363,6 @@ function loadWinners() {
   });
 }
 
-/* ---- PASSWORD GENERATE & CHANGE ---- */
 function generatePassword() {
   const role = document.getElementById('pwdRoleSelect').value;
   callBackend('generatePassword', { role }, res => {
@@ -1429,7 +1383,6 @@ function changePassword() {
   });
 }
 
-/* ---- OPERATE SMARTBOARD QUIZ (2-WAY SYNC) ---- */
 function connectBoardRoom() {
   boardRoom = document.getElementById('boardRoomInput').value.trim() || 'SSVM-1';
   document.getElementById('boardSyncBadge').innerHTML = `<span class="sum-pill">Status: Connected (${boardRoom})</span>`;
@@ -1469,7 +1422,6 @@ function sendBoardCmd(cmd) {
   });
 }
 
-/* ---- CAMERA (NO VIDEO RECORDING; SWITCH CAMERA ACTIVE IN GAME) ---- */
 function startCamera() {
   stopCamera();
   const statusEl = document.getElementById('arCamStatus');
@@ -1667,7 +1619,6 @@ function renderArenaQ() {
   document.getElementById('arSubmitDeBtn').style.display = 'none';
   document.getElementById('arResetDeBtn').style.display = 'none';
   speakQuestionObj(q);
-  if (ar.qs[ar.idx + 1]) prewarmSpeechForQuestion(ar.qs[ar.idx + 1]);
   startArenaTimer();
 }
 
