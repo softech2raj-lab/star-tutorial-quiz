@@ -165,7 +165,8 @@
     display: none; position: fixed; inset: 0; z-index: 200;
     background-color: transparent;
     background-size: cover; background-position: center;
-    flex-direction: column; justify-content: space-between; padding: 10px 12px; overflow-y: auto;
+    flex-direction: column; justify-content: flex-start; gap: 10px;
+    padding: 10px 12px 16px; overflow-y: auto;
   }
   #arenaOverlay.show { display: flex; }
   #arenaOverlay.state-right { animation: blinkGreenArena 0.45s ease 3; background-color: rgba(21, 128, 61, 0.72) !important; }
@@ -176,10 +177,10 @@
     50% { background-color: rgba(22, 163, 74, 0.75); }
   }
 
-  /* CAMERA CIRCLE SLIGHTLY REDUCED & MOVED DOWN (NO HEADER TEXT OVERLAY) */
+  /* CAMERA CIRCLE LOWERED TO FIT BACKGROUND ARCH CLEANLY */
   .cam-stage {
     position: relative; display: flex; flex-direction: column; align-items: center;
-    margin: 56px 0 8px;
+    margin: 108px 0 14px;
   }
   .cam-ring {
     width: 258px; height: 258px; border-radius: 50%; padding: 6px;
@@ -221,7 +222,7 @@
   }
   .cam-btns { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
 
-  #arenaPlayArea { display: none; }
+  #arenaPlayArea { display: none; margin-top: 22px; }
   #arenaPlayArea.show { display: block; }
 
   .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 8px 0; }
@@ -256,7 +257,7 @@
   #arenaResultCard {
     display: none; background: rgba(12, 27, 77, 0.78);
     border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px;
-    text-align: center; margin: 8px 0;
+    text-align: center; margin: 22px 0 8px;
   }
   #arenaResultCard.show { display: block; }
   .res-name { font-size: 1.25rem; font-weight: 900; color: #fff; }
@@ -267,7 +268,7 @@
   }
   .res-pct { font-size: 1.15rem; font-weight: 900; color: #4ade80; margin-top: 6px; }
 
-  .arena-foot { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; flex-wrap: wrap; }
   .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
 
   /* PRINT AREA */
@@ -757,14 +758,14 @@
 <script>
 const BASE_URL = 'https://softech2raj-lab.github.io/star-tutorial-quiz/';
 const API_URL  = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
-const TTS_AUDIO_ENDPOINT = ''; // Optional: set Cloud/Apps Script female Odia MP3 URL if browser has no Odia voice
+const TTS_AUDIO_ENDPOINT = '';
 const SSVM_CLASSES = ['ଅଙ୍କୁର','ଅରୁଣ','ଉଦୟ','1','2','3','4','5','6','7','8','9','10'];
 const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'];
 const DEFAULT_TIMER_SEC = 25;
 const STORAGE_TAB_KEY = 'sts_mobile_active_tab_v2';
 const STORAGE_ADDQ_KEY = 'sts_mobile_addq_meta_v1';
 
-const BGM_BASE_FACTOR = 0.125; // ~50% reduced from previous 0.25
+const BGM_BASE_FACTOR = 0.125;
 const BGM_DUCK_FACTOR = 0.03;
 
 const BG_MAP = {
