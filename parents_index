@@ -102,7 +102,6 @@
       </div>
     </div>
 
-    <!-- 1. QUIZ -->
     <div id="pQuiz" class="pane active">
       <div class="card">
         <div class="title">🎮 Parent-Guided Quiz (25s Timer • Random / Serial)</div>
@@ -151,7 +150,6 @@
       </div>
     </div>
 
-    <!-- 2. LEARN -->
     <div id="pLearn" class="pane">
       <div class="card">
         <div class="title">📚 Learn (Verified Q&A)</div>
@@ -181,7 +179,6 @@
       <div id="plList"></div>
     </div>
 
-    <!-- 3. DAILY EXAM -->
     <div id="pDaily" class="pane">
       <div class="card">
         <div class="title">📅 Daily Exam Submission</div>
@@ -228,14 +225,38 @@ const AUDIO_MAP = {
 const bgAudio = new Audio(AUDIO_MAP.bg);
 bgAudio.loop = true;
 
+const FEMALE_HINTS = ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'aria', 'samantha', 'google हिन्दी', 'microsoft'];
 let audioOn = true, ttsOn = true, useFront = true, camStream = null;
 let pqList = [], pqIdx = 0, pqScore = 0, pqTimerId = null, pqLocked = false;
+
+function cleanText(raw) {
+  return String(raw || '').replace(/[_–—\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function pickFemaleVoice(isOdia) {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  const sorted = voices.slice().sort((a, b) => {
+    const score = (v) => {
+      const lang = String(v.lang || '').toLowerCase();
+      const name = String(v.name || '').toLowerCase();
+      let s = 0;
+      if (isOdia) { s += (lang.startsWith('or') || lang.startsWith('od')) ? 130 : (lang === 'hi-in' ? 45 : 25); }
+      else { s += (lang === 'en-in') ? 120 : (lang.startsWith('en') ? 100 : 10); }
+      if (FEMALE_HINTS.some(h => name.includes(h))) s += 70;
+      if (name.includes('male') || name.includes('ravi') || name.includes('prabhat')) s -= 80;
+      return s;
+    };
+    return score(b) - score(a);
+  });
+  return sorted[0] || null;
+}
 
 function toggleAudio() {
   audioOn = !audioOn;
   document.getElementById('pAudioBtn').textContent = audioOn ? '🔊 Audio ON' : '🔇 Audio OFF';
   if (!audioOn) bgAudio.pause();
-  else { bgAudio.volume = 0.2; bgAudio.play().catch(() => {}); }
+  else { bgAudio.volume = 0.125; bgAudio.play().catch(() => {}); }
 }
 function toggleTts() {
   ttsOn = !ttsOn;
@@ -246,20 +267,27 @@ function playSfx(k) {
   if (!audioOn) return;
   const a = new Audio(AUDIO_MAP[k]);
   a.volume = 1.0;
-  bgAudio.volume = 0.05;
+  bgAudio.volume = 0.03;
   a.play().catch(() => {});
-  a.onended = () => { if (audioOn) bgAudio.volume = 0.2; };
+  a.onended = () => { if (audioOn) bgAudio.volume = 0.125; };
 }
 function speakQ(q) {
-  if (!ttsOn || !('speechSynthesis' in window) || !q) return;
+  if (!ttsOn || !q || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const o = q.options || {};
-  const u = new SpeechSynthesisUtterance(`${q.question}. A: ${o.A||''}. B: ${o.B||''}. C: ${o.C||''}. D: ${o.D||''}`);
-  const v = window.speechSynthesis.getVoices();
-  const od = v.find(x => /or/i.test(x.lang));
-  if (od) u.voice = od;
-  bgAudio.volume = 0.05;
-  u.onend = () => { if (audioOn) bgAudio.volume = 0.2; };
+  const combined = `${q.question || ''} ${o.A||''} ${o.B||''} ${o.C||''} ${o.D||''}`;
+  const isOdia = /[\u0B00-\u0B7F]/.test(combined);
+  const qT = cleanText(q.question), aT = cleanText(o.A), bT = cleanText(o.B), cT = cleanText(o.C), dT = cleanText(o.D);
+  const text = isOdia
+    ? `ପ୍ରଶ୍ନ: ${qT}। କ, ${aT}। ଖ, ${bT}। ଗ, ${cT}। ଘ, ${dT}।`
+    : `Question: ${qT}. Option A, ${aT}. Option B, ${bT}. Option C, ${cT}. Option D, ${dT}.`;
+  const u = new SpeechSynthesisUtterance(text);
+  const v = pickFemaleVoice(isOdia);
+  if (v) { u.voice = v; u.lang = v.lang || (isOdia ? 'or-IN' : 'en-IN'); }
+  u.rate = isOdia ? 1.08 : 1.06;
+  u.pitch = 1.12;
+  bgAudio.volume = 0.03;
+  u.onend = () => { if (audioOn) bgAudio.volume = 0.125; };
   window.speechSynthesis.speak(u);
 }
 
@@ -268,14 +296,12 @@ function onSchoolSelect(schoolId, clsId, starWrapId) {
   document.body.style.backgroundImage = `url('${BG_MAP[val] || BG_MAP.SSVM}')`;
   if (starWrapId) document.getElementById(starWrapId).classList.toggle('hidden', val !== 'Star Tutorial');
 }
-
 function switchTab(id, btn) {
   document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if (btn) btn.classList.add('active');
 }
-
 async function startCam() {
   if (camStream) camStream.getTracks().forEach(t => t.stop());
   const v = document.getElementById('pVideo');
@@ -313,17 +339,14 @@ async function startParentQuiz() {
   const order = document.getElementById('pqOrder').value;
 
   let list = await postApi('parent_getQuestions', { school: source, className: cls, subject: 'All', topic: 'All' });
-  if (!Array.isArray(list) || !list.length) {
-    alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
-    return;
-  }
+  if (!Array.isArray(list) || !list.length) { alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।'); return; }
   if (order === 'random') {
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [list[i],list[j]] = [list[j],list[i]]; }
   }
   pqList = list.slice(0, count);
   pqIdx = 0; pqScore = 0;
   document.getElementById('pqArena').classList.remove('hidden');
-  if (audioOn) { bgAudio.volume = 0.2; bgAudio.play().catch(() => {}); }
+  if (audioOn) { bgAudio.volume = 0.125; bgAudio.play().catch(() => {}); }
   renderParentQ();
 }
 
@@ -362,10 +385,7 @@ function renderParentQ() {
 }
 
 function nextParentQ() {
-  if (pqIdx + 1 >= pqList.length) {
-    alert(`Quiz Complete! Score: ${pqScore}/${pqList.length}`);
-    return;
-  }
+  if (pqIdx + 1 >= pqList.length) { alert(`Quiz Complete! Score: ${pqScore}/${pqList.length}`); return; }
   pqIdx++; renderParentQ();
 }
 
