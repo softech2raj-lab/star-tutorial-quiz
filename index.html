@@ -42,7 +42,7 @@
 
   .body-overlay {
     min-height: 100vh;
-    background: rgba(4, 11, 36, 0.78);
+    background: rgba(4, 11, 36, 0.72);
   }
 
   .topbar {
@@ -160,50 +160,58 @@
   .board-q-box.flash-right { animation: blinkGreenArena 0.45s ease 3; background: var(--ok); border-radius: 12px; }
   .board-q-box.flash-wrong { background: var(--bad); border-radius: 12px; }
 
-  /* SOLID OPAQUE DARK ROYAL BLUE ARENA + FEEDBACK STATES */
+  /* TRANSPARENT ARENA OVER BACKGROUND GRAPHIC */
   #arenaOverlay {
     display: none; position: fixed; inset: 0; z-index: 200;
-    background-color: #040b24;
-    background-image: radial-gradient(circle at 50% 25%, #0c1f5c, #040b24 72%);
+    background-color: transparent;
     background-size: cover; background-position: center;
     flex-direction: column; justify-content: space-between; padding: 10px 12px; overflow-y: auto;
   }
   #arenaOverlay.show { display: flex; }
-  #arenaOverlay.state-right { animation: blinkGreenArena 0.45s ease 3; background-color: #15803d !important; }
-  #arenaOverlay.state-wrong, #arenaOverlay.state-timeout { background-color: #991b1b !important; }
+  #arenaOverlay.state-right { animation: blinkGreenArena 0.45s ease 3; background-color: rgba(21, 128, 61, 0.72) !important; }
+  #arenaOverlay.state-wrong, #arenaOverlay.state-timeout { background-color: rgba(153, 27, 27, 0.78) !important; }
 
   @keyframes blinkGreenArena {
-    0%, 100% { background-color: #040b24; }
-    50% { background-color: #16a34a; }
+    0%, 100% { background-color: transparent; }
+    50% { background-color: rgba(22, 163, 74, 0.75); }
   }
 
+  /* RED RIBBON REMOVED — CLEAN TEXT OVER BACKGROUND */
   .ribbon-head {
     position: relative; text-align: center;
-    background: linear-gradient(180deg, #ef4444, #b91c1c 68%, #7f1d1d);
-    border: 3px solid var(--gold); border-radius: 26px 26px 14px 14px;
-    padding: 8px 12px 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    background: transparent; border: none; box-shadow: none;
+    padding: 6px 8px 2px;
   }
-  .arena-school { font-size: 1.05rem; font-weight: 900; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.65); line-height: 1.15; }
-  .arena-sub-tag { font-size: 1.22rem; font-weight: 900; color: var(--gold); text-shadow: 0 2px 6px rgba(0,0,0,0.75); line-height: 1.1; }
+  .arena-school {
+    font-size: 1.08rem; font-weight: 900; color: #fff; line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9);
+  }
+  .arena-sub-tag {
+    font-size: 1.24rem; font-weight: 900; color: var(--gold); line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9);
+  }
   .arena-phones {
-    display: inline-block; margin-top: 4px; padding: 3px 14px; border-radius: 999px;
-    background: linear-gradient(180deg, #fef08a, #f59e0b); color: #0f172a;
-    border: 2px solid #92400e; font-size: 0.84rem; font-weight: 900;
+    display: inline-block; margin-top: 4px; padding: 2px 12px; border-radius: 999px;
+    background: rgba(10, 18, 46, 0.55); color: #fef08a;
+    border: 1px solid rgba(250, 204, 21, 0.65); font-size: 0.82rem; font-weight: 800;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
   }
 
+  /* LARGER CAMERA CIRCLE MOVED DOWN */
   .cam-stage {
-    position: relative; display: flex; flex-direction: column; align-items: center; margin: 10px 0 4px;
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    margin: 34px 0 8px;
   }
   .cam-ring {
-    width: 240px; height: 240px; border-radius: 50%; padding: 6px;
+    width: 296px; height: 296px; border-radius: 50%; padding: 6px;
     background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a);
-    box-shadow: 0 0 0 3px #78350f, 0 0 28px rgba(250,204,21,0.85);
+    box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 28px rgba(250,204,21,0.8);
     display: flex; align-items: center; justify-content: center; transition: 0.2s ease;
   }
-  .cam-ring.playing { width: 210px; height: 210px; }
+  .cam-ring.playing { width: 306px; height: 306px; }
   .cam-box {
     width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-    background: #050d26; position: relative; display: flex; align-items: center; justify-content: center;
+    background: rgba(5, 13, 38, 0.45); position: relative; display: flex; align-items: center; justify-content: center;
   }
   .cam-circle { width: 100%; height: 100%; object-fit: cover; }
   .cam-circle.mirror { transform: scaleX(-1); }
@@ -211,57 +219,65 @@
   .cam-status {
     position: absolute; inset: 0; display: none; flex-direction: column;
     align-items: center; justify-content: center; text-align: center;
-    padding: 14px; font-size: 0.78rem; line-height: 1.35; color: #fde68a; background: #07112e;
+    padding: 14px; font-size: 0.78rem; line-height: 1.35; color: #fde68a; background: rgba(7, 17, 46, 0.72);
+  }
+
+  /* STUDENT ROW WITH SIDE LOGOS (LEFT: SWITCH CAM, RIGHT: READ) */
+  .player-meta-row {
+    margin-top: -14px; z-index: 4;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
   }
   .arena-player {
-    margin-top: -12px; z-index: 3; padding: 5px 18px; border-radius: 999px;
-    background: linear-gradient(180deg, #9333ea, #4c1d95);
-    border: 2.5px solid var(--gold); color: #fff; font-size: 0.92rem; font-weight: 900;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    padding: 5px 18px; border-radius: 999px;
+    background: rgba(76, 29, 149, 0.72);
+    border: 2px solid var(--gold); color: #fff; font-size: 0.92rem; font-weight: 900;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
+  .side-logo-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid var(--gold); background: rgba(12, 27, 77, 0.65);
+    color: #fff; font-size: 0.95rem; font-weight: 900; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.55);
   }
   .cam-btns { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
 
   #arenaPlayArea { display: none; }
   #arenaPlayArea.show { display: block; }
 
-  .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 6px 0 8px; }
-  .pill-timer {
-    background: linear-gradient(180deg, #fef08a, #d97706); border: 2.5px solid #fff;
-    padding: 6px 8px; border-radius: 999px; font-weight: 900; font-size: 0.96rem; color: #090d16; text-align: center;
+  .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 8px 0; }
+  .pill-timer, .pill-prog, .pill-score {
+    padding: 6px 8px; border-radius: 999px; font-weight: 900; text-align: center;
+    background: rgba(12, 27, 77, 0.45); border: 2px solid var(--gold); color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.95);
   }
-  .pill-timer.warn { background: linear-gradient(180deg, #fde047, #ca8a04); }
-  .pill-timer.crit { background: linear-gradient(180deg, #ef4444, #991b1b); color: #fff; }
-  .pill-prog {
-    background: linear-gradient(180deg, #1d4ed8, #0f172a); border: 2.5px solid var(--gold);
-    padding: 6px 8px; border-radius: 999px; font-weight: 900; color: #fff; text-align: center;
-  }
-  .pill-score {
-    background: linear-gradient(180deg, #fef08a, #d97706); border: 2.5px solid #fff;
-    padding: 6px 8px; border-radius: 999px; font-weight: 900; color: #090d16; text-align: center;
-  }
+  .pill-timer.warn { border-color: #fde047; color: #fef08a; }
+  .pill-timer.crit { background: rgba(185, 28, 28, 0.72); border-color: #fecaca; color: #fff; }
 
   .arena-q {
-    background: linear-gradient(180deg, #172554, #071133);
-    border: 2.5px solid var(--gold); border-radius: 999px; padding: 10px 16px;
-    font-size: clamp(0.88rem, 3.6vw, 1.06rem); font-weight: 800; line-height: 1.25;
+    background: rgba(12, 27, 77, 0.45);
+    border: 2px solid var(--gold); border-radius: 999px; padding: 10px 16px;
+    font-size: clamp(0.9rem, 3.6vw, 1.08rem); font-weight: 800; line-height: 1.25;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
   }
   .arena-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .a-opt {
-    padding: 10px 12px; border-radius: 999px; border: 2.5px solid var(--gold);
-    background: linear-gradient(180deg, #2563eb, #1e3a8a); color: #fff;
-    font-size: clamp(0.76rem, 3.1vw, 0.94rem); font-weight: 800; text-align: left;
+    padding: 10px 12px; border-radius: 999px; border: 2px solid var(--gold);
+    background: rgba(29, 78, 216, 0.36); color: #fff;
+    font-size: clamp(0.78rem, 3.1vw, 0.96rem); font-weight: 800; text-align: left;
     cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.95);
   }
-  .a-opt .opt-key { font-size: 0.9em; margin-right: 3px; color: var(--gold); }
-  .a-opt.selected { outline: 3px solid #fff; background: linear-gradient(180deg, #f59e0b, #92400e); }
-  .a-opt.correct { background: linear-gradient(180deg, #22c55e, #15803d) !important; border-color: #fef08a !important; }
-  .a-opt.wrong { background: linear-gradient(180deg, #ef4444, #991b1b) !important; border-color: #fecaca !important; }
+  .a-opt .opt-key { margin-right: 4px; color: var(--gold); }
+  .a-opt.selected { outline: 3px solid #fff; background: rgba(217, 119, 6, 0.65); }
+  .a-opt.correct { background: rgba(21, 128, 61, 0.85) !important; border-color: #fef08a !important; }
+  .a-opt.wrong { background: rgba(153, 27, 27, 0.85) !important; border-color: #fecaca !important; }
 
   #arenaResultCard {
-    display: none; background: linear-gradient(180deg, #172554, #091336);
+    display: none; background: rgba(12, 27, 77, 0.78);
     border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px;
-    text-align: center; margin: 8px 0; box-shadow: 0 0 28px rgba(250,204,21,0.45);
+    text-align: center; margin: 8px 0;
   }
   #arenaResultCard.show { display: block; }
   .res-name { font-size: 1.25rem; font-weight: 900; color: #fff; }
@@ -321,7 +337,7 @@
   </div>
 </div>
 
-<!-- CAPSULES (EXISTING + PASSWORD + OPERATE SMARTBOARD QUIZ) -->
+<!-- CAPSULES -->
 <div class="capsules">
   <button class="cap active" data-tab="tQuiz" onclick="openTab('tQuiz', this)">🎮 Quiz</button>
   <button class="cap" data-tab="tLearn" onclick="openTab('tLearn', this)">📚 Learn</button>
@@ -717,10 +733,13 @@
           <div id="arCamStatus" class="cam-status"></div>
         </div>
       </div>
-      <div class="arena-player" id="arPlayerInfo">Student - Class 8</div>
+      <div class="player-meta-row">
+        <button type="button" class="side-logo-btn" title="Switch Camera" onclick="flipCamera()">🔄</button>
+        <div class="arena-player" id="arPlayerInfo">Student - Class 8</div>
+        <button type="button" class="side-logo-btn" title="Read Aloud" onclick="speakCurrentArenaQ()">🔊</button>
+      </div>
       <input id="arNativeCamInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="handleNativePhoto(this)" />
       <div class="cam-btns" id="arCamControls">
-        <button class="btn btn-sm btn-blue" onclick="flipCamera()">🔄 Switch</button>
         <button class="btn btn-sm btn-gold" onclick="startCamera()">📷 Retry Cam</button>
         <button class="btn btn-sm btn-ok" id="arSnapBtn" onclick="openNativeCamera()">📸 Snap Photo</button>
       </div>
@@ -731,10 +750,6 @@
         <div class="pill-timer" id="arTimer">⏱ 25s</div>
         <div class="pill-prog" id="arProgress">Q 1/20</div>
         <div class="pill-score" id="arScore">Score: 0</div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:6px;">
-        <button class="btn btn-sm btn-blue" onclick="flipCamera()">🔄 Switch Camera</button>
-        <button class="btn btn-sm btn-ghost" onclick="speakCurrentArenaQ()">🔊 Read</button>
       </div>
       <div class="arena-q" id="arQText" title="">Loading...</div>
       <div class="arena-opts">
@@ -789,6 +804,14 @@ const AUDIO_MAP = {
 const bgAudio = new Audio(AUDIO_MAP.bg);
 bgAudio.loop = true;
 
+const TTS_CONFIG = {
+  femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'google हिन्दी', 'microsoft'],
+  rate: 0.92,
+  pitch: 1.08
+};
+let selectedTtsVoice = null;
+let ttsVoicesLoaded = false;
+
 let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
 let unlockedRoles = new Set();
 let boardPollTimer = null, boardRoom = 'SSVM-1';
@@ -798,6 +821,47 @@ let qActionMap = {}, gActionMap = {};
 let quizMode = 'single', camStream = null, useFrontCam = true;
 let usedQuestionIds = new Set();
 let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null };
+
+function pickBestFemaleVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  ttsVoicesLoaded = true;
+  const scoreVoice = (v) => {
+    const lang = String(v.lang || '').toLowerCase();
+    const name = String(v.name || '').toLowerCase();
+    let score = 0;
+    if (lang.startsWith('or') || lang.startsWith('od')) score += 100;
+    else if (lang === 'hi-in') score += 45;
+    else if (lang === 'en-in') score += 35;
+    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) score += 50;
+    if (name.includes('google')) score += 15;
+    if (name.includes('natural') || name.includes('neural')) score += 20;
+    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat')) score -= 40;
+    return score;
+  };
+  const sorted = voices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
+  selectedTtsVoice = sorted[0] || null;
+  return selectedTtsVoice;
+}
+
+if ('speechSynthesis' in window) {
+  pickBestFemaleVoice();
+  window.speechSynthesis.onvoiceschanged = () => { pickBestFemaleVoice(); };
+}
+
+function formatQuestionForClearSpeech(q) {
+  const o = (q && q.options) ? q.options : {};
+  const qText = String((q && q.question) || '').trim();
+  const parts = [
+    qText ? `ପ୍ରଶ୍ନ: ${qText}।` : '',
+    o.A ? `କ, ${o.A}।` : '',
+    o.B ? `ଖ, ${o.B}।` : '',
+    o.C ? `ଗ, ${o.C}।` : '',
+    o.D ? `ଘ, ${o.D}।` : ''
+  ].filter(Boolean);
+  return parts.join(' ');
+}
 
 async function preCacheAudio() {
   if (!('caches' in window)) return;
@@ -825,41 +889,47 @@ function toggleTts() {
 }
 function playBgm(stage) {
   if (!audioEnabled) { bgAudio.pause(); return; }
-  const factor = stage === 'duck' ? 0.06 : 0.25; // 25% background music
+  const factor = stage === 'duck' ? 0.06 : 0.25;
   bgAudio.volume = Math.max(0, Math.min(1, masterVol * factor));
   bgAudio.play().catch(() => {});
 }
 function playSfx(kind) {
   if (!audioEnabled) return;
   const sfx = new Audio(AUDIO_MAP[kind] || AUDIO_MAP.right);
-  sfx.volume = Math.max(0, Math.min(1, masterVol * 1.0)); // 100% answer SFX
+  sfx.volume = Math.max(0, Math.min(1, masterVol * 1.0));
   playBgm('duck');
   sfx.play().catch(() => {});
   sfx.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
 }
 function speakQuestionObj(q) {
-  if (!ttsEnabled || !('speechSynthesis' in window) || !q) return;
+  if (!ttsEnabled || !q || !('speechSynthesis' in window)) return;
+  const text = formatQuestionForClearSpeech(q);
+  if (!text) return;
   window.speechSynthesis.cancel();
-  const opts = q.options || {};
-  const text = `${q.question}. A: ${opts.A || ''}. B: ${opts.B || ''}. C: ${opts.C || ''}. D: ${opts.D || ''}`;
+  if (!ttsVoicesLoaded) pickBestFemaleVoice();
   const utter = new SpeechSynthesisUtterance(text);
-  const voices = window.speechSynthesis.getVoices();
-  const odia = voices.find(v => /or/i.test(v.lang));
-  const enIn = voices.find(v => /en-IN/i.test(v.lang));
-  if (odia) utter.voice = odia;
-  else if (enIn) utter.voice = enIn;
+  if (selectedTtsVoice) {
+    utter.voice = selectedTtsVoice;
+    utter.lang = selectedTtsVoice.lang || 'or-IN';
+  } else {
+    utter.lang = 'or-IN';
+  }
+  utter.rate = TTS_CONFIG.rate;
+  utter.pitch = TTS_CONFIG.pitch;
+  utter.volume = Math.max(0.2, Math.min(1, masterVol));
   playBgm('duck');
-  utter.onend = () => { if (audioEnabled) playBgm('timer'); };
+  utter.onend = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
+  utter.onerror = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
   window.speechSynthesis.speak(utter);
 }
 function speakCurrentArenaQ() {
-  if (ar.qs && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]);
+  if (ar.qs && typeof ar.idx === 'number' && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]);
 }
 
 function applySchoolBg(schoolVal) {
   const bgUrl = BG_MAP[schoolVal] || BG_MAP.SSVM;
   document.body.style.backgroundImage = `url('${bgUrl}')`;
-  document.getElementById('arenaOverlay').style.backgroundImage = `linear-gradient(rgba(4,11,36,0.78), rgba(4,11,36,0.88)), url('${bgUrl}')`;
+  document.getElementById('arenaOverlay').style.backgroundImage = `url('${bgUrl}')`;
 }
 
 function isStandaloneHostedEnv() {
@@ -1510,7 +1580,7 @@ function openDailySetup() {
 }
 
 function beginGameQuestions() {
-  document.getElementById('arCamControls').style.display = 'none'; // Snap & Retry hidden; Switch stays in-game
+  document.getElementById('arCamControls').style.display = 'none';
   document.getElementById('arCamRing').classList.add('playing');
   document.getElementById('arStartGameBtn').style.display = 'none';
   document.getElementById('arenaResultCard').classList.remove('show');
