@@ -9,6 +9,7 @@
     --bg: #040b24;
     --card: #0c1b4d;
     --card-2: #122666;
+    --blue: #00d2ff;
     --gold: #facc15;
     --amber: #f59e0b;
     --ok: #22c55e;
@@ -17,12 +18,12 @@
     --muted: #cbd5e1;
     --border: #3b82f6;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Nirmala UI, Noto Sans Oriya, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Nirmala UI, Noto Sans Oriya, sans-serif; -webkit-tap-highlight-color: transparent; }
   body {
     background: var(--bg) url('https://softech2raj-lab.github.io/star-tutorial-quiz/images_ssvm.jpg') center/cover fixed;
     color: var(--text); min-height: 100vh;
   }
-  .overlay { min-height: 100vh; background: rgba(4, 11, 36, 0.84); padding-bottom: 48px; }
+  .overlay { min-height: 100vh; background: rgba(4, 11, 36, 0.78); padding-bottom: 56px; }
   .topbar {
     position: sticky; top: 0; z-index: 30;
     background: linear-gradient(90deg, #06133a, #1d1459);
@@ -30,30 +31,48 @@
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   }
   .brand { font-size: 1rem; font-weight: 900; color: var(--gold); }
-  .sub { font-size: 0.75rem; color: var(--muted); }
+  .sub { font-size: 0.74rem; color: var(--muted); }
   .mini-btn {
-    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold);
-    background: #132c73; color: #fff; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+    padding: 5px 11px; border-radius: 999px; border: 1.5px solid var(--gold);
+    background: #132c73; color: #fff; font-size: 0.76rem; font-weight: 800; cursor: pointer;
   }
-  .tabs { display: flex; gap: 8px; padding: 10px; max-width: 780px; margin: 0 auto; flex-wrap: wrap; }
-  .tab {
-    flex: 1; min-width: 96px; padding: 9px 12px; border-radius: 999px;
-    border: 1.5px solid var(--border); background: var(--card-2); color: #fff;
-    font-weight: 800; cursor: pointer;
+  .capsules {
+    position: sticky; top: 56px; z-index: 29;
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px;
+    background: rgba(4, 11, 36, 0.96); border-bottom: 1px solid #2563eb; scrollbar-width: none;
+    max-width: 820px; margin: 0 auto;
   }
-  .tab.active { background: linear-gradient(90deg, var(--gold), var(--amber)); color: #071029; border-color: #fff; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 0 12px; }
+  .capsules::-webkit-scrollbar { display: none; }
+  .cap {
+    flex-shrink: 0; padding: 8px 15px; border-radius: 999px;
+    background: var(--card-2); border: 1.5px solid #3b82f6; color: #e2e8f0;
+    font-size: 0.86rem; font-weight: 800; cursor: pointer;
+  }
+  .cap.active {
+    background: linear-gradient(90deg, var(--gold), var(--amber));
+    color: #071029; border-color: #fff; box-shadow: 0 0 14px rgba(250,204,21,0.55);
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 12px; }
   .pane { display: none; }
   .pane.active { display: block; }
-  .card { background: rgba(12, 27, 77, 0.94); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .card {
+    background: rgba(12, 27, 77, 0.92); border: 1.5px solid var(--gold);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
   .title { font-size: 1rem; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
   label { display: block; font-size: 0.78rem; color: var(--muted); margin: 7px 0 3px; font-weight: 700; }
   input, select {
-    width: 100%; padding: 10px 11px; border-radius: 10px;
+    width: 100%; padding: 10px 11px; border-radius: 12px;
     border: 1.5px solid #3b82f6; background: #14286b; color: #fff; font-size: 0.92rem;
   }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .hidden { display: none !important; }
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  .mark-chip {
+    padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--gold);
+    background: var(--card-2); color: var(--gold); font-weight: 800; cursor: pointer;
+  }
+  .mark-chip.active { background: var(--gold); color: #05091a; }
   .btn {
     width: 100%; padding: 11px 14px; border-radius: 12px; border: none;
     font-size: 0.92rem; font-weight: 900; cursor: pointer; margin-top: 10px;
@@ -61,17 +80,45 @@
   .btn-ok { background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; }
   .btn-gold { background: linear-gradient(180deg, #fde047, #d97706); color: #090d16; }
   .btn-blue { background: linear-gradient(180deg, #38bdf8, #1d4ed8); color: #fff; }
-  .cam-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-  .cam-ring { width: 88px; height: 88px; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold); background: #000; }
+  .btn-bad { background: linear-gradient(180deg, #f87171, #b91c1c); color: #fff; }
+  .btn-sm { padding: 7px 12px; width: auto; margin-top: 0; font-size: 0.82rem; border-radius: 999px; }
+
+  .cam-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .cam-ring { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; border: 3px solid var(--gold); background: #000; }
   video { width: 100%; height: 100%; object-fit: cover; }
   .mirror { transform: scaleX(-1); }
-  .opt-btn {
-    width: 100%; text-align: left; padding: 10px 12px; margin-top: 7px;
-    border-radius: 12px; border: 1.5px solid var(--gold); background: #132c73; color: #fff; font-weight: 800; cursor: pointer;
+
+  .item-card { background: var(--card-2); border: 1.5px solid #3b82f6; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .meta-badge { display: inline-block; background: #071233; color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+
+  /* ARENA */
+  #arenaOverlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background-color: transparent; background-size: cover; background-position: center;
+    flex-direction: column; justify-content: flex-start; gap: 10px; padding: 12px; overflow-y: auto;
   }
-  .opt-btn.ok { background: #15803d; }
-  .opt-btn.bad { background: #991b1b; }
-  .qa-item { background: var(--card-2); border: 1px solid #3b82f6; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+  #arenaOverlay.show { display: flex; }
+  #arenaOverlay.state-right { animation: blinkGreen 0.45s ease 3; background-color: rgba(21, 128, 61, 0.72) !important; }
+  #arenaOverlay.state-wrong, #arenaOverlay.state-timeout { background-color: rgba(153, 27, 27, 0.78) !important; }
+  @keyframes blinkGreen { 0%,100% { background-color: transparent; } 50% { background-color: rgba(22,163,74,0.75); } }
+
+  .cam-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin: 92px 0 10px; }
+  .cam-ring { width: 254px; height: 254px; border-radius: 50%; padding: 6px; background: conic-gradient(#fef08a,#f59e0b,#b45309,#fde047,#fef08a); display: flex; align-items: center; justify-content: center; }
+  .cam-box { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: rgba(5,13,38,0.45); }
+  .player-meta-row { margin-top: -14px; z-index: 4; display: flex; align-items: center; gap: 10px; }
+  .arena-player { padding: 5px 18px; border-radius: 999px; background: rgba(76,29,149,0.78); border: 2px solid var(--gold); font-weight: 900; }
+  .side-logo-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); background: rgba(12,27,77,0.7); color: #fff; font-weight: 900; cursor: pointer; }
+
+  .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 8px 0; }
+  .pill-box { padding: 6px 8px; border-radius: 999px; font-weight: 900; text-align: center; background: rgba(12,27,77,0.55); border: 2px solid var(--gold); text-shadow: 0 1px 6px rgba(0,0,0,0.95); }
+  .arena-q { background: rgba(12,27,77,0.55); border: 2px solid var(--gold); border-radius: 999px; padding: 10px 16px; font-weight: 800; text-align: center; margin-bottom: 8px; text-shadow: 0 2px 8px rgba(0,0,0,0.95); }
+  .arena-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .a-opt { padding: 10px 12px; border-radius: 999px; border: 2px solid var(--gold); background: rgba(29,78,216,0.45); color: #fff; font-weight: 800; text-align: left; cursor: pointer; text-shadow: 0 1px 6px rgba(0,0,0,0.95); }
+  .a-opt.selected { outline: 3px solid #fff; background: rgba(217,119,6,0.75); }
+  .a-opt.correct { background: rgba(21,128,61,0.88) !important; }
+  .a-opt.wrong { background: rgba(153,27,27,0.88) !important; }
+  .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }
+  .arena-foot .btn { flex: 1; margin-top: 0; border-radius: 999px; }
 </style>
 </head>
 <body>
@@ -79,7 +126,7 @@
   <div class="topbar">
     <div>
       <div class="brand">👨‍👩‍👧 PARENTS PORTAL</div>
-      <div class="sub">Quiz • Learn • Daily Exam</div>
+      <div class="sub">Quiz • Learn • Daily Exam • Winners</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center;">
       <button class="mini-btn" id="pAudioBtn" onclick="toggleAudio()">🔊 Audio ON</button>
@@ -87,10 +134,12 @@
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('pQuiz', this)">🎮 Quiz</button>
-    <button class="tab" onclick="switchTab('pLearn', this)">📚 Learn</button>
-    <button class="tab" onclick="switchTab('pDaily', this)">📅 Daily Exam</button>
+  <!-- EXACT 4 CAPSULE TABS MATCHING MOBILE VIEW -->
+  <div class="capsules">
+    <button class="cap active" data-tab="pQuiz" onclick="switchTab('pQuiz', this)">🎮 Quiz</button>
+    <button class="cap" data-tab="pLearn" onclick="switchTab('pLearn', this)">📚 Learn</button>
+    <button class="cap" data-tab="pDaily" onclick="switchTab('pDaily', this)">📅 Daily Exam</button>
+    <button class="cap" data-tab="pWinners" onclick="switchTab('pWinners', this)">🏅 Winners</button>
   </div>
 
   <div class="wrap">
@@ -102,29 +151,43 @@
       </div>
     </div>
 
+    <!-- 1. QUIZ -->
     <div id="pQuiz" class="pane active">
       <div class="card">
-        <div class="title">🎮 Parent-Guided Quiz (25s Timer • Random / Serial)</div>
+        <div class="title">🎮 Quiz Mode (Default 25s Timer • Random / Serial)</div>
         <div class="row2">
+          <button class="btn btn-blue" onclick="setQuizMode('single')">👤 Single Person</button>
+          <button class="btn btn-gold" onclick="setQuizMode('dual')">👥 Dual Person</button>
+        </div>
+        <div class="row2" style="margin-top:6px;">
           <div>
             <label>School</label>
-            <select id="pqSchool" onchange="onSchoolSelect('pqSchool','pqClass','pqStarWrap')">
-              <option value="SSVM">SSVM</option>
-              <option value="Xavier">Xavier</option>
+            <select id="pqSchool" onchange="onSchoolSelect('pqSchool','pqClass','pqStarWrap'); refreshTopics('pq');">
+              <option value="SSVM">Saraswati Sishu Vidya Mandir</option>
+              <option value="Xavier">St. Xavier's International Play School</option>
               <option value="Star Tutorial">Star Tutorial</option>
             </select>
           </div>
-          <div>
-            <label>Class</label>
-            <select id="pqClass">
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-              <option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option>
-            </select>
-          </div>
+          <div><label>Class</label><select id="pqClass" onchange="refreshTopics('pq')"></select></div>
         </div>
         <div id="pqStarWrap" class="hidden">
-          <label>Star Tutorial Source</label>
-          <select id="pqStarSource"><option value="SSVM">SSVM</option><option value="Xavier">Xavier</option></select>
+          <label>Star Tutorial Question Source (SSVM / Xavier)</label>
+          <select id="pqStarSource" onchange="refreshTopics('pq')">
+            <option value="SSVM">SSVM</option>
+            <option value="Xavier">Xavier</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div>
+            <label>Subject</label>
+            <select id="pqSubject" onchange="refreshTopics('pq')">
+              <option value="All">All Subjects</option>
+              <option>MIL</option><option>Math</option><option>English</option>
+              <option>Science</option><option>History</option><option>Geography</option>
+              <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
+            </select>
+          </div>
+          <div><label>Topic</label><select id="pqTopic"><option value="All">All Topics</option></select></div>
         </div>
         <div class="row2">
           <div>
@@ -132,184 +195,218 @@
             <select id="pqOrder"><option value="random">Random</option><option value="serial">Serially</option></select>
           </div>
           <div>
-            <label>Questions</label>
-            <select id="pqCount"><option value="10">10</option><option value="20" selected>20</option><option value="25">25</option></select>
+            <label><input type="checkbox" id="pqTimerOn" checked style="width:auto;" /> Timer (25s)</label>
+            <input id="pqTimerSec" type="number" value="25" min="5" max="300" />
           </div>
+        </div>
+        <label>Marks / Total Questions</label>
+        <div class="chip-row">
+          <button class="mark-chip" onclick="setMarks(10,this)">10</button>
+          <button class="mark-chip active" onclick="setMarks(20,this)">20</button>
+          <button class="mark-chip" onclick="setMarks(25,this)">25</button>
+          <button class="mark-chip" onclick="setMarks(50,this)">50</button>
+          <button class="mark-chip" onclick="setMarks(100,this)">100</button>
+        </div>
+        <input id="pqCount" type="number" value="20" min="1" max="500" />
+        <div id="pqSingleBox"><label>Student Name</label><input id="pqP1" placeholder="ପିଲାର ନାଁ" /></div>
+        <div id="pqDualBox" class="hidden row2">
+          <div><label>Player 1</label><input id="pqD1" /></div>
+          <div><label>Player 2</label><input id="pqD2" /></div>
         </div>
         <button class="btn btn-ok" onclick="startParentQuiz()">▶ Start Quiz</button>
       </div>
-      <div id="pqArena" class="card hidden">
-        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px;">
-          <span id="pqProg">Q 1/20</span>
-          <span id="pqTimer">⏱ 25s</span>
-          <span id="pqScore">Score: 0</span>
-        </div>
-        <h3 id="pqText" style="margin-bottom:8px;"></h3>
-        <div id="pqOpts"></div>
-        <button class="btn btn-gold" onclick="nextParentQ()">Next →</button>
-      </div>
     </div>
 
+    <!-- 2. LEARN -->
     <div id="pLearn" class="pane">
       <div class="card">
         <div class="title">📚 Learn (Verified Q&A)</div>
         <div class="row2">
           <div>
             <label>School</label>
-            <select id="plSchool" onchange="onSchoolSelect('plSchool','plClass','plStarWrap')">
-              <option value="SSVM">SSVM</option>
-              <option value="Xavier">Xavier</option>
+            <select id="plSchool" onchange="onSchoolSelect('plSchool','plClass','plStarWrap'); refreshTopics('pl');">
+              <option value="SSVM">SSVM (ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର)</option>
+              <option value="Xavier">St. Xavier's International Play School</option>
               <option value="Star Tutorial">Star Tutorial</option>
             </select>
           </div>
-          <div>
-            <label>Class</label>
-            <select id="plClass">
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-              <option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option>
-            </select>
-          </div>
+          <div><label>Class</label><select id="plClass" onchange="refreshTopics('pl')"></select></div>
         </div>
         <div id="plStarWrap" class="hidden">
           <label>Star Tutorial Source</label>
-          <select id="plStarSource"><option value="SSVM">SSVM</option><option value="Xavier">Xavier</option></select>
+          <select id="plStarSource" onchange="refreshTopics('pl')"><option value="SSVM">SSVM</option><option value="Xavier">Xavier</option></select>
         </div>
-        <button class="btn btn-blue" onclick="loadParentLearn()">Load Q&A</button>
+        <div class="row2">
+          <div><label>Subject</label><select id="plSubject" onchange="refreshTopics('pl')"><option value="All">All Subjects</option><option>MIL</option><option>Math</option><option>English</option><option>Science</option><option>GK</option></select></div>
+          <div><label>Topic</label><select id="plTopic"><option value="All">All Topics</option></select></div>
+        </div>
+        <button class="btn btn-blue" onclick="loadParentLearn()">OK — Load Q&A</button>
       </div>
       <div id="plList"></div>
     </div>
 
+    <!-- 3. DAILY EXAM -->
     <div id="pDaily" class="pane">
       <div class="card">
-        <div class="title">📅 Daily Exam Submission</div>
-        <div class="row2">
-          <div>
-            <label>School</label>
-            <select id="pdSchool" onchange="onSchoolSelect('pdSchool','pdClass',null)">
-              <option value="SSVM">SSVM</option>
-              <option value="Xavier">Xavier</option>
-            </select>
-          </div>
-          <div>
-            <label>Class</label>
-            <select id="pdClass">
-              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-              <option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option>
-            </select>
-          </div>
-        </div>
-        <label>Student Name</label>
-        <input id="pdName" placeholder="ପିଲାର ନାଁ" />
-        <label>Score</label>
-        <input id="pdScore" type="number" min="0" value="0" />
+        <div class="title">📅 Daily Exam (20 Random Qs • 25s Each)</div>
+        <label>School</label>
+        <select id="pdSchool" onchange="onSchoolSelect('pdSchool','pdClass',null); loadDailyStudents();">
+          <option value="SSVM">ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨</option>
+          <option value="Xavier">St. Xavier's International Play School, Dumduma Phase 2</option>
+        </select>
+        <label>Class</label><select id="pdClass" onchange="loadDailyStudents()"></select>
+        <label>Student Name (Class List)</label>
+        <select id="pdStudentSel" onchange="if(this.value) document.getElementById('pdName').value=this.value;"><option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ --</option></select>
+        <input id="pdName" placeholder="ପିଲାର ସମ୍ପୂର୍ଣ୍ଣ ନାଁ" />
+        <label>Score</label><input id="pdScore" type="number" min="0" value="0" />
         <button class="btn btn-gold" onclick="submitParentExam()">✅ Submit Daily Exam</button>
         <p id="pdStatus" style="margin-top:8px;font-weight:800;color:var(--gold);"></p>
       </div>
     </div>
+
+    <!-- 4. WINNERS -->
+    <div id="pWinners" class="pane">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="title" style="margin:0;">🏅 Winners List</div>
+        <button class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button>
+      </div>
+      <div id="pwList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ARENA OVERLAY -->
+<div id="arenaOverlay">
+  <div class="cam-stage">
+    <div class="cam-ring"><div class="cam-box"><video id="arVideo" class="mirror" autoplay playsinline muted></video></div></div>
+    <div class="player-meta-row">
+      <button class="side-logo-btn" onclick="switchCam()">🔄</button>
+      <div class="arena-player" id="arPlayer">Student - Class 8</div>
+      <button class="side-logo-btn" onclick="speakCurrentQ()">🔊</button>
+    </div>
+  </div>
+  <div>
+    <div class="arena-stats">
+      <div class="pill-box" id="arTimer">⏱ 25s</div>
+      <div class="pill-box" id="arProg">Q 1/20</div>
+      <div class="pill-box" id="arScore">Score: 0</div>
+    </div>
+    <div class="arena-q" id="arQ">Loading...</div>
+    <div class="arena-opts">
+      <button class="a-opt" id="aoA" onclick="pickOpt('A')">A) <span id="aoAT"></span></button>
+      <button class="a-opt" id="aoB" onclick="pickOpt('B')">B) <span id="aoBT"></span></button>
+      <button class="a-opt" id="aoC" onclick="pickOpt('C')">C) <span id="aoCT"></span></button>
+      <button class="a-opt" id="aoD" onclick="pickOpt('D')">D) <span id="aoDT"></span></button>
+    </div>
+  </div>
+  <div class="arena-foot">
+    <button class="btn btn-ok" id="arLockBtn" onclick="lockOpt(false)">🔒 Lock</button>
+    <button class="btn btn-gold" id="arNextBtn" onclick="nextQ()">Next ➔</button>
+    <button class="btn btn-bad" onclick="closeArena()">✕ Exit</button>
   </div>
 </div>
 
 <script>
 const BASE_URL = 'https://softech2raj-lab.github.io/star-tutorial-quiz/';
 const API_URL  = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
-const BG_MAP = {
-  SSVM: BASE_URL + 'images_ssvm.jpg',
-  Xavier: BASE_URL + 'images_xavier.jpg',
-  'Star Tutorial': BASE_URL + 'images_star.jpg'
-};
-const AUDIO_MAP = {
-  bg: BASE_URL + 'audio_background.mp3',
-  right: BASE_URL + 'audio_right.mp3',
-  wrong: BASE_URL + 'audio_wrong.mp3'
-};
-const bgAudio = new Audio(AUDIO_MAP.bg);
-bgAudio.loop = true;
+const SSVM_CLASSES = ['ଅଙ୍କୁର','ଅରୁଣ','ଉଦୟ','1','2','3','4','5','6','7','8','9','10'];
+const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'];
+const BG_MAP = { SSVM: BASE_URL+'images_ssvm.jpg', Xavier: BASE_URL+'images_xavier.jpg', 'Star Tutorial': BASE_URL+'images_star.jpg' };
+const AUDIO_MAP = { bg: BASE_URL+'audio_background.mp3', right: BASE_URL+'audio_right.mp3', wrong: BASE_URL+'audio_wrong.mp3' };
+const FEMALE_HINTS = ['female','woman','girl','zira','heera','priya','kajal','shruti','swara','aditi','neerja','aria','samantha','google हिन्दी','microsoft'];
+const bgAudio = new Audio(AUDIO_MAP.bg); bgAudio.loop = true;
 
-const FEMALE_HINTS = ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'aria', 'samantha', 'google हिन्दी', 'microsoft'];
-let audioOn = true, ttsOn = true, useFront = true, camStream = null;
-let pqList = [], pqIdx = 0, pqScore = 0, pqTimerId = null, pqLocked = false;
+let audioOn = true, ttsOn = true, useFront = true, camStream = null, quizMode = 'single';
+let pqList = [], pqIdx = 0, pqScore1 = 0, pqScore2 = 0, pqTurn = 1, pqSel = null, pqLocked = false, pqTimerId = null, pqTimerSec = 25, pqTimerOn = true;
 
-function cleanText(raw) {
-  return String(raw || '').replace(/[_–—\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+function syncClasses(schoolId, clsId) {
+  const sch = document.getElementById(schoolId).value;
+  const arr = sch === 'SSVM' ? SSVM_CLASSES : XAVIER_CLASSES;
+  const el = document.getElementById(clsId);
+  const prev = el.value;
+  el.innerHTML = arr.map(c => `<option value="${c}">${c}</option>`).join('');
+  if (arr.includes(prev)) el.value = prev;
 }
+function onSchoolSelect(schoolId, clsId, starWrapId) {
+  const val = document.getElementById(schoolId).value;
+  syncClasses(schoolId, clsId);
+  const bg = BG_MAP[val] || BG_MAP.SSVM;
+  document.body.style.backgroundImage = `url('${bg}')`;
+  document.getElementById('arenaOverlay').style.backgroundImage = `url('${bg}')`;
+  if (starWrapId) document.getElementById(starWrapId).classList.toggle('hidden', val !== 'Star Tutorial');
+}
+window.addEventListener('DOMContentLoaded', () => {
+  syncClasses('pqSchool','pqClass'); syncClasses('plSchool','plClass'); syncClasses('pdSchool','pdClass');
+  refreshTopics('pq'); refreshTopics('pl'); loadDailyStudents();
+});
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cap').forEach(c => c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id === 'pWinners') loadWinners();
+  if (id === 'pDaily') loadDailyStudents();
+}
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById('pqSingleBox').classList.toggle('hidden', m !== 'single');
+  document.getElementById('pqDualBox').classList.toggle('hidden', m !== 'dual');
+}
+function setMarks(n, el) {
+  document.getElementById('pqCount').value = n;
+  document.querySelectorAll('.mark-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function cleanText(raw) { return String(raw || '').replace(/[_–—\-]+/g, ' ').replace(/\s+/g, ' ').trim(); }
 function pickFemaleVoice(isOdia) {
   if (!('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
   if (!voices.length) return null;
-  const sorted = voices.slice().sort((a, b) => {
-    const score = (v) => {
-      const lang = String(v.lang || '').toLowerCase();
-      const name = String(v.name || '').toLowerCase();
-      let s = 0;
-      if (isOdia) { s += (lang.startsWith('or') || lang.startsWith('od')) ? 130 : (lang === 'hi-in' ? 45 : 25); }
-      else { s += (lang === 'en-in') ? 120 : (lang.startsWith('en') ? 100 : 10); }
-      if (FEMALE_HINTS.some(h => name.includes(h))) s += 70;
-      if (name.includes('male') || name.includes('ravi') || name.includes('prabhat')) s -= 80;
+  return voices.slice().sort((a,b) => {
+    const score = v => {
+      const l = String(v.lang||'').toLowerCase(), n = String(v.name||'').toLowerCase();
+      let s = isOdia ? ((l.startsWith('or')||l.startsWith('od'))?130:(l==='hi-in'?45:25)) : (l==='en-in'?120:(l.startsWith('en')?100:10));
+      if (FEMALE_HINTS.some(h => n.includes(h))) s += 70;
+      if (n.includes('male')||n.includes('ravi')||n.includes('prabhat')) s -= 80;
       return s;
     };
     return score(b) - score(a);
-  });
-  return sorted[0] || null;
+  })[0] || null;
 }
-
-function toggleAudio() {
-  audioOn = !audioOn;
-  document.getElementById('pAudioBtn').textContent = audioOn ? '🔊 Audio ON' : '🔇 Audio OFF';
-  if (!audioOn) bgAudio.pause();
-  else { bgAudio.volume = 0.125; bgAudio.play().catch(() => {}); }
-}
-function toggleTts() {
-  ttsOn = !ttsOn;
-  document.getElementById('pTtsBtn').textContent = ttsOn ? '🗣 Read ON' : '🔇 Read OFF';
-  if (!ttsOn && window.speechSynthesis) window.speechSynthesis.cancel();
-}
+function toggleAudio() { audioOn = !audioOn; document.getElementById('pAudioBtn').textContent = audioOn?'🔊 Audio ON':'🔇 Audio OFF'; if(!audioOn) bgAudio.pause(); else { bgAudio.volume=0.125; bgAudio.play().catch(()=>{}); } }
+function toggleTts() { ttsOn = !ttsOn; document.getElementById('pTtsBtn').textContent = ttsOn?'🗣 Read ON':'🔇 Read OFF'; if(!ttsOn && window.speechSynthesis) window.speechSynthesis.cancel(); }
 function playSfx(k) {
   if (!audioOn) return;
-  const a = new Audio(AUDIO_MAP[k]);
-  a.volume = 1.0;
-  bgAudio.volume = 0.03;
-  a.play().catch(() => {});
-  a.onended = () => { if (audioOn) bgAudio.volume = 0.125; };
+  const a = new Audio(AUDIO_MAP[k]); a.volume = 1.0; bgAudio.volume = 0.03;
+  a.play().catch(()=>{}); a.onended = () => { if (audioOn) bgAudio.volume = 0.125; };
 }
 function speakQ(q) {
   if (!ttsOn || !q || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const o = q.options || {};
-  const combined = `${q.question || ''} ${o.A||''} ${o.B||''} ${o.C||''} ${o.D||''}`;
-  const isOdia = /[\u0B00-\u0B7F]/.test(combined);
+  const isOdia = /[\u0B00-\u0B7F]/.test(`${q.question||''} ${o.A||''} ${o.B||''} ${o.C||''} ${o.D||''}`);
   const qT = cleanText(q.question), aT = cleanText(o.A), bT = cleanText(o.B), cT = cleanText(o.C), dT = cleanText(o.D);
-  const text = isOdia
-    ? `ପ୍ରଶ୍ନ: ${qT}। କ, ${aT}। ଖ, ${bT}। ଗ, ${cT}। ଘ, ${dT}।`
-    : `Question: ${qT}. Option A, ${aT}. Option B, ${bT}. Option C, ${cT}. Option D, ${dT}.`;
+  const text = isOdia ? `ପ୍ରଶ୍ନ: ${qT}। କ, ${aT}। ଖ, ${bT}। ଗ, ${cT}। ଘ, ${dT}।` : `Question: ${qT}. Option A, ${aT}. Option B, ${bT}. Option C, ${cT}. Option D, ${dT}.`;
   const u = new SpeechSynthesisUtterance(text);
   const v = pickFemaleVoice(isOdia);
-  if (v) { u.voice = v; u.lang = v.lang || (isOdia ? 'or-IN' : 'en-IN'); }
-  u.rate = isOdia ? 1.08 : 1.06;
-  u.pitch = 1.12;
+  if (v) { u.voice = v; u.lang = v.lang || (isOdia?'or-IN':'en-IN'); }
+  u.rate = isOdia ? 1.08 : 1.06; u.pitch = 1.12;
   bgAudio.volume = 0.03;
   u.onend = () => { if (audioOn) bgAudio.volume = 0.125; };
   window.speechSynthesis.speak(u);
 }
+function speakCurrentQ() { if (pqList[pqIdx]) speakQ(pqList[pqIdx]); }
 
-function onSchoolSelect(schoolId, clsId, starWrapId) {
-  const val = document.getElementById(schoolId).value;
-  document.body.style.backgroundImage = `url('${BG_MAP[val] || BG_MAP.SSVM}')`;
-  if (starWrapId) document.getElementById(starWrapId).classList.toggle('hidden', val !== 'Star Tutorial');
-}
-function switchTab(id, btn) {
-  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if (btn) btn.classList.add('active');
-}
 async function startCam() {
   if (camStream) camStream.getTracks().forEach(t => t.stop());
-  const v = document.getElementById('pVideo');
-  v.classList.toggle('mirror', useFront);
+  const v = document.getElementById('pVideo'), av = document.getElementById('arVideo');
+  v.classList.toggle('mirror', useFront); av.classList.toggle('mirror', useFront);
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
   try {
-    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: useFront ? 'user' : 'environment' }, audio: false });
-    v.srcObject = camStream;
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: useFront?'user':'environment' }, audio: false });
+    v.srcObject = camStream; av.srcObject = camStream;
   } catch (e) {}
 }
 function switchCam() { useFront = !useFront; startCam(); }
@@ -318,88 +415,104 @@ startCam();
 async function postApi(action, payload, retries = 3) {
   for (let i = 0; i <= retries; i++) {
     try {
-      const r = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action, payload })
-      });
+      const r = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action,payload}) });
       const j = await r.json();
       if (j && j.ok) return j.data;
     } catch (e) {}
-    await new Promise(ok => setTimeout(ok, 350 * (i + 1)));
+    await new Promise(ok => setTimeout(ok, 350*(i+1)));
   }
   return null;
+}
+
+function refreshTopics(prefix) {
+  const schEl = document.getElementById(prefix+'School');
+  let sch = schEl.value;
+  if (sch === 'Star Tutorial') sch = document.getElementById(prefix+'StarSource').value;
+  const cls = document.getElementById(prefix+'Class').value;
+  const sub = document.getElementById(prefix+'Subject').value;
+  postApi('getTopics', { school: sch, className: cls, subject: sub }).then(list => {
+    document.getElementById(prefix+'Topic').innerHTML = '<option value="All">All Topics</option>' + (list||[]).map(t=>`<option value="${t}">${t}</option>`).join('');
+  });
+}
+
+function loadDailyStudents() {
+  const sch = document.getElementById('pdSchool').value;
+  const cls = document.getElementById('pdClass').value;
+  postApi('getClassStudents', { school: sch, className: cls }).then(names => {
+    document.getElementById('pdStudentSel').innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ --</option>' + (names||[]).map(n=>`<option value="${n}">${n}</option>`).join('');
+  });
 }
 
 async function startParentQuiz() {
   const schSel = document.getElementById('pqSchool').value;
   const source = schSel === 'Star Tutorial' ? document.getElementById('pqStarSource').value : schSel;
   const cls = document.getElementById('pqClass').value;
+  const sub = document.getElementById('pqSubject').value;
+  const top = document.getElementById('pqTopic').value;
   const count = Number(document.getElementById('pqCount').value || 20);
   const order = document.getElementById('pqOrder').value;
+  pqTimerOn = document.getElementById('pqTimerOn').checked;
+  pqTimerSec = Math.max(5, Number(document.getElementById('pqTimerSec').value || 25));
 
-  let list = await postApi('parent_getQuestions', { school: source, className: cls, subject: 'All', topic: 'All' });
-  if (!Array.isArray(list) || !list.length) { alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।'); return; }
+  let list = await postApi('parent_getQuestions', { school: source, className: cls, subject: sub, topic: top });
+  if (!Array.isArray(list) || !list.length) return alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
   if (order === 'random') {
-    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [list[i],list[j]] = [list[j],list[i]]; }
+    for (let i = list.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; }
   }
-  pqList = list.slice(0, count);
-  pqIdx = 0; pqScore = 0;
-  document.getElementById('pqArena').classList.remove('hidden');
-  if (audioOn) { bgAudio.volume = 0.125; bgAudio.play().catch(() => {}); }
-  renderParentQ();
+  pqList = list.slice(0, count); pqIdx = 0; pqScore1 = 0; pqScore2 = 0; pqTurn = 1;
+  const p1 = quizMode==='single' ? (document.getElementById('pqP1').value.trim()||'Student') : (document.getElementById('pqD1').value.trim()||'Player 1');
+  const p2 = quizMode==='dual' ? (document.getElementById('pqD2').value.trim()||'Player 2') : '';
+  document.getElementById('arPlayer').textContent = p2 ? `${p1} vs ${p2} - Class ${cls}` : `${p1} - Class ${cls}`;
+  document.getElementById('arenaOverlay').classList.add('show');
+  if (audioOn) { bgAudio.volume = 0.125; bgAudio.play().catch(()=>{}); }
+  renderQ();
 }
 
-function renderParentQ() {
-  const q = pqList[pqIdx];
-  if (!q) return;
-  pqLocked = false;
-  document.getElementById('pqProg').textContent = `Q ${pqIdx + 1}/${pqList.length}`;
-  document.getElementById('pqScore').textContent = `Score: ${pqScore}`;
-  document.getElementById('pqText').textContent = q.question;
-  const box = document.getElementById('pqOpts');
-  box.innerHTML = '';
+function renderQ() {
+  const ov = document.getElementById('arenaOverlay');
+  ov.classList.remove('state-right','state-wrong','state-timeout');
+  const q = pqList[pqIdx]; if (!q) return;
+  pqSel = null; pqLocked = false;
+  document.getElementById('arProg').textContent = `Q ${pqIdx+1}/${pqList.length}`;
+  document.getElementById('arScore').textContent = quizMode==='dual' ? `${pqScore1} - ${pqScore2}` : `Score: ${pqScore1}`;
+  document.getElementById('arQ').textContent = q.question;
   ['A','B','C','D'].forEach(k => {
-    const btn = document.createElement('button');
-    btn.className = 'opt-btn';
-    btn.textContent = `${k}) ${q.options[k] || ''}`;
-    btn.onclick = () => {
-      if (pqLocked) return;
-      pqLocked = true; clearInterval(pqTimerId);
-      const ok = k === q.correct;
-      if (ok) { pqScore++; btn.classList.add('ok'); playSfx('right'); }
-      else { btn.classList.add('bad'); playSfx('wrong'); }
-      document.getElementById('pqScore').textContent = `Score: ${pqScore}`;
-      document.getElementById('pdScore').value = pqScore;
-    };
-    box.appendChild(btn);
+    const b = document.getElementById('ao'+k); b.className = 'a-opt';
+    document.getElementById('ao'+k+'T').textContent = q.options[k] || '';
   });
   speakQ(q);
   clearInterval(pqTimerId);
-  let left = 25;
-  document.getElementById('pqTimer').textContent = `⏱ ${left}s`;
-  pqTimerId = setInterval(() => {
-    left--; document.getElementById('pqTimer').textContent = `⏱ ${left}s`;
-    if (left <= 0) { clearInterval(pqTimerId); pqLocked = true; playSfx('wrong'); }
-  }, 1000);
+  if (!pqTimerOn) { document.getElementById('arTimer').textContent = '⏱ OFF'; return; }
+  let left = pqTimerSec; document.getElementById('arTimer').textContent = `⏱ ${left}s`;
+  pqTimerId = setInterval(() => { left--; document.getElementById('arTimer').textContent = `⏱ ${left}s`; if (left<=0) { clearInterval(pqTimerId); lockOpt(true); } }, 1000);
 }
-
-function nextParentQ() {
-  if (pqIdx + 1 >= pqList.length) { alert(`Quiz Complete! Score: ${pqScore}/${pqList.length}`); return; }
-  pqIdx++; renderParentQ();
+function pickOpt(k) { if (pqLocked) return; pqSel = k; ['A','B','C','D'].forEach(x => document.getElementById('ao'+x).classList.toggle('selected', x===k)); }
+function lockOpt(isTimeout) {
+  if (pqLocked) return; pqLocked = true; clearInterval(pqTimerId);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  const q = pqList[pqIdx], ok = !!(pqSel && pqSel === q.correct);
+  ['A','B','C','D'].forEach(k => { const b = document.getElementById('ao'+k); if(k===q.correct) b.classList.add('correct'); else if(k===pqSel && !ok) b.classList.add('wrong'); });
+  const ov = document.getElementById('arenaOverlay');
+  if (ok) { if(pqTurn===1) pqScore1++; else pqScore2++; ov.classList.add('state-right'); playSfx('right'); }
+  else { ov.classList.add(isTimeout?'state-timeout':'state-wrong'); playSfx('wrong'); }
+  document.getElementById('arScore').textContent = quizMode==='dual' ? `${pqScore1} - ${pqScore2}` : `Score: ${pqScore1}`;
+  document.getElementById('pdScore').value = pqScore1;
 }
+function nextQ() { if (pqIdx+1 >= pqList.length) return alert(`Quiz Complete! Score: ${pqScore1}/${pqList.length}`); pqIdx++; if(quizMode==='dual') pqTurn = pqTurn===1?2:1; renderQ(); }
+function closeArena() { clearInterval(pqTimerId); bgAudio.pause(); if(window.speechSynthesis) window.speechSynthesis.cancel(); document.getElementById('arenaOverlay').classList.remove('show'); }
 
 async function loadParentLearn() {
   const schSel = document.getElementById('plSchool').value;
   const source = schSel === 'Star Tutorial' ? document.getElementById('plStarSource').value : schSel;
   const cls = document.getElementById('plClass').value;
-  const list = await postApi('parent_getQuestions', { school: source, className: cls, subject: 'All', topic: 'All' });
+  const sub = document.getElementById('plSubject').value;
+  const top = document.getElementById('plTopic').value;
+  const list = await postApi('parent_getQuestions', { school: source, className: cls, subject: sub, topic: top });
   const box = document.getElementById('plList');
   box.innerHTML = (list && list.length) ? '' : '<div class="card">Verified Q&A ମିଳିଲା ନାହିଁ।</div>';
-  (list || []).forEach((q, i) => {
-    const d = document.createElement('div');
-    d.className = 'qa-item';
-    d.innerHTML = `<b>${i+1}. ${q.question}</b><div style="color:#4ade80;margin-top:4px;">ଉତ୍ତର: ${q.answerText}</div>`;
+  (list||[]).forEach((q,i) => {
+    const d = document.createElement('div'); d.className = 'item-card';
+    d.innerHTML = `<div class="meta-badge">${q.subject} • ${q.topic}</div><b>${i+1}. ${q.question}</b><div style="color:#4ade80;margin-top:4px;">ଉତ୍ତର: ${q.answerText}</div>`;
     box.appendChild(d);
   });
 }
@@ -408,13 +521,21 @@ async function submitParentExam() {
   const name = document.getElementById('pdName').value.trim();
   if (!name) return alert('ପିଲାର ନାଁ ଲେଖନ୍ତୁ।');
   const res = await postApi('parent_submitExam', {
-    school: document.getElementById('pdSchool').value,
-    className: document.getElementById('pdClass').value,
-    studentName: name,
-    score: Number(document.getElementById('pdScore').value || 0),
-    total: pqList.length || 20
+    school: document.getElementById('pdSchool').value, className: document.getElementById('pdClass').value,
+    studentName: name, score: Number(document.getElementById('pdScore').value||0), total: pqList.length||20
   });
-  document.getElementById('pdStatus').textContent = (res && res.success) ? 'Submitted successfully!' : (res && res.message ? res.message : 'Network busy — please retry.');
+  document.getElementById('pdStatus').textContent = (res && res.success) ? 'Submitted successfully!' : (res && res.message ? res.message : 'Network busy — retry.');
+}
+
+async function loadWinners() {
+  const list = await postApi('getWinners', {});
+  const box = document.getElementById('pwList');
+  box.innerHTML = (list && list.length) ? '' : '<div class="card">କୌଣସି Winner record ନାହିଁ।</div>';
+  (list||[]).forEach(w => {
+    const d = document.createElement('div'); d.className = 'item-card';
+    d.innerHTML = `<b>🏅 ${w.name}</b> (Class ${w.className})<br><span style="color:var(--gold);font-weight:800;">Prize: ${w.prize}</span><br><small style="color:var(--muted);">${w.date} • ${w.details}</small>`;
+    box.appendChild(d);
+  });
 }
 </script>
 </body>
