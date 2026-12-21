@@ -782,14 +782,97 @@ const AUDIO_MAP = {
 const bgAudio = new Audio(AUDIO_MAP.bg);
 bgAudio.loop = true;
 
+/* ---- DUAL-VOICE SWEET FEMALE ANCHOR TTS (INSTANT, NORMAL SPEED) ---- */
 const TTS_CONFIG = {
-  femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'google हिन्दी', 'microsoft'],
-  rate: 0.88,
-  pitch: 1.15
+  femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'aria', 'samantha', 'google हिन्दी', 'microsoft'],
+  odiaRate: 1.0,
+  odiaPitch: 1.12,
+  englishRate: 1.0,
+  englishPitch: 1.14
 };
-let selectedTtsVoice = null;
+let anchorVoices = { odia: null, english: null };
 let ttsVoicesLoaded = false;
 let ttsFallbackAudio = null;
+let ttsSessionId = 0;
+
+function pickAnchorVoices() {
+  if (!('speechSynthesis' in window)) return anchorVoices;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return anchorVoices;
+  ttsVoicesLoaded = true;
+
+  const scoreFor = (v, mode) => {
+    const lang = String(v.lang || '').toLowerCase();
+    const name = String(v.name || '').toLowerCase();
+    let score = 0;
+    if (mode === 'odia') {
+      if (lang.startsWith('or') || lang.startsWith('od')) score += 130;
+      else if (lang === 'hi-in') score += 50;
+      else if (lang === 'en-in') score += 25;
+    } else {
+      if (lang === 'en-in') score += 110;
+      else if (lang.startsWith('en')) score += 95;
+      else if (lang === 'hi-in') score += 30;
+    }
+    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) score += 65;
+    if (name.includes('google')) score += 20;
+    if (name.includes('natural') || name.includes('neural')) score += 25;
+    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat') || name.includes('david')) score -= 60;
+    return score;
+  };
+
+  const odiaSorted = voices.slice().sort((a, b) => scoreFor(b, 'odia') - scoreFor(a, 'odia'));
+  const engSorted  = voices.slice().sort((a, b) => scoreFor(b, 'english') - scoreFor(a, 'english'));
+  anchorVoices.odia = odiaSorted[0] || null;
+  anchorVoices.english = engSorted[0] || odiaSorted[0] || null;
+  return anchorVoices;
+}
+
+if ('speechSynthesis' in window) {
+  pickAnchorVoices();
+  window.speechSynthesis.onvoiceschanged = () => { pickAnchorVoices(); };
+}
+
+function splitByScript(text) {
+  const clean = String(text || '').trim();
+  if (!clean) return [];
+  const regex = /([\u0B00-\u0B7F\u0900-\u097F।]+)|([A-Za-z0-9\s\.,\?\-':/()]+)|([^\u0B00-\u0B7F\u0900-\u097FA-Za-z0-9\s\.,\?\-':/()]+)/g;
+  const segments = [];
+  let m;
+  while ((m = regex.exec(clean)) !== null) {
+    const seg = m[0].trim();
+    if (!seg) continue;
+    const isOdia = /[\u0B00-\u0B7F]/.test(seg);
+    const isHindi = /[\u0900-\u097F]/.test(seg);
+    segments.push({ text: seg, kind: (isOdia || isHindi) ? 'odia' : 'english' });
+  }
+  return segments;
+}
+
+function buildQuestionSpeechQueue(q) {
+  const o = (q && q.options) ? q.options : {};
+  const qText = String((q && q.question) || '').trim();
+  const blocks = [
+    qText ? { label: 'A', text: qText } : null,
+    o.A ? { label: 'A', text: `Option A. ${o.A}` } : null,
+    o.B ? { label: 'B', text: `Option B. ${o.B}` } : null,
+    o.C ? { label: 'C', text: `Option C. ${o.C}` } : null,
+    o.D ? { label: 'D', text: `Option D. ${o.D}` } : null
+  ].filter(Boolean);
+
+  const queue = [];
+  blocks.forEach((b, idx) => {
+    const prefix = idx === 0 ? ( /[\u0B00-\u0B7F]/.test(qText) ? [{ text: 'ପ୍ରଶ୍ନ. ', kind: 'odia' }] : [{ text: 'Question. ', kind: 'english' }] ) : [];
+    prefix.concat(splitByScript(b.text)).forEach(item => queue.push(item));
+  });
+  return queue;
+}
+
+function prewarmSpeechForQuestion(q) {
+  if (!q) return;
+  if (!ttsVoicesLoaded) pickAnchorVoices();
+  buildQuestionSpeechQueue(q);
+}
 
 let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
 let unlockedRoles = new Set();
@@ -800,47 +883,6 @@ let qActionMap = {}, gActionMap = {};
 let quizMode = 'single', camStream = null, useFrontCam = true;
 let usedQuestionIds = new Set();
 let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null };
-
-function pickBestFemaleVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  if (!voices.length) return null;
-  ttsVoicesLoaded = true;
-  const scoreVoice = (v) => {
-    const lang = String(v.lang || '').toLowerCase();
-    const name = String(v.name || '').toLowerCase();
-    let score = 0;
-    if (lang.startsWith('or') || lang.startsWith('od')) score += 110;
-    else if (lang === 'hi-in') score += 45;
-    else if (lang === 'en-in') score += 35;
-    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) score += 60;
-    if (name.includes('google')) score += 15;
-    if (name.includes('natural') || name.includes('neural')) score += 20;
-    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat')) score -= 50;
-    return score;
-  };
-  const sorted = voices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
-  selectedTtsVoice = sorted[0] || null;
-  return selectedTtsVoice;
-}
-
-if ('speechSynthesis' in window) {
-  pickBestFemaleVoice();
-  window.speechSynthesis.onvoiceschanged = () => { pickBestFemaleVoice(); };
-}
-
-function formatQuestionForClearSpeech(q) {
-  const o = (q && q.options) ? q.options : {};
-  const qText = String((q && q.question) || '').trim();
-  const parts = [
-    qText ? `ପ୍ରଶ୍ନ: ${qText}।` : '',
-    o.A ? `କ, ${o.A}।` : '',
-    o.B ? `ଖ, ${o.B}।` : '',
-    o.C ? `ଗ, ${o.C}।` : '',
-    o.D ? `ଘ, ${o.D}।` : ''
-  ].filter(Boolean);
-  return parts.join(' ');
-}
 
 async function preCacheAudio() {
   if (!('caches' in window)) return;
@@ -864,10 +906,12 @@ function toggleAudio() {
 function toggleTts() {
   ttsEnabled = !ttsEnabled;
   document.getElementById('ttsOnOffBtn').textContent = ttsEnabled ? '🗣 Read ON' : '🔇 Read OFF';
-  if (!ttsEnabled) {
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
-  }
+  if (!ttsEnabled) stopSpeechNow();
+}
+function stopSpeechNow() {
+  ttsSessionId++;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
 }
 function playBgm(stage) {
   if (!audioEnabled) { bgAudio.pause(); return; }
@@ -885,38 +929,52 @@ function playSfx(kind) {
 }
 function speakQuestionObj(q) {
   if (!ttsEnabled || !q) return;
-  const text = formatQuestionForClearSpeech(q);
-  if (!text) return;
+  stopSpeechNow();
+  const session = ttsSessionId;
 
-  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  const queue = buildQuestionSpeechQueue(q);
+  if (!queue.length) return;
 
   if (TTS_AUDIO_ENDPOINT) {
     playBgm('duck');
-    const url = `${TTS_AUDIO_ENDPOINT}?lang=or-IN&text=${encodeURIComponent(text)}`;
-    ttsFallbackAudio = new Audio(url);
-    ttsFallbackAudio.volume = Math.max(0.25, Math.min(1, masterVol));
+    const fullText = queue.map(x => x.text).join(' ');
+    ttsFallbackAudio = new Audio(`${TTS_AUDIO_ENDPOINT}?text=${encodeURIComponent(fullText)}`);
+    ttsFallbackAudio.volume = Math.max(0.3, Math.min(1, masterVol));
     ttsFallbackAudio.play().catch(() => {});
-    ttsFallbackAudio.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
+    ttsFallbackAudio.onended = () => { if (session === ttsSessionId && audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
     return;
   }
 
   if (!('speechSynthesis' in window)) return;
-  if (!ttsVoicesLoaded) pickBestFemaleVoice();
-  const utter = new SpeechSynthesisUtterance(text);
-  if (selectedTtsVoice) {
-    utter.voice = selectedTtsVoice;
-    utter.lang = selectedTtsVoice.lang || 'or-IN';
-  } else {
-    utter.lang = 'or-IN';
-  }
-  utter.rate = TTS_CONFIG.rate;
-  utter.pitch = TTS_CONFIG.pitch;
-  utter.volume = Math.max(0.25, Math.min(1, masterVol));
+  if (!ttsVoicesLoaded) pickAnchorVoices();
+
   playBgm('duck');
-  utter.onend = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
-  utter.onerror = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
-  window.speechSynthesis.speak(utter);
+  let i = 0;
+  const speakNext = () => {
+    if (session !== ttsSessionId || !ttsEnabled) return;
+    if (i >= queue.length) {
+      if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer');
+      return;
+    }
+    const seg = queue[i++];
+    const utter = new SpeechSynthesisUtterance(seg.text);
+    if (seg.kind === 'odia') {
+      if (anchorVoices.odia) { utter.voice = anchorVoices.odia; utter.lang = anchorVoices.odia.lang || 'or-IN'; }
+      else utter.lang = 'or-IN';
+      utter.rate = TTS_CONFIG.odiaRate;
+      utter.pitch = TTS_CONFIG.odiaPitch;
+    } else {
+      if (anchorVoices.english) { utter.voice = anchorVoices.english; utter.lang = anchorVoices.english.lang || 'en-IN'; }
+      else utter.lang = 'en-IN';
+      utter.rate = TTS_CONFIG.englishRate;
+      utter.pitch = TTS_CONFIG.englishPitch;
+    }
+    utter.volume = Math.max(0.3, Math.min(1, masterVol));
+    utter.onend = speakNext;
+    utter.onerror = speakNext;
+    window.speechSynthesis.speak(utter);
+  };
+  speakNext();
 }
 function speakCurrentArenaQ() {
   if (ar.qs && typeof ar.idx === 'number' && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]);
@@ -1609,6 +1667,7 @@ function renderArenaQ() {
   document.getElementById('arSubmitDeBtn').style.display = 'none';
   document.getElementById('arResetDeBtn').style.display = 'none';
   speakQuestionObj(q);
+  if (ar.qs[ar.idx + 1]) prewarmSpeechForQuestion(ar.qs[ar.idx + 1]);
   startArenaTimer();
 }
 
@@ -1635,8 +1694,7 @@ function startArenaTimer() {
 function lockArenaAnswer(isTimeout) {
   if (ar.locked) return;
   ar.locked = true; clearInterval(ar.iv);
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
+  stopSpeechNow();
   const q = ar.qs[ar.idx];
   const ok = !!(ar.sel && ar.sel === q.correct);
   ['A','B','C','D'].forEach(k => {
@@ -1702,8 +1760,7 @@ function closeArena() {
   clearInterval(ar.iv);
   stopCamera();
   bgAudio.pause();
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
+  stopSpeechNow();
   clearArenaFeedbackStates();
   document.getElementById('arenaOverlay').classList.remove('show');
 }
