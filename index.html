@@ -176,39 +176,18 @@
     50% { background-color: rgba(22, 163, 74, 0.75); }
   }
 
-  /* RED RIBBON REMOVED — CLEAN TEXT OVER BACKGROUND */
-  .ribbon-head {
-    position: relative; text-align: center;
-    background: transparent; border: none; box-shadow: none;
-    padding: 6px 8px 2px;
-  }
-  .arena-school {
-    font-size: 1.08rem; font-weight: 900; color: #fff; line-height: 1.15;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9);
-  }
-  .arena-sub-tag {
-    font-size: 1.24rem; font-weight: 900; color: var(--gold); line-height: 1.15;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 4px rgba(0,0,0,0.9);
-  }
-  .arena-phones {
-    display: inline-block; margin-top: 4px; padding: 2px 12px; border-radius: 999px;
-    background: rgba(10, 18, 46, 0.55); color: #fef08a;
-    border: 1px solid rgba(250, 204, 21, 0.65); font-size: 0.82rem; font-weight: 800;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
-  }
-
-  /* LARGER CAMERA CIRCLE MOVED DOWN */
+  /* CAMERA CIRCLE SLIGHTLY REDUCED & MOVED DOWN (NO HEADER TEXT OVERLAY) */
   .cam-stage {
     position: relative; display: flex; flex-direction: column; align-items: center;
-    margin: 34px 0 8px;
+    margin: 56px 0 8px;
   }
   .cam-ring {
-    width: 296px; height: 296px; border-radius: 50%; padding: 6px;
+    width: 258px; height: 258px; border-radius: 50%; padding: 6px;
     background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a);
-    box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 28px rgba(250,204,21,0.8);
+    box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 26px rgba(250,204,21,0.8);
     display: flex; align-items: center; justify-content: center; transition: 0.2s ease;
   }
-  .cam-ring.playing { width: 306px; height: 306px; }
+  .cam-ring.playing { width: 264px; height: 264px; }
   .cam-box {
     width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
     background: rgba(5, 13, 38, 0.45); position: relative; display: flex; align-items: center; justify-content: center;
@@ -716,15 +695,9 @@
   </div>
 </div>
 
-<!-- QUIZ COMPETITION ARENA -->
+<!-- QUIZ COMPETITION ARENA (NO RED HEADER TEXT — CLEAN BACKGROUND) -->
 <div id="arenaOverlay">
   <div>
-    <div class="ribbon-head">
-      <div class="arena-school" id="arSchoolTitle">Saraswati Sishu Vidya Mandir</div>
-      <div class="arena-sub-tag" id="arModeTag">Quiz Competition</div>
-      <div class="arena-phones">📞 9040004567 | 9040022883</div>
-    </div>
-
     <div class="cam-stage" id="arCamWrap">
       <div class="cam-ring" id="arCamRing">
         <div class="cam-box">
@@ -784,11 +757,15 @@
 <script>
 const BASE_URL = 'https://softech2raj-lab.github.io/star-tutorial-quiz/';
 const API_URL  = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
+const TTS_AUDIO_ENDPOINT = ''; // Optional: set Cloud/Apps Script female Odia MP3 URL if browser has no Odia voice
 const SSVM_CLASSES = ['ଅଙ୍କୁର','ଅରୁଣ','ଉଦୟ','1','2','3','4','5','6','7','8','9','10'];
 const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'];
 const DEFAULT_TIMER_SEC = 25;
 const STORAGE_TAB_KEY = 'sts_mobile_active_tab_v2';
 const STORAGE_ADDQ_KEY = 'sts_mobile_addq_meta_v1';
+
+const BGM_BASE_FACTOR = 0.125; // ~50% reduced from previous 0.25
+const BGM_DUCK_FACTOR = 0.03;
 
 const BG_MAP = {
   SSVM: BASE_URL + 'images_ssvm.jpg',
@@ -806,11 +783,12 @@ bgAudio.loop = true;
 
 const TTS_CONFIG = {
   femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'google हिन्दी', 'microsoft'],
-  rate: 0.92,
-  pitch: 1.08
+  rate: 0.88,
+  pitch: 1.15
 };
 let selectedTtsVoice = null;
 let ttsVoicesLoaded = false;
+let ttsFallbackAudio = null;
 
 let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
 let unlockedRoles = new Set();
@@ -831,13 +809,13 @@ function pickBestFemaleVoice() {
     const lang = String(v.lang || '').toLowerCase();
     const name = String(v.name || '').toLowerCase();
     let score = 0;
-    if (lang.startsWith('or') || lang.startsWith('od')) score += 100;
+    if (lang.startsWith('or') || lang.startsWith('od')) score += 110;
     else if (lang === 'hi-in') score += 45;
     else if (lang === 'en-in') score += 35;
-    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) score += 50;
+    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) score += 60;
     if (name.includes('google')) score += 15;
     if (name.includes('natural') || name.includes('neural')) score += 20;
-    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat')) score -= 40;
+    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat')) score -= 50;
     return score;
   };
   const sorted = voices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
@@ -874,7 +852,7 @@ preCacheAudio();
 
 function setMasterVolume(val) {
   masterVol = Math.max(0, Math.min(1, Number(val) / 100));
-  if (audioEnabled && !bgAudio.paused) bgAudio.volume = masterVol * 0.25;
+  if (audioEnabled && !bgAudio.paused) bgAudio.volume = masterVol * BGM_BASE_FACTOR;
 }
 function toggleAudio() {
   audioEnabled = !audioEnabled;
@@ -885,11 +863,14 @@ function toggleAudio() {
 function toggleTts() {
   ttsEnabled = !ttsEnabled;
   document.getElementById('ttsOnOffBtn').textContent = ttsEnabled ? '🗣 Read ON' : '🔇 Read OFF';
-  if (!ttsEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
+  if (!ttsEnabled) {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
+  }
 }
 function playBgm(stage) {
   if (!audioEnabled) { bgAudio.pause(); return; }
-  const factor = stage === 'duck' ? 0.06 : 0.25;
+  const factor = stage === 'duck' ? BGM_DUCK_FACTOR : BGM_BASE_FACTOR;
   bgAudio.volume = Math.max(0, Math.min(1, masterVol * factor));
   bgAudio.play().catch(() => {});
 }
@@ -902,10 +883,24 @@ function playSfx(kind) {
   sfx.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
 }
 function speakQuestionObj(q) {
-  if (!ttsEnabled || !q || !('speechSynthesis' in window)) return;
+  if (!ttsEnabled || !q) return;
   const text = formatQuestionForClearSpeech(q);
   if (!text) return;
-  window.speechSynthesis.cancel();
+
+  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+  if (TTS_AUDIO_ENDPOINT) {
+    playBgm('duck');
+    const url = `${TTS_AUDIO_ENDPOINT}?lang=or-IN&text=${encodeURIComponent(text)}`;
+    ttsFallbackAudio = new Audio(url);
+    ttsFallbackAudio.volume = Math.max(0.25, Math.min(1, masterVol));
+    ttsFallbackAudio.play().catch(() => {});
+    ttsFallbackAudio.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
+    return;
+  }
+
+  if (!('speechSynthesis' in window)) return;
   if (!ttsVoicesLoaded) pickBestFemaleVoice();
   const utter = new SpeechSynthesisUtterance(text);
   if (selectedTtsVoice) {
@@ -916,7 +911,7 @@ function speakQuestionObj(q) {
   }
   utter.rate = TTS_CONFIG.rate;
   utter.pitch = TTS_CONFIG.pitch;
-  utter.volume = Math.max(0.2, Math.min(1, masterVol));
+  utter.volume = Math.max(0.25, Math.min(1, masterVol));
   playBgm('duck');
   utter.onend = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
   utter.onerror = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
@@ -1498,8 +1493,6 @@ function clearArenaFeedbackStates() {
 function enterArenaSetupMode(schoolName, modeTag, playerText, showCam) {
   clearArenaFeedbackStates();
   document.getElementById('arenaOverlay').classList.add('show');
-  document.getElementById('arSchoolTitle').textContent = schoolName;
-  document.getElementById('arModeTag').textContent = modeTag;
   document.getElementById('arPlayerInfo').textContent = playerText;
   document.getElementById('arCamWrap').style.display = showCam ? 'flex' : 'none';
   document.getElementById('arCamRing').classList.remove('playing');
@@ -1642,6 +1635,7 @@ function lockArenaAnswer(isTimeout) {
   if (ar.locked) return;
   ar.locked = true; clearInterval(ar.iv);
   if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
   const q = ar.qs[ar.idx];
   const ok = !!(ar.sel && ar.sel === q.correct);
   ['A','B','C','D'].forEach(k => {
@@ -1708,6 +1702,7 @@ function closeArena() {
   stopCamera();
   bgAudio.pause();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (ttsFallbackAudio) { ttsFallbackAudio.pause(); ttsFallbackAudio = null; }
   clearArenaFeedbackStates();
   document.getElementById('arenaOverlay').classList.remove('show');
 }
