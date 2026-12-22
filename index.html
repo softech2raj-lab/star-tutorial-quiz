@@ -102,6 +102,7 @@
     width: 100%; padding: 11px 14px; border-radius: 12px; border: none;
     font-size: 0.92rem; font-weight: 900; cursor: pointer; margin-top: 10px;
   }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-gold { background: linear-gradient(180deg, #fde047, #d97706); color: #090d16; }
   .btn-ok { background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; }
   .btn-bad { background: linear-gradient(180deg, #f87171, #b91c1c); color: #fff; }
@@ -163,7 +164,7 @@
     display: none; position: fixed; inset: 0; z-index: 200;
     background-color: transparent;
     background-size: cover; background-position: center;
-    flex-direction: column; justify-content: flex-start; gap: 10px;
+    flex-direction: column; justify-content: flex-start; gap: 8px;
     padding: 10px 12px 16px; overflow-y: auto;
   }
   #arenaOverlay.show { display: flex; }
@@ -175,17 +176,18 @@
     50% { background-color: rgba(22, 163, 74, 0.75); }
   }
 
+  /* CAMERA CIRCLE SLIGHTLY REDUCED & COMPACT PLAYER ROW */
   .cam-stage {
     position: relative; display: flex; flex-direction: column; align-items: center;
-    margin: 108px 0 14px;
+    margin: 76px 0 6px;
   }
   .cam-ring {
-    width: 258px; height: 258px; border-radius: 50%; padding: 6px;
+    width: 224px; height: 224px; border-radius: 50%; padding: 5px;
     background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a);
-    box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 26px rgba(250,204,21,0.8);
+    box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 24px rgba(250,204,21,0.8);
     display: flex; align-items: center; justify-content: center; transition: 0.2s ease;
   }
-  .cam-ring.playing { width: 264px; height: 264px; }
+  .cam-ring.playing { width: 228px; height: 228px; }
   .cam-box {
     width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
     background: rgba(5, 13, 38, 0.45); position: relative; display: flex; align-items: center; justify-content: center;
@@ -196,64 +198,76 @@
   .cam-status {
     position: absolute; inset: 0; display: none; flex-direction: column;
     align-items: center; justify-content: center; text-align: center;
-    padding: 14px; font-size: 0.78rem; line-height: 1.35; color: #fde68a; background: rgba(7, 17, 46, 0.72);
+    padding: 12px; font-size: 0.75rem; line-height: 1.3; color: #fde68a; background: rgba(7, 17, 46, 0.72);
   }
 
   .player-meta-row {
-    margin-top: -14px; z-index: 4;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: -10px; z-index: 4;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .arena-player {
-    padding: 5px 18px; border-radius: 999px;
-    background: rgba(76, 29, 149, 0.72);
-    border: 2px solid var(--gold); color: #fff; font-size: 0.92rem; font-weight: 900;
+    padding: 3px 12px; border-radius: 999px;
+    background: rgba(76, 29, 149, 0.82);
+    border: 1.5px solid var(--gold); color: #fff; font-size: 0.78rem; font-weight: 900;
     text-shadow: 0 1px 4px rgba(0,0,0,0.9);
   }
   .side-logo-btn {
-    width: 36px; height: 36px; border-radius: 50%;
-    border: 2px solid var(--gold); background: rgba(12, 27, 77, 0.65);
-    color: #fff; font-size: 0.95rem; font-weight: 900; cursor: pointer;
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1.5px solid var(--gold); background: rgba(12, 27, 77, 0.75);
+    color: #fff; font-size: 0.82rem; font-weight: 900; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.55);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.55);
   }
-  .cam-btns { display: flex; gap: 7px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  .cam-btns { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
 
-  #arenaPlayArea { display: none; margin-top: 22px; }
+  /* QUESTION & OPTIONS MOVED UP WITH SOLID INNER FILL & OUTER TRANSPARENCY */
+  #arenaPlayArea { display: none; margin-top: 4px; }
   #arenaPlayArea.show { display: block; }
 
-  .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 8px 0; }
+  .arena-date-tag {
+    text-align: center; font-size: 0.72rem; font-weight: 900; color: #fef08a;
+    margin-bottom: 4px; letter-spacing: 0.4px; text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+  }
+
+  .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 4px 0 6px; }
   .pill-timer, .pill-prog, .pill-score {
-    padding: 6px 8px; border-radius: 999px; font-weight: 900; text-align: center;
-    background: rgba(12, 27, 77, 0.45); border: 2px solid var(--gold); color: #fff;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.95);
+    padding: 5px 8px; border-radius: 999px; font-weight: 900; text-align: center;
+    background: #0c1b4d; border: 2px solid var(--gold); color: #fff;
+    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.35);
   }
   .pill-timer.warn { border-color: #fde047; color: #fef08a; }
-  .pill-timer.crit { background: rgba(185, 28, 28, 0.72); border-color: #fecaca; color: #fff; }
+  .pill-timer.crit { background: #991b1b; border-color: #fecaca; color: #fff; }
 
   .arena-q {
-    background: rgba(12, 27, 77, 0.45);
-    border: 2px solid var(--gold); border-radius: 999px; padding: 10px 16px;
-    font-size: clamp(0.9rem, 3.6vw, 1.08rem); font-weight: 800; line-height: 1.25;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; text-align: center;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+    background: #0c1b4d;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 3px rgba(4, 11, 36, 0.35);
+    border-radius: 18px; padding: 8px 14px;
+    font-size: 0.96rem; font-weight: 800; line-height: 1.28;
+    margin-bottom: 7px; text-align: center; color: #fff;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
+  .arena-q.compact-q { font-size: 0.84rem; }
+
   .arena-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .a-opt {
-    padding: 10px 12px; border-radius: 999px; border: 2px solid var(--gold);
-    background: rgba(29, 78, 216, 0.36); color: #fff;
-    font-size: clamp(0.78rem, 3.1vw, 0.96rem); font-weight: 800; text-align: left;
-    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.95);
+    padding: 8px 11px; border-radius: 16px; border: 2px solid var(--gold);
+    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.32);
+    background: #1d4ed8; color: #fff;
+    font-size: 0.88rem; font-weight: 800; text-align: left; line-height: 1.24;
+    cursor: pointer;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
+  .a-opt.compact-opt { font-size: 0.76rem; }
   .a-opt .opt-key { margin-right: 4px; color: var(--gold); }
-  .a-opt.selected { outline: 3px solid #fff; background: rgba(217, 119, 6, 0.65); }
-  .a-opt.correct { background: rgba(21, 128, 61, 0.85) !important; border-color: #fef08a !important; }
-  .a-opt.wrong { background: rgba(153, 27, 27, 0.85) !important; border-color: #fecaca !important; }
+  .a-opt.selected { outline: 3px solid #fff; background: #b45309; }
+  .a-opt.correct { background: #15803d !important; border-color: #fef08a !important; }
+  .a-opt.wrong { background: #991b1b !important; border-color: #fecaca !important; }
 
   #arenaResultCard {
-    display: none; background: rgba(12, 27, 77, 0.78);
+    display: none; background: #0c1b4d;
     border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px;
-    text-align: center; margin: 22px 0 8px;
+    text-align: center; margin: 14px 0 8px;
   }
   #arenaResultCard.show { display: block; }
   .res-name { font-size: 1.25rem; font-weight: 900; color: #fff; }
@@ -263,21 +277,28 @@
     font-size: 1.8rem; font-weight: 900; display: inline-block;
   }
   .res-pct { font-size: 1.15rem; font-weight: 900; color: #4ade80; margin-top: 6px; }
+  .res-level { font-size: 0.96rem; font-weight: 900; color: #fef08a; margin-top: 6px; }
+  .res-remark { font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin-top: 8px; line-height: 1.45; }
 
-  .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 12px; flex-wrap: wrap; }
+  .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
   .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
 
   #printArea { display: none; }
   @media print {
+    @page { margin: 5mm; }
     html, body {
       width: 100% !important; height: auto !important; overflow: visible !important;
       background: #fff !important; padding: 0 !important; margin: 0 !important;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
     .body-overlay, .topbar, .capsules, .wrap, #arenaOverlay { display: none !important; }
-    #printArea { display: block !important; width: 100% !important; color: #000 !important; background: #fff !important; }
+    #printArea {
+      display: block !important; position: relative !important; visibility: visible !important;
+      width: 100% !important; color: #000 !important; background: #fff !important;
+    }
     .two-up-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; width: 100%; }
     .a5-sheet {
-      border: 1.5px solid #000; padding: 6px 8px; min-height: 198mm;
+      border: 1.5px solid #000; padding: 6px 8px; min-height: 194mm;
       display: flex; flex-direction: column; justify-content: space-between;
       break-inside: avoid; page-break-inside: avoid;
     }
@@ -285,13 +306,14 @@
     .a5-school { font-size: 14px; font-weight: 900; text-transform: uppercase; line-height: 1.2; }
     .a5-exam { font-size: 11.5px; font-weight: 800; line-height: 1.2; }
     .a5-meta { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; margin-top: 3px; }
-    .a5-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .a5-q { font-size: 10.2px; line-height: 1.32; margin-bottom: 2px; }
+    .a5-body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 3px; }
+    .a5-q { font-size: 10.2px; line-height: 1.32; margin-bottom: 2px; break-inside: avoid; }
     .a5-opts { font-size: 9.4px; line-height: 1.22; padding-left: 10px; }
     .learn-a4-sheet { border: 1.5px solid #000; padding: 8px 10px; background: #fff; color: #000; }
     .learn-a4-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 8px; }
     .learn-a4-title { font-size: 16px; font-weight: 900; }
     .qa-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .qa-table tr { break-inside: avoid; page-break-inside: avoid; }
     .qa-table th, .qa-table td { border: 1px solid #333; padding: 5px 7px; text-align: left; }
   }
 </style>
@@ -493,7 +515,7 @@
         <option value="A">Option 1 (A)</option><option value="B">Option 2 (B)</option>
         <option value="C">Option 3 (C)</option><option value="D">Option 4 (D)</option>
       </select>
-      <button class="btn btn-ok" onclick="saveNewQuestion()">💾 Save Question (Pending)</button>
+      <button class="btn btn-ok" id="aqSaveBtn" onclick="saveNewQuestion()">💾 Save Question (Pending)</button>
     </div>
   </div>
 
@@ -702,6 +724,7 @@
     </div>
 
     <div id="arenaPlayArea">
+      <div class="arena-date-tag" id="arExamDateTag"></div>
       <div class="arena-stats">
         <div class="pill-timer" id="arTimer">⏱ 25s</div>
         <div class="pill-prog" id="arProgress">Q 1/20</div>
@@ -718,9 +741,12 @@
 
     <div id="arenaResultCard">
       <div style="color:var(--gold); font-weight:900; font-size:1rem;">🏆 RESULT SUMMARY</div>
+      <div class="arena-date-tag" id="resDateTag"></div>
       <div class="res-name" id="resName">Student Name</div>
       <div class="res-score-box" id="resScore">0 / 20</div>
       <div class="res-pct" id="resPct">0% Correct</div>
+      <div class="res-level" id="resLevel"></div>
+      <div class="res-remark" id="resRemark"></div>
     </div>
   </div>
 
@@ -763,7 +789,6 @@ const AUDIO_MAP = {
 const bgAudio = new Audio(AUDIO_MAP.bg);
 bgAudio.loop = true;
 
-/* ---- SINGLE FEMALE VOICE (NO SWITCHING, NO UNDERSCORE/DASH SPEECH, NORMAL SPEED) ---- */
 const TTS_CONFIG = {
   femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'aria', 'samantha', 'google हिन्दी', 'microsoft'],
   odiaRate: 1.08,
@@ -774,12 +799,55 @@ const TTS_CONFIG = {
 let singleFemaleVoice = null;
 let ttsVoicesLoaded = false;
 let ttsSessionId = 0;
+let isSavingQuestion = false;
+
+function formatDisplayDate(d = new Date()) {
+  const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function getDailyExamKey(school, className, studentName) {
+  const day = new Date().toISOString().slice(0, 10);
+  return `sts_daily_exam_${day}_${school}_${className}_${studentName.trim().toLowerCase()}`;
+}
+
+function getPercentageRemark(pct, studentName, useOdia) {
+  const name = String(studentName || 'Student').trim();
+  const table = [
+    { min: 90, levelEn: 'Exceptional', levelOr: 'ଅସାଧାରଣ',
+      en: `Dear ${name}, Outstanding! You make us proud!`,
+      or: `ପ୍ରିୟ ${name}, ଅସାଧାରଣ ସଫଳତା! ତୁମ ପାଇଁ ଆମେ ଗର୍ବିତ!` },
+    { min: 80, levelEn: 'Outstanding', levelOr: 'ଅତି ଉତ୍ତମ',
+      en: `Dear ${name}, Excellent! Keep shining brighter!`,
+      or: `ପ୍ରିୟ ${name}, ଚମତ୍କାର! ଏହିପରି ଆହୁରି ଉଜ୍ଜ୍ୱଳ ହୁଅ!` },
+    { min: 70, levelEn: 'Excellent', levelOr: 'ବହୁତ ଭଲ',
+      en: `Dear ${name}, Very good! Keep improving and aim higher!`,
+      or: `ପ୍ରିୟ ${name}, ବହୁତ ଭଲ! ଆହୁରି ଉନ୍ନତି କର ଓ ଲକ୍ଷ୍ୟ ବଢ଼ାଅ!` },
+    { min: 60, levelEn: 'Very Good', levelOr: 'ଭଲ',
+      en: `Dear ${name}, You are doing well! Strive for greater heights!`,
+      or: `ପ୍ରିୟ ${name}, ତୁମେ ଭଲ କରୁଛ! ଆହୁରି ଉଚ୍ଚକୁ ଯିବାକୁ ଚେଷ୍ଟା କର!` },
+    { min: 50, levelEn: 'Good Progress', levelOr: 'ଉନ୍ନତିଶୀଳ',
+      en: `Dear ${name}, Good effort! Push yourself a little further!`,
+      or: `ପ୍ରିୟ ${name}, ଭଲ ପ୍ରୟାସ! ଆଉ ଟିକେ ଅଧିକ ପ୍ରୟାସ କର!` },
+    { min: 40, levelEn: 'Good Effort', levelOr: 'ଚେଷ୍ଟା ଜାରି ରଖ',
+      en: `Dear ${name}, More effort can bring greater success!`,
+      or: `ପ୍ରିୟ ${name}, ଆଉ ଟିକେ ଚେଷ୍ଟା କଲେ ଅଧିକ ସଫଳତା ମିଳିବ!` },
+    { min: 30, levelEn: 'Keep Improving', levelOr: 'ଆହୁରି ଅଭ୍ୟାସ ଆବଶ୍ୟକ',
+      en: `Dear ${name}, Keep trying! Your best is yet to come!`,
+      or: `ପ୍ରିୟ ${name}, ଚେଷ୍ଟା ଜାରି ରଖ! ତୁମର ଶ୍ରେଷ୍ଠ ପ୍ରଦର୍ଶନ ଏବେ ବାକି ଅଛି!` },
+    { min: 0,  levelEn: 'Needs More Attention', levelOr: 'ଆହୁରି ଅଧିକ ଧ୍ୟାନ ଆବଶ୍ୟକ',
+      en: `Dear ${name}, Greater effort is needed. Believe in yourself!`,
+      or: `ପ୍ରିୟ ${name}, ଆହୁରି ଅଧିକ ପରିଶ୍ରମ ଆବଶ୍ୟକ। ନିଜ ଉପରେ ବିଶ୍ୱାସ ରଖ!` }
+  ];
+  const row = table.find(r => pct >= r.min) || table[table.length - 1];
+  return {
+    level: useOdia ? row.levelOr : row.levelEn,
+    text: useOdia ? row.or : row.en
+  };
+}
 
 function cleanSpeechText(raw) {
-  return String(raw || '')
-    .replace(/[_–—\-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return String(raw || '').replace(/[_–—\-]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
 function isOdiaQuestion(q) {
@@ -793,7 +861,6 @@ function pickSingleFemaleVoice(preferOdia) {
   const voices = window.speechSynthesis.getVoices() || [];
   if (!voices.length) return null;
   ttsVoicesLoaded = true;
-
   const score = (v) => {
     const lang = String(v.lang || '').toLowerCase();
     const name = String(v.name || '').toLowerCase();
@@ -811,7 +878,6 @@ function pickSingleFemaleVoice(preferOdia) {
     if (name.includes('male') || name.includes('ravi') || name.includes('prabhat') || name.includes('david')) s -= 80;
     return s;
   };
-
   const sorted = voices.slice().sort((a, b) => score(b) - score(a));
   singleFemaleVoice = sorted[0] || null;
   return singleFemaleVoice;
@@ -822,34 +888,40 @@ if ('speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => { pickSingleFemaleVoice(true); };
 }
 
+function speakLine(text, preferOdia) {
+  if (!ttsEnabled || !('speechSynthesis' in window)) return;
+  stopSpeechNow();
+  const session = ttsSessionId;
+  const clean = cleanSpeechText(text);
+  if (!clean) return;
+  const voice = pickSingleFemaleVoice(preferOdia) || singleFemaleVoice;
+  const utter = new SpeechSynthesisUtterance(clean);
+  if (voice) { utter.voice = voice; utter.lang = voice.lang || (preferOdia ? 'or-IN' : 'en-IN'); }
+  else utter.lang = preferOdia ? 'or-IN' : 'en-IN';
+  utter.rate = preferOdia ? TTS_CONFIG.odiaRate : TTS_CONFIG.englishRate;
+  utter.pitch = preferOdia ? TTS_CONFIG.odiaPitch : TTS_CONFIG.englishPitch;
+  utter.volume = Math.max(0.3, Math.min(1, masterVol));
+  playBgm('duck');
+  utter.onend = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
+  utter.onerror = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
+  window.speechSynthesis.speak(utter);
+}
+
 function buildSingleLanguageSpeech(q) {
   const odiaMode = isOdiaQuestion(q);
   const o = (q && q.options) ? q.options : {};
   const qText = cleanSpeechText(q && q.question);
-  const optA = cleanSpeechText(o.A);
-  const optB = cleanSpeechText(o.B);
-  const optC = cleanSpeechText(o.C);
-  const optD = cleanSpeechText(o.D);
-
+  const optA = cleanSpeechText(o.A), optB = cleanSpeechText(o.B), optC = cleanSpeechText(o.C), optD = cleanSpeechText(o.D);
   if (odiaMode) {
-    const parts = [
-      qText ? `ପ୍ରଶ୍ନ: ${qText}।` : '',
-      optA ? `କ, ${optA}।` : '',
-      optB ? `ଖ, ${optB}।` : '',
-      optC ? `ଗ, ${optC}।` : '',
-      optD ? `ଘ, ${optD}।` : ''
-    ].filter(Boolean);
-    return { text: parts.join(' '), isOdia: true };
+    return {
+      text: [qText ? `ପ୍ରଶ୍ନ: ${qText}।` : '', optA ? `କ, ${optA}।` : '', optB ? `ଖ, ${optB}।` : '', optC ? `ଗ, ${optC}।` : '', optD ? `ଘ, ${optD}।` : ''].filter(Boolean).join(' '),
+      isOdia: true
+    };
   }
-
-  const parts = [
-    qText ? `Question: ${qText}.` : '',
-    optA ? `Option A, ${optA}.` : '',
-    optB ? `Option B, ${optB}.` : '',
-    optC ? `Option C, ${optC}.` : '',
-    optD ? `Option D, ${optD}.` : ''
-  ].filter(Boolean);
-  return { text: parts.join(' '), isOdia: false };
+  return {
+    text: [qText ? `Question: ${qText}.` : '', optA ? `Option A, ${optA}.` : '', optB ? `Option B, ${optB}.` : '', optC ? `Option C, ${optC}.` : '', optD ? `Option D, ${optD}.` : ''].filter(Boolean).join(' '),
+    isOdia: false
+  };
 }
 
 let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
@@ -860,7 +932,7 @@ let pendingQRows = [], pendingGiftRows = [];
 let qActionMap = {}, gActionMap = {};
 let quizMode = 'single', camStream = null, useFrontCam = true;
 let usedQuestionIds = new Set();
-let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null };
+let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, examDate:formatDisplayDate() };
 
 async function preCacheAudio() {
   if (!('caches' in window)) return;
@@ -905,31 +977,9 @@ function playSfx(kind) {
   sfx.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
 }
 function speakQuestionObj(q) {
-  if (!ttsEnabled || !q || !('speechSynthesis' in window)) return;
-  stopSpeechNow();
-  const session = ttsSessionId;
-
+  if (!ttsEnabled || !q) return;
   const built = buildSingleLanguageSpeech(q);
-  if (!built.text) return;
-
-  if (!ttsVoicesLoaded) pickSingleFemaleVoice(built.isOdia);
-  const voice = pickSingleFemaleVoice(built.isOdia) || singleFemaleVoice;
-
-  const utter = new SpeechSynthesisUtterance(built.text);
-  if (voice) {
-    utter.voice = voice;
-    utter.lang = voice.lang || (built.isOdia ? 'or-IN' : 'en-IN');
-  } else {
-    utter.lang = built.isOdia ? 'or-IN' : 'en-IN';
-  }
-  utter.rate = built.isOdia ? TTS_CONFIG.odiaRate : TTS_CONFIG.englishRate;
-  utter.pitch = built.isOdia ? TTS_CONFIG.odiaPitch : TTS_CONFIG.englishPitch;
-  utter.volume = Math.max(0.3, Math.min(1, masterVol));
-
-  playBgm('duck');
-  utter.onend = () => { if (session === ttsSessionId && audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
-  utter.onerror = () => { if (session === ttsSessionId && audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
-  window.speechSynthesis.speak(utter);
+  if (built.text) speakLine(built.text, built.isOdia);
 }
 function speakCurrentArenaQ() {
   if (ar.qs && typeof ar.idx === 'number' && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]);
@@ -1107,7 +1157,9 @@ function openTab(id, btn, skipLock) {
 
 function toggleAllChk(cls, val) { document.querySelectorAll('.' + cls).forEach(el => el.checked = val); }
 
+/* ---- ADD QUESTION: ANTI-DUPLICATE LOCK + SAFE SEQUENTIAL QUEUE ---- */
 function saveNewQuestion() {
+  if (isSavingQuestion) return;
   saveAddQMeta();
   const payload = {
     school: document.getElementById('aqSchool').value,
@@ -1119,13 +1171,25 @@ function saveNewQuestion() {
     optB: document.getElementById('aqOpt2').value.trim(),
     optC: document.getElementById('aqOpt3').value.trim(),
     optD: document.getElementById('aqOpt4').value.trim(),
-    correct: document.getElementById('aqAns').value
+    correct: document.getElementById('aqAns').value,
+    clientReqId: `q_${Date.now()}_${Math.random().toString(36).slice(2,8)}`
   };
   if (!payload.question || !payload.optA) return alert('Question ଓ Option 1 ଲେଖନ୍ତୁ।');
+
+  isSavingQuestion = true;
+  const btn = document.getElementById('aqSaveBtn');
+  if (btn) btn.disabled = true;
+
   callBackend('addQuestion', payload, r => {
-    alert('Saved (Pending) Sl no: ' + r.slNo);
+    isSavingQuestion = false;
+    if (btn) btn.disabled = false;
+    alert('Saved (Pending) Sl no: ' + (r && r.slNo ? r.slNo : 'Next'));
     ['aqText','aqOpt1','aqOpt2','aqOpt3','aqOpt4'].forEach(i => document.getElementById(i).value = '');
     restoreAddQMeta();
+  }, err => {
+    isSavingQuestion = false;
+    if (btn) btn.disabled = false;
+    alert('Save failed: ' + err);
   });
 }
 
@@ -1260,15 +1324,21 @@ function loadLearnQs() {
   });
 }
 
+function triggerPrintHtml(html) {
+  const area = document.getElementById('printArea');
+  area.innerHTML = html;
+  requestAnimationFrame(() => setTimeout(() => window.print(), 120));
+}
+
 function printLearnA4() {
-  const sel = [...document.querySelectorAll('.lnChk:checked')].map(e => learnCache[+e.dataset.idx]);
+  const sel = [...document.querySelectorAll('.lnChk:checked')].map(e => learnCache[+e.dataset.idx]).filter(Boolean);
   if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
   const sch = document.getElementById('lnSchool').selectedOptions[0].text;
   const cls = document.getElementById('lnClass').value;
   const rows = sel.map((q, i) =>
     `<tr><td style="width:36px;">${i + 1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.answerText}</td></tr>`
   ).join('');
-  document.getElementById('printArea').innerHTML = `
+  triggerPrintHtml(`
     <style>@page { size: A4 portrait; margin: 6mm; }</style>
     <div class="learn-a4-sheet">
       <div class="learn-a4-head">
@@ -1276,8 +1346,7 @@ function printLearnA4() {
         <div style="font-size:12px; font-weight:700; margin-top:3px;">Class: ${cls} | Total Q&A: ${sel.length}</div>
       </div>
       <table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table>
-    </div>`;
-  window.print();
+    </div>`);
 }
 
 function loadCreateQs() {
@@ -1301,7 +1370,7 @@ function loadCreateQs() {
 }
 
 function printTwoUpA4() {
-  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]);
+  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]).filter(Boolean);
   if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
   const printSchool = document.getElementById('cqPrintSchool').value;
   const cls = document.getElementById('cqClass').value;
@@ -1322,12 +1391,11 @@ function printTwoUpA4() {
       : ''}</div>`
   ).join('') + `</div>`;
   const half = `<div class="a5-sheet">${headHtml}${bodyHtml}</div>`;
-  document.getElementById('printArea').innerHTML = `<style>@page { size: A4 landscape; margin: 3mm; }</style><div class="two-up-grid">${half}${half}</div>`;
-  window.print();
+  triggerPrintHtml(`<style>@page { size: A4 landscape; margin: 3mm; }</style><div class="two-up-grid">${half}${half}</div>`);
 }
 
 function printAnswerSheetA4() {
-  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]);
+  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]).filter(Boolean);
   if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
   const printSchool = document.getElementById('cqPrintSchool').value;
   const cls = document.getElementById('cqClass').value;
@@ -1336,7 +1404,7 @@ function printAnswerSheetA4() {
   const rows = sel.map((q, i) =>
     `<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.correct}) ${q.answerText}</td></tr>`
   ).join('');
-  document.getElementById('printArea').innerHTML = `
+  triggerPrintHtml(`
     <style>@page { size: A4 portrait; margin: 6mm; }</style>
     <div class="learn-a4-sheet">
       <div class="learn-a4-head">
@@ -1345,8 +1413,7 @@ function printAnswerSheetA4() {
         <div style="font-size:11px; font-weight:700; margin-top:2px;">Class: ${cls} | Sub: ${sub} | Full Mark: ${sel.length}</div>
       </div>
       <table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table>
-    </div>`;
-  window.print();
+    </div>`);
 }
 
 function loadWinners() {
@@ -1561,7 +1628,7 @@ function openQuizSetup() {
     if (!selectedQs.length) return;
     const p1 = quizMode === 'single' ? (document.getElementById('qzP1Name').value.trim() || 'Student') : (document.getElementById('qzD1Name').value.trim() || 'Player 1');
     const p2 = quizMode === 'dual' ? (document.getElementById('qzD2Name').value.trim() || 'Player 2') : '';
-    ar = { type:'quiz', school:s, sourceSchool, className:c, p1, p2, qs:selectedQs, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:timerSec, timerEnabled, iv:null };
+    ar = { type:'quiz', school:s, sourceSchool, className:c, p1, p2, qs:selectedQs, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:timerSec, timerEnabled, iv:null, examDate:formatDisplayDate() };
     enterArenaSetupMode(schEnglish, quizMode === 'dual' ? 'Duel Quiz Competition' : 'Quiz Competition', p2 ? `${p1} vs ${p2} - Class ${c}` : `${p1} - Class ${c}`, quizMode === 'single');
   });
 }
@@ -1571,11 +1638,20 @@ function openDailySetup() {
   const c = document.getElementById('deClass').value;
   const n = document.getElementById('deName').value.trim();
   if (!n) return alert('ପିଲାର ନାଁ ବାଛନ୍ତୁ କିମ୍ବା ଲେଖନ୍ତୁ।');
+  const localKey = getDailyExamKey(s, c, n);
+  try {
+    const saved = localStorage.getItem(localKey);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return alert(`ଆପଣ ଆଜି (${parsed.date}) Daily Exam ଦେଇସାରିଛନ୍ତି! Score: ${parsed.score}/${parsed.total}`);
+    }
+  } catch (e) {}
+
   applySchoolBg(s);
   callBackend('startDailyExam', { school: s, className: c, studentName: n }, res => {
     if (res.alreadySubmitted) return alert(`ଆପଣ ଆଜି Daily Exam Submit କରିସାରିଛନ୍ତି! (Score: ${res.score}/${res.total})`);
     if (!res.questions || !res.questions.length) return alert('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।');
-    ar = { type:'daily', school:s, sourceSchool:s, className:c, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null };
+    ar = { type:'daily', school:s, sourceSchool:s, className:c, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, examDate:formatDisplayDate() };
     const schoolName = s === 'SSVM'
       ? 'ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨'
       : "St. Xavier's International Play School, Dumduma Phase 2";
@@ -1597,6 +1673,7 @@ function renderArenaQ() {
   clearArenaFeedbackStates();
   const q = ar.qs[ar.idx];
   ar.sel = null; ar.locked = false;
+  document.getElementById('arExamDateTag').textContent = ar.type === 'daily' ? `📅 ${ar.examDate}` : '';
   document.getElementById('arPlayerInfo').textContent = ar.p2
     ? `${ar.p1} (${ar.score1}) vs ${ar.p2} (${ar.score2}) • Turn: ${ar.turn===1?ar.p1:ar.p2}`
     : `${ar.p1} - Class ${ar.className}`;
@@ -1605,13 +1682,13 @@ function renderArenaQ() {
   const qEl = document.getElementById('arQText');
   qEl.textContent = q.question;
   qEl.title = q.question;
+  qEl.classList.toggle('compact-q', String(q.question || '').length > 68);
 
   ['A','B','C','D'].forEach(k => {
     const b = document.getElementById('ao' + k);
     const txt = q.options[k] || '';
-    b.className = 'a-opt';
+    b.className = 'a-opt' + (txt.length > 26 ? ' compact-opt' : '');
     document.getElementById('ao' + k + 'Txt').textContent = txt;
-    b.style.fontSize = txt.length > 26 ? '0.72rem' : '';
   });
 
   document.getElementById('arLockBtn').style.display = 'inline-block';
@@ -1668,35 +1745,63 @@ function lockArenaAnswer(isTimeout) {
   document.getElementById('arScore').textContent = ar.p2 ? `${ar.score1} - ${ar.score2}` : `Score: ${ar.score1}`;
   document.getElementById('arLockBtn').style.display = 'none';
 
-  const isLast = ar.idx >= ar.qs.length - 1;
-  if (!isLast) document.getElementById('arNextBtn').style.display = 'inline-block';
-  else showResultSummaryCard();
+  /* Always show Next on non-last questions; on last question show Next to open Result */
+  document.getElementById('arNextBtn').style.display = 'inline-block';
 }
 
 function showResultSummaryCard() {
   document.getElementById('arenaPlayArea').classList.remove('show');
+  document.getElementById('arNextBtn').style.display = 'none';
   const card = document.getElementById('arenaResultCard');
   card.classList.add('show');
   const total = ar.qs.length;
+  const useOdia = (ar.school === 'SSVM');
+  document.getElementById('resDateTag').textContent = ar.type === 'daily' ? `📅 ${ar.examDate}` : '';
+
   if (ar.p2) {
     const p1Pct = Math.round((ar.score1 / total) * 100);
     const p2Pct = Math.round((ar.score2 / total) * 100);
+    const rem1 = getPercentageRemark(p1Pct, ar.p1, useOdia);
+    const rem2 = getPercentageRemark(p2Pct, ar.p2, useOdia);
     document.getElementById('resName').textContent = `${ar.p1} vs ${ar.p2}`;
     document.getElementById('resScore').textContent = `${ar.score1} - ${ar.score2} / ${total}`;
     document.getElementById('resPct').textContent = `${ar.p1}: ${p1Pct}% • ${ar.p2}: ${p2Pct}%`;
+    document.getElementById('resLevel').textContent = `${rem1.level} | ${rem2.level}`;
+    document.getElementById('resRemark').textContent = `${rem1.text} ${rem2.text}`;
+    speakLine(`${rem1.text} ${rem2.text}`, useOdia);
   } else {
     const pct = Math.round((ar.score1 / total) * 100);
+    const rem = getPercentageRemark(pct, ar.p1, useOdia);
     document.getElementById('resName').textContent = `${ar.p1} - Class ${ar.className}`;
     document.getElementById('resScore').textContent = `Total Mark: ${ar.score1} / ${total}`;
     document.getElementById('resPct').textContent = `${pct}% ଠିକ୍ ଉତ୍ତର (${ar.score1}/${total})`;
+    document.getElementById('resLevel').textContent = `${pct}% — ${rem.level}`;
+    document.getElementById('resRemark').textContent = rem.text;
+    speakLine(useOdia ? `${ar.p1} ଆପଣ ${pct} ପ୍ରତିଶତ ମାର୍କ ରଖିଛନ୍ତି। ${rem.text}` : `${pct} percent. ${rem.text}`, useOdia);
   }
+
   if (ar.type === 'daily') {
+    try {
+      localStorage.setItem(getDailyExamKey(ar.school, ar.className, ar.p1), JSON.stringify({
+        date: ar.examDate, score: ar.score1, total
+      }));
+    } catch (e) {}
     document.getElementById('arSubmitDeBtn').style.display = 'inline-block';
     document.getElementById('arResetDeBtn').style.display = 'inline-block';
   }
 }
 
-function nextArenaQ() { ar.idx++; if (ar.p2) ar.turn = ar.turn === 1 ? 2 : 1; playBgm('timer'); renderArenaQ(); }
+function nextArenaQ() {
+  if (ar.idx >= ar.qs.length - 1) {
+    showResultSummaryCard();
+    return;
+  }
+  ar.idx++;
+  if (ar.p2) ar.turn = ar.turn === 1 ? 2 : 1;
+  playBgm('timer');
+  renderArenaQ();
+}
+
 function resetDailyExam() { ar.idx = 0; ar.score1 = 0; ar.score2 = 0; for (let i = ar.qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ar.qs[i],ar.qs[j]] = [ar.qs[j],ar.qs[i]]; } beginGameQuestions(); }
 function submitDailyExamToSheet() {
   callBackend('submitDailyExam', {
