@@ -176,7 +176,6 @@
     50% { background-color: rgba(22, 163, 74, 0.75); }
   }
 
-  /* CAMERA CIRCLE LOWERED SLIGHTLY FOR BETTER BALANCE */
   .cam-stage {
     position: relative; display: flex; flex-direction: column; align-items: center;
     margin: 102px 0 10px;
@@ -220,7 +219,6 @@
   }
   .cam-btns { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
 
-  /* QUESTION & OPTIONS LOWERED SLIGHTLY WITH SOLID INNER FILL */
   #arenaPlayArea { display: none; margin-top: 18px; }
   #arenaPlayArea.show { display: block; }
 
@@ -229,11 +227,16 @@
     margin-bottom: 4px; letter-spacing: 0.4px; text-shadow: 0 1px 4px rgba(0,0,0,0.95);
   }
 
-  .arena-stats { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin: 4px 0 6px; }
+  .arena-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; margin: 4px 0 6px; }
   .pill-timer, .pill-prog, .pill-score {
     padding: 5px 8px; border-radius: 999px; font-weight: 900; text-align: center;
     background: #0c1b4d; border: 2px solid var(--gold); color: #fff;
     box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.35);
+    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+  }
+  .stopwatch-chip {
+    background: rgba(250, 204, 21, 0.18); border: 1px solid var(--gold);
+    color: #fef08a; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px;
   }
   .pill-timer.warn { border-color: #fde047; color: #fef08a; }
   .pill-timer.crit { background: #991b1b; border-color: #fecaca; color: #fff; }
@@ -277,13 +280,13 @@
     font-size: 1.8rem; font-weight: 900; display: inline-block;
   }
   .res-pct { font-size: 1.15rem; font-weight: 900; color: #4ade80; margin-top: 6px; }
+  .res-time { font-size: 0.96rem; font-weight: 900; color: #38bdf8; margin-top: 4px; }
   .res-level { font-size: 0.96rem; font-weight: 900; color: #fef08a; margin-top: 6px; }
   .res-remark { font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin-top: 8px; line-height: 1.45; }
 
   .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
   .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
 
-  /* PRINT AREA (OUTSIDE .body-overlay SO PARENT HIDE NEVER BLANKS A4 PRINT) */
   #printArea { display: none; }
   @media print {
     @page { margin: 5mm; }
@@ -727,7 +730,10 @@
     <div id="arenaPlayArea">
       <div class="arena-date-tag" id="arExamDateTag"></div>
       <div class="arena-stats">
-        <div class="pill-timer" id="arTimer">⏱ 25s</div>
+        <div class="pill-timer" id="arTimer">
+          <span id="arCountdownTxt">⏱ 25s</span>
+          <span class="stopwatch-chip" id="arStopwatchTxt">⏱️ 00:00</span>
+        </div>
         <div class="pill-prog" id="arProgress">Q 1/20</div>
         <div class="pill-score" id="arScore">Score: 0</div>
       </div>
@@ -746,6 +752,7 @@
       <div class="res-name" id="resName">Student Name</div>
       <div class="res-score-box" id="resScore">0 / 20</div>
       <div class="res-pct" id="resPct">0% Correct</div>
+      <div class="res-time" id="resTime">⏱️ Total Time: 00:00</div>
       <div class="res-level" id="resLevel"></div>
       <div class="res-remark" id="resRemark"></div>
     </div>
@@ -805,6 +812,13 @@ let isSavingQuestion = false;
 function formatDisplayDate(d = new Date()) {
   const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function formatStopwatch(sec) {
+  const s = Math.max(0, Number(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
 }
 
 function getDailyExamKey(school, className, studentName) {
@@ -933,7 +947,21 @@ let pendingQRows = [], pendingGiftRows = [];
 let qActionMap = {}, gActionMap = {};
 let quizMode = 'single', camStream = null, useFrontCam = true;
 let usedQuestionIds = new Set();
-let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, examDate:formatDisplayDate() };
+let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
+
+function startStopwatch() {
+  clearInterval(ar.swIv);
+  document.getElementById('arStopwatchTxt').textContent = `⏱️ ${formatStopwatch(ar.elapsedSec)}`;
+  ar.swIv = setInterval(() => {
+    ar.elapsedSec++;
+    document.getElementById('arStopwatchTxt').textContent = `⏱️ ${formatStopwatch(ar.elapsedSec)}`;
+  }, 1000);
+}
+
+function stopStopwatch() {
+  clearInterval(ar.swIv);
+  ar.swIv = null;
+}
 
 async function preCacheAudio() {
   if (!('caches' in window)) return;
@@ -1595,6 +1623,9 @@ function clearArenaFeedbackStates() {
 }
 
 function enterArenaSetupMode(schoolName, modeTag, playerText, showCam) {
+  stopStopwatch();
+  ar.elapsedSec = 0;
+  document.getElementById('arStopwatchTxt').textContent = '⏱️ 00:00';
   clearArenaFeedbackStates();
   document.getElementById('arenaOverlay').classList.add('show');
   document.getElementById('arPlayerInfo').textContent = playerText;
@@ -1654,7 +1685,7 @@ function openQuizSetup() {
     if (!selectedQs.length) return;
     const p1 = quizMode === 'single' ? (document.getElementById('qzP1Name').value.trim() || 'Student') : (document.getElementById('qzD1Name').value.trim() || 'Player 1');
     const p2 = quizMode === 'dual' ? (document.getElementById('qzD2Name').value.trim() || 'Player 2') : '';
-    ar = { type:'quiz', school:s, sourceSchool, className:c, p1, p2, qs:selectedQs, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:timerSec, timerEnabled, iv:null, examDate:formatDisplayDate() };
+    ar = { type:'quiz', school:s, sourceSchool, className:c, p1, p2, qs:selectedQs, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:timerSec, timerEnabled, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
     enterArenaSetupMode(schEnglish, quizMode === 'dual' ? 'Duel Quiz Competition' : 'Quiz Competition', p2 ? `${p1} vs ${p2} - Class ${c}` : `${p1} - Class ${c}`, quizMode === 'single');
   });
 }
@@ -1677,7 +1708,7 @@ function openDailySetup() {
   callBackend('startDailyExam', { school: s, className: c, studentName: n }, res => {
     if (res.alreadySubmitted) return alert(`ଆପଣ ଆଜି Daily Exam Submit କରିସାରିଛନ୍ତି! (Score: ${res.score}/${res.total})`);
     if (!res.questions || !res.questions.length) return alert('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।');
-    ar = { type:'daily', school:s, sourceSchool:s, className:c, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, examDate:formatDisplayDate() };
+    ar = { type:'daily', school:s, sourceSchool:s, className:c, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
     const schoolName = s === 'SSVM'
       ? 'ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨'
       : "St. Xavier's International Play School, Dumduma Phase 2";
@@ -1691,6 +1722,8 @@ function beginGameQuestions() {
   document.getElementById('arStartGameBtn').style.display = 'none';
   document.getElementById('arenaResultCard').classList.remove('show');
   document.getElementById('arenaPlayArea').classList.add('show');
+  ar.elapsedSec = 0;
+  startStopwatch();
   playBgm('timer');
   renderArenaQ();
 }
@@ -1734,11 +1767,12 @@ function pickArenaOpt(k) {
 function startArenaTimer() {
   clearInterval(ar.iv);
   const el = document.getElementById('arTimer');
-  if (!ar.timerEnabled) { el.className = 'pill-timer'; el.textContent = '⏱ OFF'; return; }
+  const cdEl = document.getElementById('arCountdownTxt');
+  if (!ar.timerEnabled) { el.className = 'pill-timer'; cdEl.textContent = '⏱ OFF'; return; }
   let left = ar.timer || DEFAULT_TIMER_SEC;
-  el.className = 'pill-timer'; el.textContent = `⏱ ${left}s`;
+  el.className = 'pill-timer'; cdEl.textContent = `⏱ ${left}s`;
   ar.iv = setInterval(() => {
-    left--; el.textContent = `⏱ ${left}s`;
+    left--; cdEl.textContent = `⏱ ${left}s`;
     if (left <= 7 && left > 3) el.className = 'pill-timer warn';
     if (left <= 3) el.className = 'pill-timer crit';
     if (left <= 0) { clearInterval(ar.iv); lockArenaAnswer(true); }
@@ -1774,6 +1808,8 @@ function lockArenaAnswer(isTimeout) {
 }
 
 function showResultSummaryCard() {
+  stopStopwatch();
+  const totalTimeStr = formatStopwatch(ar.elapsedSec);
   document.getElementById('arenaPlayArea').classList.remove('show');
   document.getElementById('arNextBtn').style.display = 'none';
   const card = document.getElementById('arenaResultCard');
@@ -1781,6 +1817,7 @@ function showResultSummaryCard() {
   const total = ar.qs.length;
   const useOdia = (ar.school === 'SSVM');
   document.getElementById('resDateTag').textContent = ar.type === 'daily' ? `📅 ${ar.examDate}` : '';
+  document.getElementById('resTime').textContent = `⏱️ Total Time: ${totalTimeStr}`;
 
   if (ar.p2) {
     const p1Pct = Math.round((ar.score1 / total) * 100);
@@ -1807,7 +1844,7 @@ function showResultSummaryCard() {
   if (ar.type === 'daily') {
     try {
       localStorage.setItem(getDailyExamKey(ar.school, ar.className, ar.p1), JSON.stringify({
-        date: ar.examDate, score: ar.score1, total
+        date: ar.examDate, score: ar.score1, total, elapsedSec: ar.elapsedSec
       }));
     } catch (e) {}
     document.getElementById('arSubmitDeBtn').style.display = 'inline-block';
@@ -1826,18 +1863,24 @@ function nextArenaQ() {
   renderArenaQ();
 }
 
-function resetDailyExam() { ar.idx = 0; ar.score1 = 0; ar.score2 = 0; for (let i = ar.qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ar.qs[i],ar.qs[j]] = [ar.qs[j],ar.qs[i]]; } beginGameQuestions(); }
+function resetDailyExam() {
+  stopStopwatch();
+  ar.idx = 0; ar.score1 = 0; ar.score2 = 0; ar.elapsedSec = 0;
+  for (let i = ar.qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ar.qs[i],ar.qs[j]] = [ar.qs[j],ar.qs[i]]; }
+  beginGameQuestions();
+}
 function submitDailyExamToSheet() {
   callBackend('submitDailyExam', {
-    school: ar.school, className: ar.className, studentName: ar.p1, score: ar.score1, total: ar.qs.length
+    school: ar.school, className: ar.className, studentName: ar.p1, score: ar.score1, total: ar.qs.length, elapsedSec: ar.elapsedSec
   }, res => {
     if (!res.success) return alert(res.message);
-    alert(`Submitted! Score: ${ar.score1}/${ar.qs.length}`);
+    alert(`Submitted! Score: ${ar.score1}/${ar.qs.length} • Time: ${formatStopwatch(ar.elapsedSec)}`);
     closeArena();
   });
 }
 function closeArena() {
   clearInterval(ar.iv);
+  stopStopwatch();
   stopCamera();
   bgAudio.pause();
   stopSpeechNow();
