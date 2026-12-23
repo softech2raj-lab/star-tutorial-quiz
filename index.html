@@ -120,6 +120,27 @@
   }
   .q-chk-row { display: flex; gap: 10px; align-items: flex-start; }
   .q-chk-row input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+  .q-tap-body { flex: 1; cursor: pointer; }
+  .q-actions-drawer {
+    display: none; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px;
+    border-top: 1px dashed rgba(250, 204, 21, 0.45);
+  }
+  .q-actions-drawer.open { display: flex; }
+
+  .search-bar-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .search-meta { font-size: 0.78rem; color: var(--gold); font-weight: 800; margin-bottom: 8px; }
+
+  /* EDIT QUESTION MODAL */
+  #editQModal {
+    display: none; position: fixed; inset: 0; z-index: 320;
+    background: rgba(2, 6, 23, 0.84); padding: 14px; overflow-y: auto;
+    align-items: center; justify-content: center;
+  }
+  #editQModal.show { display: flex; }
+  .edit-modal-card {
+    width: 100%; max-width: 560px; background: #0c1b4d;
+    border: 2px solid var(--gold); border-radius: 18px; padding: 16px;
+  }
 
   .act-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .act-pill {
@@ -295,7 +316,7 @@
       background: #fff !important; padding: 0 !important; margin: 0 !important;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
-    .body-overlay, #arenaOverlay { display: none !important; }
+    .body-overlay, #arenaOverlay, #editQModal { display: none !important; }
     #printArea {
       display: block !important; position: static !important; visibility: visible !important;
       width: 100% !important; color: #000 !important; background: #fff !important;
@@ -454,9 +475,17 @@
         <button class="btn btn-gold" onclick="printLearnA4()">🖨️ Print A4</button>
       </div>
     </div>
-    <div style="margin-bottom:8px; display:flex; gap:8px;">
-      <button class="btn btn-sm btn-ok" onclick="toggleAllChk('lnChk', true)">Select All</button>
-      <button class="btn btn-sm btn-bad" onclick="toggleAllChk('lnChk', false)">Clear</button>
+
+    <div class="card" style="padding:10px 12px;">
+      <div class="search-bar-row">
+        <input id="lnSearchInput" type="search" placeholder="🔍 Question / Option / Topic / Answer search କରନ୍ତୁ..." oninput="renderLearnList()" />
+        <button class="btn btn-sm btn-ghost" onclick="clearLearnSearch()">Clear</button>
+      </div>
+      <div class="search-meta" id="lnSearchCount">Showing 0 questions</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-ok" onclick="toggleAllChk('lnChk', true)">Select All</button>
+        <button class="btn btn-sm btn-bad" onclick="toggleAllChk('lnChk', false)">Clear</button>
+      </div>
     </div>
     <div id="learnList"></div>
   </div>
@@ -705,6 +734,35 @@
   </div>
 </div>
 
+<!-- EDIT QUESTION MODAL (LEARN TAB) -->
+<div id="editQModal" onclick="if(event.target===this) closeEditQModal()">
+  <div class="edit-modal-card">
+    <div class="card-title">✏️ Edit Question (Office Password Required on OK)</div>
+    <div class="row2">
+      <div><label>Subject</label><input id="edSubject" /></div>
+      <div><label>Topic</label><input id="edTopic" /></div>
+    </div>
+    <label>Question</label><textarea id="edQuestion"></textarea>
+    <div class="row2">
+      <div><label>Option A</label><input id="edOptA" /></div>
+      <div><label>Option B</label><input id="edOptB" /></div>
+    </div>
+    <div class="row2">
+      <div><label>Option C</label><input id="edOptC" /></div>
+      <div><label>Option D</label><input id="edOptD" /></div>
+    </div>
+    <label>Correct Answer</label>
+    <select id="edCorrect">
+      <option value="A">A</option><option value="B">B</option>
+      <option value="C">C</option><option value="D">D</option>
+    </select>
+    <div class="row2">
+      <button class="btn btn-ok" id="edSaveOkBtn" onclick="confirmEditQuestionWithPassword()">✅ OK & Save</button>
+      <button class="btn btn-ghost" onclick="closeEditQModal()">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div id="arenaOverlay">
   <div>
     <div class="cam-stage" id="arCamWrap">
@@ -808,6 +866,8 @@ let singleFemaleVoice = null;
 let ttsVoicesLoaded = false;
 let ttsSessionId = 0;
 let isSavingQuestion = false;
+let editingLearnIdx = -1;
+let openLearnActionIdx = -1;
 
 function formatDisplayDate(d = new Date()) {
   const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -1033,6 +1093,8 @@ function callBackend(action, payload, onSuccess, onError) {
       startDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_startDailyExam(payload.school, payload.className, payload.studentName),
       submitDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_submitDailyExam(payload.school, payload.className, payload.studentName, payload.score, payload.total),
       addQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_addQuestion(payload),
+      updateQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_updateQuestion(payload),
+      deleteQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_deleteQuestion(payload),
       getPendingQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getPendingQuestions(),
       bulkUpdateQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_bulkUpdateQuestions(payload.actions),
       addGift: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_addGift(payload.item, payload.donor),
@@ -1058,6 +1120,22 @@ function callBackend(action, payload, onSuccess, onError) {
       if (onError) onError(err);
       else alert('Network Error: ' + err);
     });
+}
+
+function verifyOfficePassword(onVerified) {
+  if (unlockedRoles.has('OFFICE') || unlockedRoles.has('MASTER')) {
+    onVerified();
+    return;
+  }
+  const pwd = prompt('Office Password Enter କରନ୍ତୁ:');
+  if (!pwd) return;
+  callBackend('verifyPassword', { role: 'OFFICE', password: pwd }, res => {
+    if (!res || !res.ok) return alert('ଭୁଲ୍ Office Password!');
+    unlockedRoles.add('OFFICE');
+    onVerified();
+  }, () => {
+    alert('Password verify ହୋଇପାରିଲା ନାହିଁ।');
+  });
 }
 
 function syncClassDropdown(schoolId, classId, preferredVal) {
@@ -1171,14 +1249,8 @@ function openTab(id, btn, skipLock) {
     if (id === 'tDaily') loadDailyStudents();
   };
 
-  if (!skipLock && OFFICE_LOCKED_TABS.has(id) && !unlockedRoles.has('OFFICE') && !unlockedRoles.has('MASTER')) {
-    const pwd = prompt('Office Password Enter କରନ୍ତୁ:');
-    if (!pwd) return;
-    callBackend('verifyPassword', { role: 'OFFICE', password: pwd }, res => {
-      if (!res || !res.ok) return alert('ଭୁଲ୍ Office Password!');
-      unlockedRoles.add('OFFICE');
-      proceed();
-    });
+  if (!skipLock && OFFICE_LOCKED_TABS.has(id)) {
+    verifyOfficePassword(proceed);
     return;
   }
   proceed();
@@ -1331,23 +1403,148 @@ function saveBulkGifts() {
   });
 }
 
+/* ---- LEARN TAB: SEARCH + TAP EDIT / DELETE WITH OFFICE PASSWORD ---- */
 function loadLearnQs() {
   const s = document.getElementById('lnSchool').value;
   const c = document.getElementById('lnClass').value;
   const sub = document.getElementById('lnSubject').value;
   const top = document.getElementById('lnTopic').value;
+  openLearnActionIdx = -1;
   callBackend('getVerifiedQuestions', { school: s, className: c, subject: sub, topic: top }, list => {
-    learnCache = list || [];
-    const box = document.getElementById('learnList');
-    box.innerHTML = learnCache.length ? '' : '<div class="card">Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>';
-    learnCache.forEach((q, i) => {
-      const div = document.createElement('div');
-      div.className = 'item-card q-chk-row';
-      div.innerHTML = `<input type="checkbox" class="lnChk" data-idx="${i}" checked />
-        <div><div class="meta-badge">${q.subject} • ${q.topic}</div>
-        <div style="font-weight:800;">${i+1}. ${q.question}</div>
-        <div style="color:var(--ok); font-weight:800; margin-top:4px;">ଉତ୍ତର: ${q.answerText}</div></div>`;
-      box.appendChild(div);
+    learnCache = (list || []).map(item => ({
+      ...item,
+      options: {
+        A: (item.options && item.options.A) || item.opt1 || '',
+        B: (item.options && item.options.B) || item.opt2 || '',
+        C: (item.options && item.options.C) || item.opt3 || '',
+        D: (item.options && item.options.D) || item.opt4 || ''
+      }
+    }));
+    renderLearnList();
+  });
+}
+
+function clearLearnSearch() {
+  document.getElementById('lnSearchInput').value = '';
+  renderLearnList();
+}
+
+function toggleLearnActions(idx) {
+  openLearnActionIdx = (openLearnActionIdx === idx) ? -1 : idx;
+  renderLearnList();
+}
+
+function renderLearnList() {
+  const query = String(document.getElementById('lnSearchInput').value || '').trim().toLowerCase();
+  const box = document.getElementById('learnList');
+  const filtered = learnCache.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+    if (!query) return true;
+    const o = q.options || {};
+    const hay = `${q.question || ''} ${q.subject || ''} ${q.topic || ''} ${q.answerText || ''} ${o.A || ''} ${o.B || ''} ${o.C || ''} ${o.D || ''}`.toLowerCase();
+    return hay.includes(query);
+  });
+
+  document.getElementById('lnSearchCount').textContent = `Showing ${filtered.length} of ${learnCache.length} questions`;
+  box.innerHTML = filtered.length ? '' : '<div class="card">କୌଣସି Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>';
+
+  filtered.forEach(({ q, idx }) => {
+    const o = q.options || {};
+    const isOpen = openLearnActionIdx === idx;
+    const div = document.createElement('div');
+    div.className = 'item-card q-chk-row';
+    div.innerHTML = `
+      <input type="checkbox" class="lnChk" data-idx="${idx}" checked />
+      <div class="q-tap-body" onclick="toggleLearnActions(${idx})">
+        <div class="meta-badge">${q.subject || ''} • ${q.topic || ''}</div>
+        <div style="font-weight:800;">${idx + 1}. ${q.question}</div>
+        <div style="font-size:0.82rem; color:#cbd5e1; margin-top:3px;">A) ${o.A || ''} | B) ${o.B || ''} | C) ${o.C || ''} | D) ${o.D || ''}</div>
+        <div style="color:var(--ok); font-weight:800; margin-top:4px;">ଉତ୍ତର: ${q.answerText || q.correct || ''}</div>
+        <div class="q-actions-drawer ${isOpen ? 'open' : ''}" onclick="event.stopPropagation()">
+          <button type="button" class="btn btn-sm btn-gold" onclick="openEditQuestionModal(${idx})">✏️ Edit</button>
+          <button type="button" class="btn btn-sm btn-bad" onclick="deleteLearnQuestion(${idx})">🗑️ Delete</button>
+        </div>
+      </div>`;
+    box.appendChild(div);
+  });
+}
+
+function openEditQuestionModal(idx) {
+  const q = learnCache[idx];
+  if (!q) return;
+  editingLearnIdx = idx;
+  const o = q.options || {};
+  document.getElementById('edSubject').value = q.subject || '';
+  document.getElementById('edTopic').value = q.topic || '';
+  document.getElementById('edQuestion').value = q.question || '';
+  document.getElementById('edOptA').value = o.A || '';
+  document.getElementById('edOptB').value = o.B || '';
+  document.getElementById('edOptC').value = o.C || '';
+  document.getElementById('edOptD').value = o.D || '';
+  document.getElementById('edCorrect').value = q.correct || 'A';
+  document.getElementById('editQModal').classList.add('show');
+}
+
+function closeEditQModal() {
+  editingLearnIdx = -1;
+  document.getElementById('editQModal').classList.remove('show');
+}
+
+function confirmEditQuestionWithPassword() {
+  const idx = editingLearnIdx;
+  const q = learnCache[idx];
+  if (!q) return;
+  const updated = {
+    rowIndex: q.rowIndex,
+    slNo: q.slNo,
+    school: q.school || document.getElementById('lnSchool').value,
+    className: q.className || document.getElementById('lnClass').value,
+    subject: document.getElementById('edSubject').value.trim(),
+    topic: document.getElementById('edTopic').value.trim(),
+    question: document.getElementById('edQuestion').value.trim(),
+    optA: document.getElementById('edOptA').value.trim(),
+    optB: document.getElementById('edOptB').value.trim(),
+    optC: document.getElementById('edOptC').value.trim(),
+    optD: document.getElementById('edOptD').value.trim(),
+    correct: document.getElementById('edCorrect').value
+  };
+  if (!updated.question || !updated.optA) return alert('Question ଓ Option A ଲେଖନ୍ତୁ।');
+
+  verifyOfficePassword(() => {
+    const btn = document.getElementById('edSaveOkBtn');
+    if (btn) btn.disabled = true;
+    callBackend('updateQuestion', updated, () => {
+      if (btn) btn.disabled = false;
+      learnCache[idx] = {
+        ...q,
+        subject: updated.subject,
+        topic: updated.topic,
+        question: updated.question,
+        options: { A: updated.optA, B: updated.optB, C: updated.optC, D: updated.optD },
+        correct: updated.correct,
+        answerText: updated.options ? updated.options[updated.correct] : ({ A: updated.optA, B: updated.optB, C: updated.optC, D: updated.optD }[updated.correct] || '')
+      };
+      closeEditQModal();
+      renderLearnList();
+      alert('Question updated!');
+    }, err => {
+      if (btn) btn.disabled = false;
+      alert('Update failed: ' + err);
+    });
+  });
+}
+
+function deleteLearnQuestion(idx) {
+  const q = learnCache[idx];
+  if (!q) return;
+  if (!confirm('ଏହି Question ଟିକୁ Delete କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?')) return;
+  verifyOfficePassword(() => {
+    callBackend('deleteQuestion', { rowIndex: q.rowIndex, slNo: q.slNo }, () => {
+      learnCache.splice(idx, 1);
+      openLearnActionIdx = -1;
+      renderLearnList();
+      alert('Question deleted!');
+    }, err => {
+      alert('Delete failed: ' + err);
     });
   });
 }
@@ -1392,7 +1589,7 @@ function printLearnA4() {
   const sch = document.getElementById('lnSchool').selectedOptions[0].text;
   const cls = document.getElementById('lnClass').value;
   const rows = sel.map((q, i) =>
-    `<tr><td style="width:36px;">${i + 1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.answerText}</td></tr>`
+    `<tr><td style="width:36px;">${i + 1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.answerText || (q.options && q.options[q.correct]) || ''}</td></tr>`
   ).join('');
   triggerPrintHtml(`
     <div class="learn-a4-sheet">
