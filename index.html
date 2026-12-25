@@ -40,68 +40,29 @@
     padding-bottom: 64px;
   }
 
-  .body-overlay {
-    min-height: 100vh;
-    background: rgba(4, 11, 36, 0.72);
-  }
-
-  .topbar {
-    position: sticky; top: 0; z-index: 40;
-    background: linear-gradient(90deg, #06133a, #1d1459);
-    border-bottom: 2px solid var(--gold);
-    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-  }
+  .body-overlay { min-height: 100vh; background: rgba(4, 11, 36, 0.72); }
+  .topbar { position: sticky; top: 0; z-index: 40; background: linear-gradient(90deg, #06133a, #1d1459); border-bottom: 2px solid var(--gold); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand { font-size: 1.02rem; font-weight: 900; color: var(--gold); }
   .brand-sub { font-size: 0.74rem; color: #e2e8f0; margin-top: 2px; }
   .top-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .top-badge {
-    background: rgba(250, 204, 21, 0.16); border: 1px solid var(--gold);
-    color: var(--gold); font-size: 0.72rem; font-weight: 900; padding: 4px 10px; border-radius: 999px;
-  }
-  .mini-btn {
-    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold);
-    background: #132c73; color: #fff; font-size: 0.74rem; font-weight: 800; cursor: pointer;
-  }
+  .top-badge { background: rgba(250, 204, 21, 0.16); border: 1px solid var(--gold); color: var(--gold); font-size: 0.72rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
+  .mini-btn { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold); background: #132c73; color: #fff; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
   .vol-range { width: 76px; accent-color: var(--gold); cursor: pointer; }
-
-  .capsules {
-    position: sticky; top: 56px; z-index: 39;
-    display: flex; gap: 8px; overflow-x: auto; padding: 10px;
-    background: rgba(4, 11, 36, 0.96); border-bottom: 1px solid #2563eb; scrollbar-width: none;
-  }
+  .capsules { position: sticky; top: 56px; z-index: 39; display: flex; gap: 8px; overflow-x: auto; padding: 10px; background: rgba(4, 11, 36, 0.96); border-bottom: 1px solid #2563eb; scrollbar-width: none; }
   .capsules::-webkit-scrollbar { display: none; }
-  .cap {
-    flex-shrink: 0; padding: 8px 14px; border-radius: 999px;
-    background: var(--card-2); border: 1.5px solid #3b82f6; color: #e2e8f0;
-    font-size: 0.85rem; font-weight: 800; cursor: pointer;
-  }
-  .cap.active {
-    background: linear-gradient(90deg, var(--gold), var(--amber));
-    color: #071029; border-color: #fff; box-shadow: 0 0 14px rgba(250,204,21,0.55);
-  }
-
+  .cap { flex-shrink: 0; padding: 8px 14px; border-radius: 999px; background: var(--card-2); border: 1.5px solid #3b82f6; color: #e2e8f0; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+  .cap.active { background: linear-gradient(90deg, var(--gold), var(--amber)); color: #071029; border-color: #fff; box-shadow: 0 0 14px rgba(250,204,21,0.55); }
   .wrap { padding: 12px; max-width: 820px; margin: 0 auto; }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
-
-  .card {
-    background: rgba(12, 27, 77, 0.92); border: 1.5px solid var(--border);
-    border-radius: 16px; padding: 14px; margin-bottom: 12px;
-  }
+  .card { background: rgba(12, 27, 77, 0.92); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
   .card-title { font-size: 1rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
   label { display: block; font-size: 0.78rem; color: var(--muted); margin: 7px 0 3px; font-weight: 700; }
-  input, select, textarea {
-    width: 100%; padding: 10px 11px; border-radius: 10px;
-    border: 1.5px solid #3b82f6; background: #14286b; color: #fff; font-size: 0.92rem;
-  }
+  input, select, textarea { width: 100%; padding: 10px 11px; border-radius: 10px; border: 1.5px solid #3b82f6; background: #14286b; color: #fff; font-size: 0.92rem; }
   textarea { min-height: 74px; resize: vertical; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .hidden { display: none !important; }
-
-  .btn {
-    width: 100%; padding: 11px 14px; border-radius: 12px; border: none;
-    font-size: 0.92rem; font-weight: 900; cursor: pointer; margin-top: 10px;
-  }
+  .btn { width: 100%; padding: 11px 14px; border-radius: 12px; border: none; font-size: 0.92rem; font-weight: 900; cursor: pointer; margin-top: 10px; }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-gold { background: linear-gradient(180deg, #fde047, #d97706); color: #090d16; }
   .btn-ok { background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; }
@@ -109,224 +70,87 @@
   .btn-blue { background: linear-gradient(180deg, #38bdf8, #1d4ed8); color: #fff; }
   .btn-ghost { background: #16265c; border: 1.5px solid #4c6fd8; color: #e2e8f0; }
   .btn-sm { padding: 7px 12px; width: auto; margin-top: 0; font-size: 0.82rem; border-radius: 999px; }
-
-  .item-card {
-    background: var(--card-2); border: 1.5px solid #3b82f6;
-    border-radius: 12px; padding: 12px; margin-bottom: 10px;
-  }
-  .meta-badge {
-    display: inline-block; background: #071233; color: var(--blue);
-    font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
-  }
+  .item-card { background: var(--card-2); border: 1.5px solid #3b82f6; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  .meta-badge { display: inline-block; background: #071233; color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
   .q-chk-row { display: flex; gap: 10px; align-items: flex-start; }
   .q-chk-row input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
   .q-tap-body { flex: 1; cursor: pointer; }
-  .q-actions-drawer {
-    display: none; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px;
-    border-top: 1px dashed rgba(250, 204, 21, 0.45);
-  }
+  .q-actions-drawer { display: none; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(250, 204, 21, 0.45); }
   .q-actions-drawer.open { display: flex; }
-
   .search-bar-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
   .search-meta { font-size: 0.78rem; color: var(--gold); font-weight: 800; margin-bottom: 8px; }
-
-  /* EDIT QUESTION MODAL */
-  #editQModal {
-    display: none; position: fixed; inset: 0; z-index: 320;
-    background: rgba(2, 6, 23, 0.84); padding: 14px; overflow-y: auto;
-    align-items: center; justify-content: center;
-  }
+  #editQModal { display: none; position: fixed; inset: 0; z-index: 320; background: rgba(2, 6, 23, 0.84); padding: 14px; overflow-y: auto; align-items: center; justify-content: center; }
   #editQModal.show { display: flex; }
-  .edit-modal-card {
-    width: 100%; max-width: 560px; background: #0c1b4d;
-    border: 2px solid var(--gold); border-radius: 18px; padding: 16px;
-  }
-
+  .edit-modal-card { width: 100%; max-width: 560px; background: #0c1b4d; border: 2px solid var(--gold); border-radius: 18px; padding: 16px; }
   .act-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-  .act-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800;
-    cursor: pointer; border: 1.5px solid #475569; background: #0f172a; color: #cbd5e1;
-  }
+  .act-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; cursor: pointer; border: 1.5px solid #475569; background: #0f172a; color: #cbd5e1; }
   .act-pill input { width: auto; margin: 0; }
   .act-pill.verify-on { border-color: var(--ok); background: rgba(34,197,94,0.22); color: #bbf7d0; }
   .act-pill.delete-on { border-color: var(--bad); background: rgba(239,68,68,0.22); color: #fecaca; }
-
   .summary-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.78rem; font-weight: 800; }
   .sum-pill { padding: 4px 10px; border-radius: 999px; background: #0a1433; border: 1px solid #3b82f6; }
-
   .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
-  .mark-chip {
-    padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--gold);
-    background: var(--card-2); color: var(--gold); font-weight: 800; cursor: pointer;
-  }
+  .mark-chip { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--gold); background: var(--card-2); color: var(--gold); font-weight: 800; cursor: pointer; }
   .mark-chip.active { background: var(--gold); color: #05091a; }
-
-  .board-stage {
-    width: 100%; aspect-ratio: 16 / 9; max-height: 62vh;
-    background: linear-gradient(180deg, #0b1c54, #040b24);
-    border: 2.5px solid var(--gold); border-radius: 16px;
-    padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
-  }
+  .board-stage { width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: linear-gradient(180deg, #0b1c54, #040b24); border: 2.5px solid var(--gold); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
   .players-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .p-card {
-    padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.07);
-    border: 2px solid transparent; font-weight: 800;
-  }
-  .p-card.turn-on {
-    border-color: var(--turn); background: rgba(250, 204, 21, 0.22);
-    box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
-  }
+  .p-card { padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 2px solid transparent; font-weight: 800; }
+  .p-card.turn-on { border-color: var(--turn); background: rgba(250, 204, 21, 0.22); box-shadow: 0 0 14px rgba(250, 204, 21, 0.45); }
   .board-q-box { font-size: 1.04rem; font-weight: 900; text-align: center; padding: 8px; }
   .board-q-box.flash-right { animation: blinkGreenArena 0.45s ease 3; background: var(--ok); border-radius: 12px; }
   .board-q-box.flash-wrong { background: var(--bad); border-radius: 12px; }
-
-  #arenaOverlay {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background-color: transparent;
-    background-size: cover; background-position: center;
-    flex-direction: column; justify-content: flex-start; gap: 8px;
-    padding: 10px 12px 16px; overflow-y: auto;
-  }
+  #arenaOverlay { display: none; position: fixed; inset: 0; z-index: 200; background-color: transparent; background-size: cover; background-position: center; flex-direction: column; justify-content: flex-start; gap: 8px; padding: 10px 12px 16px; overflow-y: auto; }
   #arenaOverlay.show { display: flex; }
   #arenaOverlay.state-right { animation: blinkGreenArena 0.45s ease 3; background-color: rgba(21, 128, 61, 0.72) !important; }
   #arenaOverlay.state-wrong, #arenaOverlay.state-timeout { background-color: rgba(153, 27, 27, 0.78) !important; }
-
-  @keyframes blinkGreenArena {
-    0%, 100% { background-color: transparent; }
-    50% { background-color: rgba(22, 163, 74, 0.75); }
-  }
-
-  .cam-stage {
-    position: relative; display: flex; flex-direction: column; align-items: center;
-    margin: 102px 0 10px;
-  }
-  .cam-ring {
-    width: 224px; height: 224px; border-radius: 50%; padding: 5px;
-    background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a);
-    box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 24px rgba(250,204,21,0.8);
-    display: flex; align-items: center; justify-content: center; transition: 0.2s ease;
-  }
+  @keyframes blinkGreenArena { 0%, 100% { background-color: transparent; } 50% { background-color: rgba(22, 163, 74, 0.75); } }
+  .cam-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin: 102px 0 10px; }
+  .cam-ring { width: 224px; height: 224px; border-radius: 50%; padding: 5px; background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a); box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 24px rgba(250,204,21,0.8); display: flex; align-items: center; justify-content: center; transition: 0.2s ease; }
   .cam-ring.playing { width: 228px; height: 228px; }
-  .cam-box {
-    width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-    background: rgba(5, 13, 38, 0.45); position: relative; display: flex; align-items: center; justify-content: center;
-  }
+  .cam-box { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: rgba(5, 13, 38, 0.45); position: relative; display: flex; align-items: center; justify-content: center; }
   .cam-circle { width: 100%; height: 100%; object-fit: cover; }
   .cam-circle.mirror { transform: scaleX(-1); }
   .cam-photo { width: 100%; height: 100%; object-fit: cover; display: none; }
-  .cam-status {
-    position: absolute; inset: 0; display: none; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center;
-    padding: 12px; font-size: 0.75rem; line-height: 1.3; color: #fde68a; background: rgba(7, 17, 46, 0.72);
-  }
-
-  .player-meta-row {
-    margin-top: -10px; z-index: 4;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
-  .arena-player {
-    padding: 3px 12px; border-radius: 999px;
-    background: rgba(76, 29, 149, 0.82);
-    border: 1.5px solid var(--gold); color: #fff; font-size: 0.78rem; font-weight: 900;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
-  }
-  .side-logo-btn {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1.5px solid var(--gold); background: rgba(12, 27, 77, 0.75);
-    color: #fff; font-size: 0.82rem; font-weight: 900; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.55);
-  }
+  .cam-status { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 0.75rem; line-height: 1.3; color: #fde68a; background: rgba(7, 17, 46, 0.72); }
+  .player-meta-row { margin-top: -10px; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .arena-player { padding: 3px 12px; border-radius: 999px; background: rgba(76, 29, 149, 0.82); border: 1.5px solid var(--gold); color: #fff; font-size: 0.78rem; font-weight: 900; text-shadow: 0 1px 4px rgba(0,0,0,0.9); }
+  .side-logo-btn { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(12, 27, 77, 0.75); color: #fff; font-size: 0.82rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.55); }
   .cam-btns { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
-
   #arenaPlayArea { display: none; margin-top: 18px; }
   #arenaPlayArea.show { display: block; }
-
-  .arena-date-tag {
-    text-align: center; font-size: 0.72rem; font-weight: 900; color: #fef08a;
-    margin-bottom: 4px; letter-spacing: 0.4px; text-shadow: 0 1px 4px rgba(0,0,0,0.95);
-  }
-
+  .arena-date-tag { text-align: center; font-size: 0.72rem; font-weight: 900; color: #fef08a; margin-bottom: 4px; letter-spacing: 0.4px; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
   .arena-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; margin: 4px 0 6px; }
-  .pill-timer, .pill-prog, .pill-score {
-    padding: 5px 8px; border-radius: 999px; font-weight: 900; text-align: center;
-    background: #0c1b4d; border: 2px solid var(--gold); color: #fff;
-    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.35);
-    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
-  }
-  .stopwatch-chip {
-    background: rgba(250, 204, 21, 0.18); border: 1px solid var(--gold);
-    color: #fef08a; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px;
-  }
+  .pill-timer, .pill-prog, .pill-score { padding: 5px 8px; border-radius: 999px; font-weight: 900; text-align: center; background: #0c1b4d; border: 2px solid var(--gold); color: #fff; box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.35); display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap; }
+  .stopwatch-chip { background: rgba(250, 204, 21, 0.18); border: 1px solid var(--gold); color: #fef08a; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; }
   .pill-timer.warn { border-color: #fde047; color: #fef08a; }
   .pill-timer.crit { background: #991b1b; border-color: #fecaca; color: #fff; }
-
-  .arena-q {
-    background: #0c1b4d;
-    border: 2px solid var(--gold);
-    box-shadow: 0 0 0 3px rgba(4, 11, 36, 0.35);
-    border-radius: 18px; padding: 8px 14px;
-    font-size: 0.96rem; font-weight: 800; line-height: 1.28;
-    margin-bottom: 7px; text-align: center; color: #fff;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  .arena-q { background: #0c1b4d; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(4, 11, 36, 0.35); border-radius: 18px; padding: 8px 14px; font-size: 0.96rem; font-weight: 800; line-height: 1.28; margin-bottom: 7px; text-align: center; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .arena-q.compact-q { font-size: 0.84rem; }
-
   .arena-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .a-opt {
-    padding: 8px 11px; border-radius: 16px; border: 2px solid var(--gold);
-    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.32);
-    background: #1d4ed8; color: #fff;
-    font-size: 0.88rem; font-weight: 800; text-align: left; line-height: 1.24;
-    cursor: pointer;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  .a-opt { padding: 8px 11px; border-radius: 16px; border: 2px solid var(--gold); box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.32); background: #1d4ed8; color: #fff; font-size: 0.88rem; font-weight: 800; text-align: left; line-height: 1.24; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .a-opt.compact-opt { font-size: 0.76rem; }
   .a-opt .opt-key { margin-right: 4px; color: var(--gold); }
   .a-opt.selected { outline: 3px solid #fff; background: #b45309; }
   .a-opt.correct { background: #15803d !important; border-color: #fef08a !important; }
   .a-opt.wrong { background: #991b1b !important; border-color: #fecaca !important; }
-
-  #arenaResultCard {
-    display: none; background: #0c1b4d;
-    border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px;
-    text-align: center; margin: 18px 0 8px;
-  }
+  #arenaResultCard { display: none; background: #0c1b4d; border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px; text-align: center; margin: 18px 0 8px; }
   #arenaResultCard.show { display: block; }
   .res-name { font-size: 1.25rem; font-weight: 900; color: #fff; }
-  .res-score-box {
-    margin: 12px auto; padding: 12px 18px; border-radius: 16px;
-    background: linear-gradient(90deg, #facc15, #f59e0b); color: #090d16;
-    font-size: 1.8rem; font-weight: 900; display: inline-block;
-  }
+  .res-score-box { margin: 12px auto; padding: 12px 18px; border-radius: 16px; background: linear-gradient(90deg, #facc15, #f59e0b); color: #090d16; font-size: 1.8rem; font-weight: 900; display: inline-block; }
   .res-pct { font-size: 1.15rem; font-weight: 900; color: #4ade80; margin-top: 6px; }
   .res-time { font-size: 0.96rem; font-weight: 900; color: #38bdf8; margin-top: 4px; }
   .res-level { font-size: 0.96rem; font-weight: 900; color: #fef08a; margin-top: 6px; }
   .res-remark { font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin-top: 8px; line-height: 1.45; }
-
   .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
   .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
-
   #printArea { display: none; }
   @media print {
     @page { margin: 5mm; }
-    html, body {
-      width: 100% !important; height: auto !important; overflow: visible !important;
-      background: #fff !important; padding: 0 !important; margin: 0 !important;
-      -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    }
+    html, body { width: 100% !important; height: auto !important; overflow: visible !important; background: #fff !important; padding: 0 !important; margin: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .body-overlay, #arenaOverlay, #editQModal { display: none !important; }
-    #printArea {
-      display: block !important; position: static !important; visibility: visible !important;
-      width: 100% !important; color: #000 !important; background: #fff !important;
-    }
+    #printArea { display: block !important; position: static !important; visibility: visible !important; width: 100% !important; color: #000 !important; background: #fff !important; }
     .two-up-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; width: 100%; }
-    .a5-sheet {
-      border: 1.5px solid #000; padding: 6px 8px; min-height: 194mm;
-      display: flex; flex-direction: column; justify-content: space-between;
-      break-inside: avoid; page-break-inside: avoid;
-    }
+    .a5-sheet { border: 1.5px solid #000; padding: 6px 8px; min-height: 194mm; display: flex; flex-direction: column; justify-content: space-between; break-inside: avoid; page-break-inside: avoid; }
     .a5-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
     .a5-school { font-size: 14px; font-weight: 900; text-transform: uppercase; line-height: 1.2; }
     .a5-exam { font-size: 11.5px; font-weight: 800; line-height: 1.2; }
@@ -364,6 +188,7 @@
   <button class="cap" data-tab="tLearn" onclick="openTab('tLearn', this)">📚 Learn</button>
   <button class="cap" data-tab="tDaily" onclick="openTab('tDaily', this)">📅 Daily Exam</button>
   <button class="cap" data-tab="tAddQ" onclick="openTab('tAddQ', this)">➕ Add Question</button>
+  <button class="cap" data-tab="tUploadVideo" onclick="openTab('tUploadVideo', this)">🎬 Upload Video</button>
   <button class="cap" data-tab="tCreateQ" onclick="openTab('tCreateQ', this)">🖨️ Create Question</button>
   <button class="cap" data-tab="tWinners" onclick="openTab('tWinners', this)">🏅 Winners</button>
   <button class="cap" data-tab="tAddGift" onclick="openTab('tAddGift', this)">🎁 Add Gift</button>
@@ -382,47 +207,17 @@
         <button class="btn btn-gold" onclick="setQuizMode('dual')">👥 Dual Person</button>
       </div>
       <div class="row2" style="margin-top:6px;">
-        <div>
-          <label>School</label>
-          <select id="qzSchool" onchange="onSchoolChange('qzSchool','qzClass','qz'); refreshTopics('qz');">
-            <option value="SSVM">Saraswati Sishu Vidya Mandir</option>
-            <option value="Xavier">St. Xavier's International Play School</option>
-            <option value="Star Tutorial">Star Tutorial</option>
-          </select>
-        </div>
+        <div><label>School</label><select id="qzSchool" onchange="onSchoolChange('qzSchool','qzClass','qz'); refreshTopics('qz');"><option value="SSVM">Saraswati Sishu Vidya Mandir</option><option value="Xavier">St. Xavier's International Play School</option><option value="Star Tutorial">Star Tutorial</option></select></div>
         <div><label>Class</label><select id="qzClass" onchange="refreshTopics('qz')"></select></div>
       </div>
-      <div id="qzStarSourceWrap" class="hidden">
-        <label>Star Tutorial Question Source (SSVM / Xavier)</label>
-        <select id="qzStarSource" onchange="refreshTopics('qz')">
-          <option value="SSVM">SSVM</option>
-          <option value="Xavier">Xavier</option>
-        </select>
-      </div>
+      <div id="qzStarSourceWrap" class="hidden"><label>Star Tutorial Question Source (SSVM / Xavier)</label><select id="qzStarSource" onchange="refreshTopics('qz')"><option value="SSVM">SSVM</option><option value="Xavier">Xavier</option></select></div>
       <div class="row2">
-        <div>
-          <label>Subject</label>
-          <select id="qzSubject" onchange="refreshTopics('qz')">
-            <option value="All">All Subjects</option>
-            <option>MIL</option><option>Math</option><option>English</option>
-            <option>Science</option><option>History</option><option>Geography</option>
-            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
-          </select>
-        </div>
+        <div><label>Subject</label><select id="qzSubject" onchange="refreshTopics('qz')"><option value="All">All Subjects</option><option>MIL</option><option>Math</option><option>English</option><option>Science</option><option>History</option><option>Geography</option><option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option></select></div>
         <div><label>Topic</label><select id="qzTopic"><option value="All">All Topics</option></select></div>
       </div>
       <div class="row2">
-        <div>
-          <label>Question Order</label>
-          <select id="qzOrderMode">
-            <option value="random">Random</option>
-            <option value="serial">Serially (1, 2, 3, 4...)</option>
-          </select>
-        </div>
-        <div>
-          <label><input type="checkbox" id="qzTimerEnabled" checked style="width:auto;" /> Timer Enabled (Default 25s)</label>
-          <input id="qzTimerSec" type="number" value="25" min="5" max="300" />
-        </div>
+        <div><label>Question Order</label><select id="qzOrderMode"><option value="random">Random</option><option value="serial">Serially (1, 2, 3, 4...)</option></select></div>
+        <div><label><input type="checkbox" id="qzTimerEnabled" checked style="width:auto;" /> Timer Enabled (Default 25s)</label><input id="qzTimerSec" type="number" value="25" min="5" max="300" /></div>
       </div>
       <label>Marks / Total Questions</label>
       <div class="chip-row">
@@ -434,12 +229,7 @@
       </div>
       <input id="qzMarks" type="number" value="20" min="1" max="500" />
       <div id="qzSingleFields"><label>Student Name</label><input id="qzP1Name" placeholder="ପିଲାର ନାଁ" /></div>
-      <div id="qzDualFields" style="display:none;">
-        <div class="row2">
-          <div><label>Player 1</label><input id="qzD1Name" /></div>
-          <div><label>Player 2</label><input id="qzD2Name" /></div>
-        </div>
-      </div>
+      <div id="qzDualFields" style="display:none;"><div class="row2"><div><label>Player 1</label><input id="qzD1Name" /></div><div><label>Player 2</label><input id="qzD2Name" /></div></div></div>
       <button class="btn btn-ok" onclick="openQuizSetup()">▶ Setup Camera & Quiz</button>
     </div>
   </div>
@@ -448,44 +238,19 @@
     <div class="card">
       <div class="card-title">📚 Learn (Verified Q&A)</div>
       <div class="row2">
-        <div>
-          <label>School</label>
-          <select id="lnSchool" onchange="onSchoolChange('lnSchool','lnClass','ln'); refreshTopics('ln');">
-            <option value="SSVM">SSVM (ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର)</option>
-            <option value="Xavier">St. Xavier's International Play School</option>
-            <option value="Star Tutorial">Star Tutorial</option>
-          </select>
-        </div>
+        <div><label>School</label><select id="lnSchool" onchange="onSchoolChange('lnSchool','lnClass','ln'); refreshTopics('ln');"><option value="SSVM">SSVM (ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର)</option><option value="Xavier">St. Xavier's International Play School</option><option value="Star Tutorial">Star Tutorial</option></select></div>
         <div><label>Class</label><select id="lnClass" onchange="refreshTopics('ln')"></select></div>
       </div>
       <div class="row2">
-        <div>
-          <label>Subject</label>
-          <select id="lnSubject" onchange="refreshTopics('ln')">
-            <option value="All">All Subjects</option>
-            <option>MIL</option><option>Math</option><option>English</option>
-            <option>Science</option><option>History</option><option>Geography</option>
-            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
-          </select>
-        </div>
+        <div><label>Subject</label><select id="lnSubject" onchange="refreshTopics('ln')"><option value="All">All Subjects</option><option>MIL</option><option>Math</option><option>English</option><option>Science</option><option>History</option><option>Geography</option><option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option></select></div>
         <div><label>Topic</label><select id="lnTopic"><option value="All">All Topics</option></select></div>
       </div>
-      <div class="row2">
-        <button class="btn btn-blue" onclick="loadLearnQs()">OK — Load Q&A</button>
-        <button class="btn btn-gold" onclick="printLearnA4()">🖨️ Print A4</button>
-      </div>
+      <div class="row2"><button class="btn btn-blue" onclick="loadLearnQs()">OK — Load Q&A</button><button class="btn btn-gold" onclick="printLearnA4()">🖨️ Print A4</button></div>
     </div>
-
     <div class="card" style="padding:10px 12px;">
-      <div class="search-bar-row">
-        <input id="lnSearchInput" type="search" placeholder="🔍 Question / Option / Topic / Answer search କରନ୍ତୁ..." oninput="renderLearnList()" />
-        <button class="btn btn-sm btn-ghost" onclick="clearLearnSearch()">Clear</button>
-      </div>
+      <div class="search-bar-row"><input id="lnSearchInput" type="search" placeholder="🔍 Question / Option / Topic / Answer search କରନ୍ତୁ..." oninput="renderLearnList()" /><button class="btn btn-sm btn-ghost" onclick="clearLearnSearch()">Clear</button></div>
       <div class="search-meta" id="lnSearchCount">Showing 0 questions</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-sm btn-ok" onclick="toggleAllChk('lnChk', true)">Select All</button>
-        <button class="btn btn-sm btn-bad" onclick="toggleAllChk('lnChk', false)">Clear</button>
-      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="btn btn-sm btn-ok" onclick="toggleAllChk('lnChk', true)">Select All</button><button class="btn btn-sm btn-bad" onclick="toggleAllChk('lnChk', false)">Clear</button></div>
     </div>
     <div id="learnList"></div>
   </div>
@@ -493,17 +258,9 @@
   <div id="tDaily" class="tab-pane">
     <div class="card">
       <div class="card-title">📅 Daily Exam (20 Random Qs • 25s Each)</div>
-      <label>School</label>
-      <select id="deSchool" onchange="onSchoolChange('deSchool','deClass','de'); loadDailyStudents();">
-        <option value="SSVM">ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨</option>
-        <option value="Xavier">St. Xavier's International Play School, Dumduma Phase 2</option>
-      </select>
-      <label>Class</label>
-      <select id="deClass" onchange="loadDailyStudents()"></select>
-      <label>Student Name (Class List)</label>
-      <select id="deStudentSelect" onchange="syncDailyStudentInput()">
-        <option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>
-      </select>
+      <label>School</label><select id="deSchool" onchange="onSchoolChange('deSchool','deClass','de'); loadDailyStudents();"><option value="SSVM">ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨</option><option value="Xavier">St. Xavier's International Play School, Dumduma Phase 2</option></select>
+      <label>Class</label><select id="deClass" onchange="loadDailyStudents()"></select>
+      <label>Student Name (Class List)</label><select id="deStudentSelect" onchange="syncDailyStudentInput()"><option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option></select>
       <input id="deName" placeholder="ପିଲାର ସମ୍ପୂର୍ଣ୍ଣ ନାଁ" />
       <button class="btn btn-gold" onclick="openDailySetup()">▶ Setup Camera & Exam</button>
     </div>
@@ -513,42 +270,75 @@
     <div class="card">
       <div class="card-title">➕ Add Question (Sticky Meta)</div>
       <div class="row2">
-        <div>
-          <label>School</label>
-          <select id="aqSchool" onchange="onSchoolChange('aqSchool','aqClass','aq'); saveAddQMeta();">
-            <option value="SSVM">SSVM (ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର)</option>
-            <option value="Xavier">St. Xavier's International Play School</option>
-            <option value="Star Tutorial">Star Tutorial</option>
-          </select>
-        </div>
+        <div><label>School</label><select id="aqSchool" onchange="onSchoolChange('aqSchool','aqClass','aq'); saveAddQMeta();"><option value="SSVM">SSVM (ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର)</option><option value="Xavier">St. Xavier's International Play School</option><option value="Star Tutorial">Star Tutorial</option></select></div>
         <div><label>Class</label><select id="aqClass" onchange="saveAddQMeta()"></select></div>
       </div>
       <div class="row2">
-        <div>
-          <label>Subject</label>
-          <select id="aqSubject" onchange="saveAddQMeta()">
-            <option>MIL</option><option>Math</option><option>English</option>
-            <option>Science</option><option>History</option><option>Geography</option>
-            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
-          </select>
-        </div>
+        <div><label>Subject</label><select id="aqSubject" onchange="saveAddQMeta()"><option>MIL</option><option>Math</option><option>English</option><option>Science</option><option>History</option><option>Geography</option><option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option></select></div>
         <div><label>Topic (Manual Entry)</label><input id="aqTopic" placeholder="Topic ଲେଖନ୍ତୁ" oninput="saveAddQMeta()" /></div>
       </div>
       <label>Question</label><textarea id="aqText" placeholder="ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ..."></textarea>
-      <div class="row2">
-        <div><label>Option 1 (A)</label><input id="aqOpt1" /></div>
-        <div><label>Option 2 (B)</label><input id="aqOpt2" /></div>
-      </div>
-      <div class="row2">
-        <div><label>Option 3 (C)</label><input id="aqOpt3" /></div>
-        <div><label>Option 4 (D)</label><input id="aqOpt4" /></div>
-      </div>
-      <label>Answer</label>
-      <select id="aqAns">
-        <option value="A">Option 1 (A)</option><option value="B">Option 2 (B)</option>
-        <option value="C">Option 3 (C)</option><option value="D">Option 4 (D)</option>
-      </select>
+      <div class="row2"><div><label>Option 1 (A)</label><input id="aqOpt1" /></div><div><label>Option 2 (B)</label><input id="aqOpt2" /></div></div>
+      <div class="row2"><div><label>Option 3 (C)</label><input id="aqOpt3" /></div><div><label>Option 4 (D)</label><input id="aqOpt4" /></div></div>
+      <label>Answer</label><select id="aqAns"><option value="A">Option 1 (A)</option><option value="B">Option 2 (B)</option><option value="C">Option 3 (C)</option><option value="D">Option 4 (D)</option></select>
       <button class="btn btn-ok" id="aqSaveBtn" onclick="saveNewQuestion()">💾 Save Question (Pending)</button>
+    </div>
+  </div>
+  <div id="tUploadVideo" class="tab-pane">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="card-title" style="margin:0;">🎬 Upload Video Queue (@mysmartodisha)</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-blue" onclick="switchUvSubTab('uvIntake', this)">📤 Upload</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="switchUvSubTab('uvQueue', this)">📋 Verify & Post</button>
+          <button type="button" class="btn btn-sm btn-gold" onclick="openUvSettingsLocked(this)">🔐 Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="uvIntake" class="uv-subpane">
+      <div class="card">
+        <div class="card-title">📤 Direct-to-Drive Video Intake</div>
+        <div class="row2">
+          <div><label>Content Type</label><select id="uvContentType" onchange="toggleUvAcademicFields()"><option value="academic">Academic / Quiz Video</option><option value="other_reel">Other Reel / Event Video</option></select></div>
+          <div><label>Video Type</label><select id="uvVideoType" onchange="updateUvCaptionPreview()"><option value="Short Video">Short Video (9:16)</option><option value="Normal Video">Normal Video (16:9)</option></select></div>
+        </div>
+        <div class="row2">
+          <div><label>School</label><select id="uvSchool" onchange="updateUvCaptionPreview()"><option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option><option value="St. Xavier's International Play School">St. Xavier's International Play School</option><option value="Star Tutorial">Star Tutorial</option></select></div>
+          <div id="uvStudentWrap"><label>Student Name</label><input id="uvStudent" placeholder="ପିଲାର ନାଁ" oninput="updateUvCaptionPreview()" /></div>
+        </div>
+        <div class="row2" id="uvAcademicRow"><div><label>Class</label><input id="uvClass" placeholder="e.g. 5 / 8 / UKG" oninput="updateUvCaptionPreview()" /></div><div><label>Subject</label><input id="uvSubject" placeholder="e.g. Math / English / GK" oninput="updateUvCaptionPreview()" /></div></div>
+        <div id="uvTopicWrap"><label>Topic / Event Title</label><input id="uvTopic" placeholder="Topic ବା Reel ବିଷୟ" oninput="updateUvCaptionPreview()" /></div>
+        <label>Target Platforms</label>
+        <div class="act-row">
+          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatYT" checked /> YouTube (@mysmartodisha)</label>
+          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatFB" checked /> Facebook Page</label>
+          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatIG" checked /> Instagram</label>
+        </div>
+        <div class="row2">
+          <div><label>Upload Mode (After Verify)</label><select id="uvUploadMode"><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></div>
+          <div><label>Delete Mode (After Upload)</label><select id="uvDeleteMode"><option value="Manual">Manual</option><option value="Automatic">Automatic (Move to Trash)</option></select></div>
+        </div>
+        <label>Video File (MP4 / MOV)</label><input id="uvFile" type="file" accept="video/*" />
+        <div id="uvProgressWrap" class="hidden" style="margin-top:8px;"><div class="summary-bar"><span class="sum-pill" id="uvProgressTxt">Upload: 0%</span></div></div>
+        <label>Auto-Generated Title & Description Preview</label><textarea id="uvCaptionPreview" readonly></textarea>
+        <button type="button" class="btn btn-ok" id="uvUploadBtn" onclick="startResumableDriveUpload()">🚀 Upload Video to Drive Queue</button>
+      </div>
+    </div>
+
+    <div id="uvQueue" class="uv-subpane hidden"><div class="card"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><div class="card-title" style="margin:0;">📋 VideoQueue — Verify, Post & Links</div><button type="button" class="btn btn-sm btn-blue" onclick="loadVideoQueue()">🔄 Refresh</button></div></div><div id="uvQueueList"></div></div>
+
+    <div id="uvSettings" class="uv-subpane hidden">
+      <div class="card">
+        <div class="card-title">🔐 Publishing Settings (Master Password Locked)</div>
+        <div class="row2"><div><label>Default Interval (Hours)</label><input id="uvCfgInterval" type="number" value="12" min="1" max="168" /></div><div><label>Daily Time Slots (IST)</label><input id="uvCfgSlots" value="07:30, 13:00, 18:30" /></div></div>
+        <div class="row2"><div><label>Drive Folder ID</label><input id="uvCfgFolderId" value="1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ" /></div><div><label>YouTube Channel ID</label><input id="uvCfgYtChannel" value="UCD4tHggih5GYMubZd1U6nKQ" /></div></div>
+        <label>Cloudflare Worker Session URL</label><input id="uvCfgWorkerUrl" placeholder="https://your-worker.workers.dev" />
+        <label>Headline Prefix</label><input id="uvCfgHeadline" value="Star Tutorial Quiz | @mysmartodisha" />
+        <label>Tagline / Footer Credit</label><input id="uvCfgTagline" value="SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883" />
+        <label>Default Hashtags</label><input id="uvCfgHashtags" value="#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation" />
+        <button type="button" class="btn btn-gold" onclick="saveUvSettings()">💾 Save Settings</button>
+      </div>
     </div>
   </div>
 
@@ -556,245 +346,56 @@
     <div class="card">
       <div class="card-title">🖨️ Create Question Paper (2× A5 Side-by-Side on A4)</div>
       <div class="row2">
-        <div>
-          <label>Pick Questions From (School)</label>
-          <select id="cqPickSchool" onchange="syncClassDropdown('cqPickSchool','cqClass'); refreshTopics('cq');">
-            <option value="SSVM">SSVM (ଶିଶୁ ମନ୍ଦିର)</option>
-            <option value="Xavier">St. Xavier's International Play School</option>
-          </select>
-        </div>
+        <div><label>Pick Questions From (School)</label><select id="cqPickSchool" onchange="syncClassDropdown('cqPickSchool','cqClass'); refreshTopics('cq');"><option value="SSVM">SSVM (ଶିଶୁ ମନ୍ଦିର)</option><option value="Xavier">St. Xavier's International Play School</option></select></div>
         <div><label>Class</label><select id="cqClass" onchange="refreshTopics('cq')"></select></div>
       </div>
       <div class="row2">
-        <div>
-          <label>Subject</label>
-          <select id="cqSubject" onchange="refreshTopics('cq')">
-            <option value="All">All Subjects</option>
-            <option>MIL</option><option>Math</option><option>English</option>
-            <option>Science</option><option>History</option><option>Geography</option>
-            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
-          </select>
-        </div>
+        <div><label>Subject</label><select id="cqSubject" onchange="refreshTopics('cq')"><option value="All">All Subjects</option><option>MIL</option><option>Math</option><option>English</option><option>Science</option><option>History</option><option>Geography</option><option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option></select></div>
         <div><label>Topic</label><select id="cqTopic"><option value="All">All Topics</option></select></div>
       </div>
       <div class="row2">
-        <div>
-          <label>Print Header Name</label>
-          <select id="cqPrintSchool">
-            <option value="Star Tutorial">Star Tutorial</option>
-            <option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option>
-            <option value="St. Xavier's International Play School">St. Xavier's International Play School</option>
-          </select>
-        </div>
-        <div>
-          <label>Exam Title</label>
-          <input id="cqExamTitle" list="examOptions" value="Third Monthly Exam" />
-          <datalist id="examOptions">
-            <option value="First Monthly Exam">
-            <option value="Second Monthly Exam">
-            <option value="Third Monthly Exam">
-            <option value="Fourth Monthly Exam">
-          </datalist>
-        </div>
+        <div><label>Print Header Name</label><select id="cqPrintSchool"><option value="Star Tutorial">Star Tutorial</option><option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option><option value="St. Xavier's International Play School">St. Xavier's International Play School</option></select></div>
+        <div><label>Exam Title</label><input id="cqExamTitle" list="examOptions" value="Third Monthly Exam" /><datalist id="examOptions"><option value="First Monthly Exam"><option value="Second Monthly Exam"><option value="Third Monthly Exam"><option value="Fourth Monthly Exam"></datalist></div>
       </div>
       <label style="margin-top:8px;">Option Mode (Default: Without Options)</label>
-      <div class="act-row" style="margin-top:4px;">
-        <label class="act-pill verify-on">
-          <input type="radio" name="cqOptMode" value="without" checked /> Without Options
-        </label>
-        <label class="act-pill">
-          <input type="radio" name="cqOptMode" value="with" /> With Options (A,B,C,D)
-        </label>
-      </div>
+      <div class="act-row" style="margin-top:4px;"><label class="act-pill verify-on"><input type="radio" name="cqOptMode" value="without" checked /> Without Options</label><label class="act-pill"><input type="radio" name="cqOptMode" value="with" /> With Options (A,B,C,D)</label></div>
       <button class="btn btn-blue" onclick="loadCreateQs()">OK — Load Verified Pool</button>
-      <div class="row2">
-        <button class="btn btn-gold" onclick="printTwoUpA4()">📄 Print Question Sheet (2× A5)</button>
-        <button class="btn btn-ok" onclick="printAnswerSheetA4()">🔑 Print Answer Sheet (A4)</button>
-      </div>
+      <div class="row2"><button class="btn btn-gold" onclick="printTwoUpA4()">📄 Print Question Sheet (2× A5)</button><button class="btn btn-ok" onclick="printAnswerSheetA4()">🔑 Print Answer Sheet (A4)</button></div>
     </div>
-    <div style="margin-bottom:8px; display:flex; gap:8px;">
-      <button class="btn btn-sm btn-ok" onclick="toggleAllChk('cqChk', true)">Select All</button>
-      <button class="btn btn-sm btn-bad" onclick="toggleAllChk('cqChk', false)">Clear</button>
-    </div>
+    <div style="margin-bottom:8px; display:flex; gap:8px;"><button class="btn btn-sm btn-ok" onclick="toggleAllChk('cqChk', true)">Select All</button><button class="btn btn-sm btn-bad" onclick="toggleAllChk('cqChk', false)">Clear</button></div>
     <div id="createQList"></div>
   </div>
-
-  <div id="tWinners" class="tab-pane">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div class="card-title" style="margin:0;">🏅 Winners List</div>
-        <button class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button>
-      </div>
-    </div>
-    <div id="winnersList"></div>
-  </div>
-
-  <div id="tAddGift" class="tab-pane">
-    <div class="card">
-      <div class="card-title">🎁 Add Gift</div>
-      <label>Gift Item</label><input id="agItem" />
-      <label>Donated By</label><input id="agDonor" />
-      <button class="btn btn-gold" onclick="saveNewGift()">💾 Add Gift</button>
-    </div>
-  </div>
-
-  <div id="tVerifyGift" class="tab-pane">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div class="card-title" style="margin:0;">🛡️ Pending Gifts</div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-ok btn-sm" onclick="selectAllVerify('g')">☑️ Select All Verify</button>
-          <button class="btn btn-ghost btn-sm" onclick="clearBulkSelection('g')">↺ Clear</button>
-          <button class="btn btn-blue btn-sm" onclick="loadPendingGifts()">🔄 Refresh</button>
-        </div>
-      </div>
-      <div class="summary-bar" id="gBulkSummary"></div>
-      <button class="btn btn-gold" onclick="saveBulkGifts()">💾 Save Changes (Verify / Delete)</button>
-    </div>
-    <div id="pendingGiftList"></div>
-  </div>
-
-  <div id="tVerifyQ" class="tab-pane">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <div class="card-title" style="margin:0;">✅ Pending Questions</div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-ok btn-sm" onclick="selectAllVerify('q')">☑️ Select All Verify</button>
-          <button class="btn btn-ghost btn-sm" onclick="clearBulkSelection('q')">↺ Clear</button>
-          <button class="btn btn-blue btn-sm" onclick="loadPendingQs()">🔄 Refresh</button>
-        </div>
-      </div>
-      <div class="summary-bar" id="qBulkSummary"></div>
-      <button class="btn btn-gold" onclick="saveBulkQuestions()">💾 Save Changes (Verify / Delete)</button>
-    </div>
-    <div id="pendingQList"></div>
-  </div>
-
-  <div id="tPassword" class="tab-pane">
-    <div class="card">
-      <div class="card-title">🔐 Password Management (Sheet: Password Tab)</div>
-      <label>Role</label>
-      <select id="pwdRoleSelect">
-        <option value="STAFF">Staff Password</option>
-        <option value="OFFICE">Office Password</option>
-        <option value="MASTER">Master Password</option>
-      </select>
-      <div class="row2">
-        <div><label>Old Password (Change ପାଇଁ)</label><input id="pwdOldInput" type="password" placeholder="Old Password" /></div>
-        <div><label>New Password</label><input id="pwdNewInput" type="password" placeholder="New Password" /></div>
-      </div>
-      <div class="row2">
-        <button class="btn btn-blue" onclick="generatePassword()">✨ Generate New Password</button>
-        <button class="btn btn-gold" onclick="changePassword()">🔄 Change Password</button>
-      </div>
-      <div id="pwdStatusMsg" style="margin-top:10px; font-weight:800; color:var(--gold);"></div>
-    </div>
-  </div>
-
-  <div id="tBoardRemote" class="tab-pane">
-    <div class="card">
-      <div class="card-title">📺 Operate Smartboard Quiz (Landscape Remote + 2-Way Sync)</div>
-      <div class="row2">
-        <div><label>Room Code</label><input id="boardRoomInput" value="SSVM-1" /></div>
-        <div style="display:flex;align-items:flex-end;gap:6px;">
-          <button class="btn btn-ok" style="margin-top:0;" onclick="connectBoardRoom()">Connect</button>
-          <button class="btn btn-ghost" style="margin-top:0;" onclick="disconnectBoardRoom()">Stop</button>
-        </div>
-      </div>
-      <div id="boardSyncBadge" class="summary-bar"><span class="sum-pill">Status: Disconnected</span></div>
-
-      <div class="board-stage" style="margin-top:10px;">
-        <div class="players-row">
-          <div class="p-card turn-on" id="rmP1Card">→ Player 1: <span id="rmP1Name">Player 1</span> (<span id="rmP1Score">0</span>)</div>
-          <div class="p-card" id="rmP2Card">Player 2: <span id="rmP2Name">Player 2</span> (<span id="rmP2Score">0</span>)</div>
-        </div>
-        <div class="board-q-box" id="rmQuestionBox">
-          <div id="rmWheelText" style="color:var(--gold); font-size:0.88rem;">Selected Student: —</div>
-          <div id="rmQText" style="margin-top:4px;">Smartboard Question Sync Preview</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--muted);">
-          <span id="rmTimerText">Timer: 25s</span>
-          <span id="rmPoolText">Mode: Random (No-Repeat)</span>
-        </div>
-      </div>
-
-      <div class="row2">
-        <button class="btn btn-gold" onclick="sendBoardCmd('SPIN_WHEEL')">🎡 Spin Wheel</button>
-        <button class="btn btn-ok" onclick="sendBoardCmd('NEXT_RANDOM_NO_REPEAT')">➡ Next Question (Random)</button>
-      </div>
-      <div class="row2">
-        <button class="btn btn-blue" onclick="sendBoardCmd('REVEAL_ANSWER')">✔ Reveal Answer</button>
-        <button class="btn btn-ghost" onclick="sendBoardCmd('SWITCH_TURN')">↔ Switch Turn</button>
-      </div>
-      <div class="row2">
-        <button class="btn btn-ghost" onclick="sendBoardCmd('TOGGLE_TIMER')">⏱ Timer On/Off</button>
-        <button class="btn btn-bad" onclick="sendBoardCmd('RESET_POOL')">🔁 Repeat Exhausted Pool</button>
-      </div>
-    </div>
-  </div>
+  <div id="tWinners" class="tab-pane"><div class="card"><div style="display:flex; justify-content:space-between; align-items:center;"><div class="card-title" style="margin:0;">🏅 Winners List</div><button class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button></div></div><div id="winnersList"></div></div>
+  <div id="tAddGift" class="tab-pane"><div class="card"><div class="card-title">🎁 Add Gift</div><label>Gift Item</label><input id="agItem" /><label>Donated By</label><input id="agDonor" /><button class="btn btn-gold" onclick="saveNewGift()">💾 Add Gift</button></div></div>
+  <div id="tVerifyGift" class="tab-pane"><div class="card"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><div class="card-title" style="margin:0;">🛡️ Pending Gifts</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-ok btn-sm" onclick="selectAllVerify('g')">☑️ Select All Verify</button><button class="btn btn-ghost btn-sm" onclick="clearBulkSelection('g')">↺ Clear</button><button class="btn btn-blue btn-sm" onclick="loadPendingGifts()">🔄 Refresh</button></div></div><div class="summary-bar" id="gBulkSummary"></div><button class="btn btn-gold" onclick="saveBulkGifts()">💾 Save Changes (Verify / Delete)</button></div><div id="pendingGiftList"></div></div>
+  <div id="tVerifyQ" class="tab-pane"><div class="card"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><div class="card-title" style="margin:0;">✅ Pending Questions</div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn btn-ok btn-sm" onclick="selectAllVerify('q')">☑️ Select All Verify</button><button class="btn btn-ghost btn-sm" onclick="clearBulkSelection('q')">↺ Clear</button><button class="btn btn-blue btn-sm" onclick="loadPendingQs()">🔄 Refresh</button></div></div><div class="summary-bar" id="qBulkSummary"></div><button class="btn btn-gold" onclick="saveBulkQuestions()">💾 Save Changes (Verify / Delete)</button></div><div id="pendingQList"></div></div>
+  <div id="tPassword" class="tab-pane"><div class="card"><div class="card-title">🔐 Password Management (Sheet: Password Tab)</div><label>Role</label><select id="pwdRoleSelect"><option value="STAFF">Staff Password</option><option value="OFFICE">Office Password</option><option value="MASTER">Master Password</option></select><div class="row2"><div><label>Old Password (Change ପାଇଁ)</label><input id="pwdOldInput" type="password" placeholder="Old Password" /></div><div><label>New Password</label><input id="pwdNewInput" type="password" placeholder="New Password" /></div></div><div class="row2"><button class="btn btn-blue" onclick="generatePassword()">✨ Generate New Password</button><button class="btn btn-gold" onclick="changePassword()">🔄 Change Password</button></div><div id="pwdStatusMsg" style="margin-top:10px; font-weight:800; color:var(--gold);"></div></div></div>
+  <div id="tBoardRemote" class="tab-pane"><div class="card"><div class="card-title">📺 Operate Smartboard Quiz (Landscape Remote + 2-Way Sync)</div><div class="row2"><div><label>Room Code</label><input id="boardRoomInput" value="SSVM-1" /></div><div style="display:flex;align-items:flex-end;gap:6px;"><button class="btn btn-ok" style="margin-top:0;" onclick="connectBoardRoom()">Connect</button><button class="btn btn-ghost" style="margin-top:0;" onclick="disconnectBoardRoom()">Stop</button></div></div><div id="boardSyncBadge" class="summary-bar"><span class="sum-pill">Status: Disconnected</span></div><div class="board-stage" style="margin-top:10px;"><div class="players-row"><div class="p-card turn-on" id="rmP1Card">→ Player 1: <span id="rmP1Name">Player 1</span> (<span id="rmP1Score">0</span>)</div><div class="p-card" id="rmP2Card">Player 2: <span id="rmP2Name">Player 2</span> (<span id="rmP2Score">0</span>)</div></div><div class="board-q-box" id="rmQuestionBox"><div id="rmWheelText" style="color:var(--gold); font-size:0.88rem;">Selected Student: —</div><div id="rmQText" style="margin-top:4px;">Smartboard Question Sync Preview</div></div><div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--muted);"><span id="rmTimerText">Timer: 25s</span><span id="rmPoolText">Mode: Random (No-Repeat)</span></div></div><div class="row2"><button class="btn btn-gold" onclick="sendBoardCmd('SPIN_WHEEL')">🎡 Spin Wheel</button><button class="btn btn-ok" onclick="sendBoardCmd('NEXT_RANDOM_NO_REPEAT')">➡ Next Question (Random)</button></div><div class="row2"><button class="btn btn-blue" onclick="sendBoardCmd('REVEAL_ANSWER')">✔ Reveal Answer</button><button class="btn btn-ghost" onclick="sendBoardCmd('SWITCH_TURN')">↔ Switch Turn</button></div><div class="row2"><button class="btn btn-ghost" onclick="sendBoardCmd('TOGGLE_TIMER')">⏱ Timer On/Off</button><button class="btn btn-bad" onclick="sendBoardCmd('RESET_POOL')">🔁 Repeat Exhausted Pool</button></div></div></div>
 </div>
 
-<!-- EDIT QUESTION MODAL (LEARN TAB) -->
 <div id="editQModal" onclick="if(event.target===this) closeEditQModal()">
   <div class="edit-modal-card">
     <div class="card-title">✏️ Edit Question (Office Password Required on OK)</div>
-    <div class="row2">
-      <div><label>Subject</label><input id="edSubject" /></div>
-      <div><label>Topic</label><input id="edTopic" /></div>
-    </div>
+    <div class="row2"><div><label>Subject</label><input id="edSubject" /></div><div><label>Topic</label><input id="edTopic" /></div></div>
     <label>Question</label><textarea id="edQuestion"></textarea>
-    <div class="row2">
-      <div><label>Option A</label><input id="edOptA" /></div>
-      <div><label>Option B</label><input id="edOptB" /></div>
-    </div>
-    <div class="row2">
-      <div><label>Option C</label><input id="edOptC" /></div>
-      <div><label>Option D</label><input id="edOptD" /></div>
-    </div>
-    <label>Correct Answer</label>
-    <select id="edCorrect">
-      <option value="A">A</option><option value="B">B</option>
-      <option value="C">C</option><option value="D">D</option>
-    </select>
-    <div class="row2">
-      <button class="btn btn-ok" id="edSaveOkBtn" onclick="confirmEditQuestionWithPassword()">✅ OK & Save</button>
-      <button class="btn btn-ghost" onclick="closeEditQModal()">✕ Cancel</button>
-    </div>
+    <div class="row2"><div><label>Option A</label><input id="edOptA" /></div><div><label>Option B</label><input id="edOptB" /></div></div>
+    <div class="row2"><div><label>Option C</label><input id="edOptC" /></div><div><label>Option D</label><input id="edOptD" /></div></div>
+    <label>Correct Answer</label><select id="edCorrect"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+    <div class="row2"><button class="btn btn-ok" id="edSaveOkBtn" onclick="confirmEditQuestionWithPassword()">✅ OK & Save</button><button class="btn btn-ghost" onclick="closeEditQModal()">✕ Cancel</button></div>
   </div>
 </div>
 
 <div id="arenaOverlay">
   <div>
     <div class="cam-stage" id="arCamWrap">
-      <div class="cam-ring" id="arCamRing">
-        <div class="cam-box">
-          <video id="arVideo" class="cam-circle mirror" autoplay playsinline muted></video>
-          <img id="arPhotoPreview" class="cam-photo" alt="Student Photo" />
-          <div id="arCamStatus" class="cam-status"></div>
-        </div>
-      </div>
-      <div class="player-meta-row">
-        <button type="button" class="side-logo-btn" title="Switch Camera" onclick="flipCamera()">🔄</button>
-        <div class="arena-player" id="arPlayerInfo">Student - Class 8</div>
-        <button type="button" class="side-logo-btn" title="Read Aloud" onclick="speakCurrentArenaQ()">🔊</button>
-      </div>
+      <div class="cam-ring" id="arCamRing"><div class="cam-box"><video id="arVideo" class="cam-circle mirror" autoplay playsinline muted></video><img id="arPhotoPreview" class="cam-photo" alt="Student Photo" /><div id="arCamStatus" class="cam-status"></div></div></div>
+      <div class="player-meta-row"><button type="button" class="side-logo-btn" title="Switch Camera" onclick="flipCamera()">🔄</button><div class="arena-player" id="arPlayerInfo">Student - Class 8</div><button type="button" class="side-logo-btn" title="Read Aloud" onclick="speakCurrentArenaQ()">🔊</button></div>
       <input id="arNativeCamInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="handleNativePhoto(this)" />
-      <div class="cam-btns" id="arCamControls">
-        <button class="btn btn-sm btn-gold" onclick="startCamera()">📷 Retry Cam</button>
-        <button class="btn btn-sm btn-ok" id="arSnapBtn" onclick="openNativeCamera()">📸 Snap Photo</button>
-      </div>
+      <div class="cam-btns" id="arCamControls"><button class="btn btn-sm btn-gold" onclick="startCamera()">📷 Retry Cam</button><button class="btn btn-sm btn-ok" id="arSnapBtn" onclick="openNativeCamera()">📸 Snap Photo</button></div>
     </div>
-
     <div id="arenaPlayArea">
       <div class="arena-date-tag" id="arExamDateTag"></div>
-      <div class="arena-stats">
-        <div class="pill-timer" id="arTimer">
-          <span id="arCountdownTxt">⏱ 25s</span>
-          <span class="stopwatch-chip" id="arStopwatchTxt">⏱️ 00:00</span>
-        </div>
-        <div class="pill-prog" id="arProgress">Q 1/20</div>
-        <div class="pill-score" id="arScore">Score: 0</div>
-      </div>
+      <div class="arena-stats"><div class="pill-timer" id="arTimer"><span id="arCountdownTxt">⏱ 25s</span><span class="stopwatch-chip" id="arStopwatchTxt">⏱️ 00:00</span></div><div class="pill-prog" id="arProgress">Q 1/20</div><div class="pill-score" id="arScore">Score: 0</div></div>
       <div class="arena-q" id="arQText" title="">Loading...</div>
       <div class="arena-opts">
         <button class="a-opt" id="aoA" onclick="pickArenaOpt('A')"><span class="opt-key">A)</span> <span id="aoATxt"></span></button>
@@ -803,7 +404,6 @@
         <button class="a-opt" id="aoD" onclick="pickArenaOpt('D')"><span class="opt-key">D)</span> <span id="aoDTxt"></span></button>
       </div>
     </div>
-
     <div id="arenaResultCard">
       <div style="color:var(--gold); font-weight:900; font-size:1rem;">🏆 RESULT SUMMARY</div>
       <div class="arena-date-tag" id="resDateTag"></div>
@@ -815,7 +415,6 @@
       <div class="res-remark" id="resRemark"></div>
     </div>
   </div>
-
   <div class="arena-foot">
     <button class="btn btn-ok" id="arStartGameBtn" onclick="beginGameQuestions()">▶ Start Game</button>
     <button class="btn btn-ok" id="arLockBtn" style="display:none;" onclick="lockArenaAnswer(false)">🔒 Lock</button>
@@ -825,10 +424,8 @@
     <button class="btn btn-bad" onclick="closeArena()">✕ Exit</button>
   </div>
 </div>
-
 </div>
 <div id="printArea"></div>
-
 <script>
 const BASE_URL = 'https://softech2raj-lab.github.io/star-tutorial-quiz/';
 const API_URL  = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
@@ -837,407 +434,151 @@ const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7'
 const DEFAULT_TIMER_SEC = 25;
 const STORAGE_TAB_KEY = 'sts_mobile_active_tab_v2';
 const STORAGE_ADDQ_KEY = 'sts_mobile_addq_meta_v1';
+const BGM_BASE_FACTOR = 0.125, BGM_DUCK_FACTOR = 0.03;
+const BG_MAP = { SSVM: BASE_URL + 'images_ssvm.jpg', Xavier: BASE_URL + 'images_xavier.jpg', 'Star Tutorial': BASE_URL + 'images_star.jpg' };
+const AUDIO_MAP = { bg: BASE_URL + 'audio_background.mp3', right: BASE_URL + 'audio_right.mp3', wrong: BASE_URL + 'audio_wrong.mp3' };
+const bgAudio = new Audio(AUDIO_MAP.bg); bgAudio.loop = true;
+const TTS_CONFIG = { femaleHints: ['female','woman','girl','zira','heera','priya','kajal','shruti','swara','aditi','neerja','aria','samantha','google हिन्दी','microsoft'], odiaRate: 1.08, odiaPitch: 1.12, englishRate: 1.06, englishPitch: 1.12 };
+let singleFemaleVoice = null, ttsVoicesLoaded = false, ttsSessionId = 0, isSavingQuestion = false, editingLearnIdx = -1, openLearnActionIdx = -1;
+let audioEnabled = true, masterVol = 0.8, ttsEnabled = true, unlockedRoles = new Set(), boardPollTimer = null, boardRoom = 'SSVM-1';
+let learnCache = [], createCache = [], pendingQRows = [], pendingGiftRows = [], qActionMap = {}, gActionMap = {};
+let quizMode = 'single', camStream = null, useFrontCam = true, usedQuestionIds = new Set();
+let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
 
-const BGM_BASE_FACTOR = 0.125;
-const BGM_DUCK_FACTOR = 0.03;
-
-const BG_MAP = {
-  SSVM: BASE_URL + 'images_ssvm.jpg',
-  Xavier: BASE_URL + 'images_xavier.jpg',
-  'Star Tutorial': BASE_URL + 'images_star.jpg'
-};
-const AUDIO_MAP = {
-  bg: BASE_URL + 'audio_background.mp3',
-  right: BASE_URL + 'audio_right.mp3',
-  wrong: BASE_URL + 'audio_wrong.mp3'
-};
-
-const bgAudio = new Audio(AUDIO_MAP.bg);
-bgAudio.loop = true;
-
-const TTS_CONFIG = {
-  femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'aria', 'samantha', 'google हिन्दी', 'microsoft'],
-  odiaRate: 1.08,
-  odiaPitch: 1.12,
-  englishRate: 1.06,
-  englishPitch: 1.12
-};
-let singleFemaleVoice = null;
-let ttsVoicesLoaded = false;
-let ttsSessionId = 0;
-let isSavingQuestion = false;
-let editingLearnIdx = -1;
-let openLearnActionIdx = -1;
-
-function formatDisplayDate(d = new Date()) {
-  const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
-}
-
-function formatStopwatch(sec) {
-  const s = Math.max(0, Number(sec || 0));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
-}
-
-function getDailyExamKey(school, className, studentName) {
-  const day = new Date().toISOString().slice(0, 10);
-  return `sts_daily_exam_${day}_${school}_${className}_${studentName.trim().toLowerCase()}`;
-}
-
+function formatDisplayDate(d = new Date()) { const m = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']; return `${String(d.getDate()).padStart(2,'0')} ${m[d.getMonth()]} ${d.getFullYear()}`; }
+function formatStopwatch(sec) { const s = Math.max(0, Number(sec || 0)); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function getDailyExamKey(s, c, n) { return `sts_daily_exam_${new Date().toISOString().slice(0,10)}_${s}_${c}_${n.trim().toLowerCase()}`; }
 function getPercentageRemark(pct, studentName, useOdia) {
   const name = String(studentName || 'Student').trim();
   const table = [
-    { min: 90, levelEn: 'Exceptional', levelOr: 'ଅସାଧାରଣ',
-      en: `Dear ${name}, Outstanding! You make us proud!`,
-      or: `ପ୍ରିୟ ${name}, ଅସାଧାରଣ ସଫଳତା! ତୁମ ପାଇଁ ଆମେ ଗର୍ବିତ!` },
-    { min: 80, levelEn: 'Outstanding', levelOr: 'ଅତି ଉତ୍ତମ',
-      en: `Dear ${name}, Excellent! Keep shining brighter!`,
-      or: `ପ୍ରିୟ ${name}, ଚମତ୍କାର! ଏହିପରି ଆହୁରି ଉଜ୍ଜ୍ୱଳ ହୁଅ!` },
-    { min: 70, levelEn: 'Excellent', levelOr: 'ବହୁତ ଭଲ',
-      en: `Dear ${name}, Very good! Keep improving and aim higher!`,
-      or: `ପ୍ରିୟ ${name}, ବହୁତ ଭଲ! ଆହୁରି ଉନ୍ନତି କର ଓ ଲକ୍ଷ୍ୟ ବଢ଼ାଅ!` },
-    { min: 60, levelEn: 'Very Good', levelOr: 'ଭଲ',
-      en: `Dear ${name}, You are doing well! Strive for greater heights!`,
-      or: `ପ୍ରିୟ ${name}, ତୁମେ ଭଲ କରୁଛ! ଆହୁରି ଉଚ୍ଚକୁ ଯିବାକୁ ଚେଷ୍ଟା କର!` },
-    { min: 50, levelEn: 'Good Progress', levelOr: 'ଉନ୍ନତିଶୀଳ',
-      en: `Dear ${name}, Good effort! Push yourself a little further!`,
-      or: `ପ୍ରିୟ ${name}, ଭଲ ପ୍ରୟାସ! ଆଉ ଟିକେ ଅଧିକ ପ୍ରୟାସ କର!` },
-    { min: 40, levelEn: 'Good Effort', levelOr: 'ଚେଷ୍ଟା ଜାରି ରଖ',
-      en: `Dear ${name}, More effort can bring greater success!`,
-      or: `ପ୍ରିୟ ${name}, ଆଉ ଟିକେ ଚେଷ୍ଟା କଲେ ଅଧିକ ସଫଳତା ମିଳିବ!` },
-    { min: 30, levelEn: 'Keep Improving', levelOr: 'ଆହୁରି ଅଭ୍ୟାସ ଆବଶ୍ୟକ',
-      en: `Dear ${name}, Keep trying! Your best is yet to come!`,
-      or: `ପ୍ରିୟ ${name}, ଚେଷ୍ଟା ଜାରି ରଖ! ତୁମର ଶ୍ରେଷ୍ଠ ପ୍ରଦର୍ଶନ ଏବେ ବାକି ଅଛି!` },
-    { min: 0,  levelEn: 'Needs More Attention', levelOr: 'ଆହୁରି ଅଧିକ ଧ୍ୟାନ ଆବଶ୍ୟକ',
-      en: `Dear ${name}, Greater effort is needed. Believe in yourself!`,
-      or: `ପ୍ରିୟ ${name}, ଆହୁରି ଅଧିକ ପରିଶ୍ରମ ଆବଶ୍ୟକ। ନିଜ ଉପରେ ବିଶ୍ୱାସ ରଖ!` }
+    { min: 90, levelEn: 'Exceptional', levelOr: 'ଅସାଧାରଣ', en: `Dear ${name}, Outstanding! You make us proud!`, or: `ପ୍ରିୟ ${name}, ଅସାଧାରଣ ସଫଳତା! ତୁମ ପାଇଁ ଆମେ ଗର୍ବିତ!` },
+    { min: 80, levelEn: 'Outstanding', levelOr: 'ଅତି ଉତ୍ତମ', en: `Dear ${name}, Excellent! Keep shining brighter!`, or: `ପ୍ରିୟ ${name}, ଚମତ୍କାର! ଏହିପରି ଆହୁରି ଉଜ୍ଜ୍ୱଳ ହୁଅ!` },
+    { min: 70, levelEn: 'Excellent', levelOr: 'ବହୁତ ଭଲ', en: `Dear ${name}, Very good! Keep improving and aim higher!`, or: `ପ୍ରିୟ ${name}, ବହୁତ ଭଲ! ଆହୁରି ଉନ୍ନତି କର ଓ ଲକ୍ଷ୍ୟ ବଢ଼ାଅ!` },
+    { min: 60, levelEn: 'Very Good', levelOr: 'ଭଲ', en: `Dear ${name}, You are doing well! Strive for greater heights!`, or: `ପ୍ରିୟ ${name}, ତୁମେ ଭଲ କରୁଛ! ଆହୁରି ଉଚ୍ଚକୁ ଯିବାକୁ ଚେଷ୍ଟା କର!` },
+    { min: 50, levelEn: 'Good Progress', levelOr: 'ଉନ୍ନତିଶୀଳ', en: `Dear ${name}, Good effort! Push yourself a little further!`, or: `ପ୍ରିୟ ${name}, ଭଲ ପ୍ରୟାସ! ଆଉ ଟିକେ ଅଧିକ ପ୍ରୟାସ କର!` },
+    { min: 40, levelEn: 'Good Effort', levelOr: 'ଚେଷ୍ଟା ଜାରି ରଖ', en: `Dear ${name}, More effort can bring greater success!`, or: `ପ୍ରିୟ ${name}, ଆଉ ଟିକେ ଚେଷ୍ଟା କଲେ ଅଧିକ ସଫଳତା ମିଳିବ!` },
+    { min: 30, levelEn: 'Keep Improving', levelOr: 'ଆହୁରି ଅଭ୍ୟାସ ଆବଶ୍ୟକ', en: `Dear ${name}, Keep trying! Your best is yet to come!`, or: `ପ୍ରିୟ ${name}, ଚେଷ୍ଟା ଜାରି ରଖ! ତୁମର ଶ୍ରେଷ୍ଠ ପ୍ରଦର୍ଶନ ଏବେ ବାକି ଅଛି!` },
+    { min: 0,  levelEn: 'Needs More Attention', levelOr: 'ଆହୁରି ଅଧିକ ଧ୍ୟାନ ଆବଶ୍ୟକ', en: `Dear ${name}, Greater effort is needed. Believe in yourself!`, or: `ପ୍ରିୟ ${name}, ଆହୁରି ଅଧିକ ପରିଶ୍ରମ ଆବଶ୍ୟକ। ନିଜ ଉପରେ ବିଶ୍ୱାସ ରଖ!` }
   ];
   const row = table.find(r => pct >= r.min) || table[table.length - 1];
-  return {
-    level: useOdia ? row.levelOr : row.levelEn,
-    text: useOdia ? row.or : row.en
-  };
+  return { level: useOdia ? row.levelOr : row.levelEn, text: useOdia ? row.or : row.en };
 }
-
-function cleanSpeechText(raw) {
-  return String(raw || '').replace(/[_–—\-]+/g, ' ').replace(/\s+/g, ' ').trim();
-}
-
-function isOdiaQuestion(q) {
-  const o = (q && q.options) ? q.options : {};
-  const combined = `${(q && q.question) || ''} ${o.A || ''} ${o.B || ''} ${o.C || ''} ${o.D || ''}`;
-  return /[\u0B00-\u0B7F]/.test(combined);
-}
-
+function cleanSpeechText(raw) { return String(raw || '').replace(/[_–—\-]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function isOdiaQuestion(q) { const o = (q && q.options) || {}; return /[\u0B00-\u0B7F]/.test(`${(q && q.question) || ''} ${o.A||''} ${o.B||''} ${o.C||''} ${o.D||''}`); }
 function pickSingleFemaleVoice(preferOdia) {
   if (!('speechSynthesis' in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
   if (!voices.length) return null;
   ttsVoicesLoaded = true;
-  const score = (v) => {
-    const lang = String(v.lang || '').toLowerCase();
-    const name = String(v.name || '').toLowerCase();
-    let s = 0;
-    if (preferOdia) {
-      if (lang.startsWith('or') || lang.startsWith('od')) s += 130;
-      else if (lang === 'hi-in') s += 45;
-      else if (lang === 'en-in') s += 30;
-    } else {
-      if (lang === 'en-in') s += 120;
-      else if (lang.startsWith('en')) s += 100;
-    }
-    if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) s += 70;
-    if (name.includes('google')) s += 15;
-    if (name.includes('male') || name.includes('ravi') || name.includes('prabhat') || name.includes('david')) s -= 80;
-    return s;
-  };
-  const sorted = voices.slice().sort((a, b) => score(b) - score(a));
+  const sorted = voices.slice().sort((a, b) => {
+    const score = v => {
+      const lang = String(v.lang||'').toLowerCase(), name = String(v.name||'').toLowerCase();
+      let s = preferOdia ? (lang.startsWith('or')||lang.startsWith('od') ? 130 : lang==='hi-in' ? 45 : lang==='en-in' ? 30 : 0) : (lang==='en-in' ? 120 : lang.startsWith('en') ? 100 : 0);
+      if (TTS_CONFIG.femaleHints.some(h => name.includes(h))) s += 70;
+      if (name.includes('google')) s += 15;
+      if (name.includes('male')||name.includes('ravi')||name.includes('prabhat')||name.includes('david')) s -= 80;
+      return s;
+    };
+    return score(b) - score(a);
+  });
   singleFemaleVoice = sorted[0] || null;
   return singleFemaleVoice;
 }
-
-if ('speechSynthesis' in window) {
-  pickSingleFemaleVoice(true);
-  window.speechSynthesis.onvoiceschanged = () => { pickSingleFemaleVoice(true); };
-}
-
+if ('speechSynthesis' in window) { pickSingleFemaleVoice(true); window.speechSynthesis.onvoiceschanged = () => pickSingleFemaleVoice(true); }
 function speakLine(text, preferOdia) {
   if (!ttsEnabled || !('speechSynthesis' in window)) return;
   stopSpeechNow();
-  const session = ttsSessionId;
-  const clean = cleanSpeechText(text);
+  const session = ttsSessionId, clean = cleanSpeechText(text);
   if (!clean) return;
   const voice = pickSingleFemaleVoice(preferOdia) || singleFemaleVoice;
   const utter = new SpeechSynthesisUtterance(clean);
-  if (voice) { utter.voice = voice; utter.lang = voice.lang || (preferOdia ? 'or-IN' : 'en-IN'); }
-  else utter.lang = preferOdia ? 'or-IN' : 'en-IN';
+  if (voice) { utter.voice = voice; utter.lang = voice.lang || (preferOdia ? 'or-IN' : 'en-IN'); } else utter.lang = preferOdia ? 'or-IN' : 'en-IN';
   utter.rate = preferOdia ? TTS_CONFIG.odiaRate : TTS_CONFIG.englishRate;
   utter.pitch = preferOdia ? TTS_CONFIG.odiaPitch : TTS_CONFIG.englishPitch;
   utter.volume = Math.max(0.3, Math.min(1, masterVol));
   playBgm('duck');
-  utter.onend = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
-  utter.onerror = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
+  utter.onend = utter.onerror = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
   window.speechSynthesis.speak(utter);
 }
-
 function buildSingleLanguageSpeech(q) {
-  const odiaMode = isOdiaQuestion(q);
-  const o = (q && q.options) ? q.options : {};
-  const qText = cleanSpeechText(q && q.question);
-  const optA = cleanSpeechText(o.A), optB = cleanSpeechText(o.B), optC = cleanSpeechText(o.C), optD = cleanSpeechText(o.D);
-  if (odiaMode) {
-    return {
-      text: [qText ? `ପ୍ରଶ୍ନ: ${qText}।` : '', optA ? `କ, ${optA}।` : '', optB ? `ଖ, ${optB}।` : '', optC ? `ଗ, ${optC}।` : '', optD ? `ଘ, ${optD}।` : ''].filter(Boolean).join(' '),
-      isOdia: true
-    };
-  }
-  return {
-    text: [qText ? `Question: ${qText}.` : '', optA ? `Option A, ${optA}.` : '', optB ? `Option B, ${optB}.` : '', optC ? `Option C, ${optC}.` : '', optD ? `Option D, ${optD}.` : ''].filter(Boolean).join(' '),
-    isOdia: false
-  };
+  const odia = isOdiaQuestion(q), o = (q && q.options) || {}, qt = cleanSpeechText(q && q.question);
+  const a = cleanSpeechText(o.A), b = cleanSpeechText(o.B), c = cleanSpeechText(o.C), d = cleanSpeechText(o.D);
+  return odia
+    ? { text: [qt?`ପ୍ରଶ୍ନ: ${qt}।`:'', a?`କ, ${a}।`:'', b?`ଖ, ${b}।`:'', c?`ଗ, ${c}।`:'', d?`ଘ, ${d}।`:''].filter(Boolean).join(' '), isOdia: true }
+    : { text: [qt?`Question: ${qt}.`:'', a?`Option A, ${a}.`:'', b?`Option B, ${b}.`:'', c?`Option C, ${c}.`:'', d?`Option D, ${d}.`:''].filter(Boolean).join(' '), isOdia: false };
 }
-
-let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
-let unlockedRoles = new Set();
-let boardPollTimer = null, boardRoom = 'SSVM-1';
-let learnCache = [], createCache = [];
-let pendingQRows = [], pendingGiftRows = [];
-let qActionMap = {}, gActionMap = {};
-let quizMode = 'single', camStream = null, useFrontCam = true;
-let usedQuestionIds = new Set();
-let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
-
-function startStopwatch() {
-  clearInterval(ar.swIv);
-  document.getElementById('arStopwatchTxt').textContent = `⏱️ ${formatStopwatch(ar.elapsedSec)}`;
-  ar.swIv = setInterval(() => {
-    ar.elapsedSec++;
-    document.getElementById('arStopwatchTxt').textContent = `⏱️ ${formatStopwatch(ar.elapsedSec)}`;
-  }, 1000);
-}
-
-function stopStopwatch() {
-  clearInterval(ar.swIv);
-  ar.swIv = null;
-}
-
-async function preCacheAudio() {
-  if (!('caches' in window)) return;
-  try {
-    const cache = await caches.open('star-tutorial-audio-v1');
-    await Promise.allSettled(Object.values(AUDIO_MAP).map(u => cache.add(u)));
-  } catch (e) {}
-}
-preCacheAudio();
-
-function setMasterVolume(val) {
-  masterVol = Math.max(0, Math.min(1, Number(val) / 100));
-  if (audioEnabled && !bgAudio.paused) bgAudio.volume = masterVol * BGM_BASE_FACTOR;
-}
-function toggleAudio() {
-  audioEnabled = !audioEnabled;
-  document.getElementById('audioOnOffBtn').textContent = audioEnabled ? '🔊 Audio ON' : '🔇 Audio OFF';
-  if (!audioEnabled) bgAudio.pause();
-  else playBgm('timer');
-}
-function toggleTts() {
-  ttsEnabled = !ttsEnabled;
-  document.getElementById('ttsOnOffBtn').textContent = ttsEnabled ? '🗣 Read ON' : '🔇 Read OFF';
-  if (!ttsEnabled) stopSpeechNow();
-}
-function stopSpeechNow() {
-  ttsSessionId++;
-  if (window.speechSynthesis) window.speechSynthesis.cancel();
-}
-function playBgm(stage) {
-  if (!audioEnabled) { bgAudio.pause(); return; }
-  const factor = stage === 'duck' ? BGM_DUCK_FACTOR : BGM_BASE_FACTOR;
-  bgAudio.volume = Math.max(0, Math.min(1, masterVol * factor));
-  bgAudio.play().catch(() => {});
-}
-function playSfx(kind) {
-  if (!audioEnabled) return;
-  const sfx = new Audio(AUDIO_MAP[kind] || AUDIO_MAP.right);
-  sfx.volume = Math.max(0, Math.min(1, masterVol * 1.0));
-  playBgm('duck');
-  sfx.play().catch(() => {});
-  sfx.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
-}
-function speakQuestionObj(q) {
-  if (!ttsEnabled || !q) return;
-  const built = buildSingleLanguageSpeech(q);
-  if (built.text) speakLine(built.text, built.isOdia);
-}
-function speakCurrentArenaQ() {
-  if (ar.qs && typeof ar.idx === 'number' && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]);
-}
-
-function applySchoolBg(schoolVal) {
-  const bgUrl = BG_MAP[schoolVal] || BG_MAP.SSVM;
-  document.body.style.backgroundImage = `url('${bgUrl}')`;
-  document.getElementById('arenaOverlay').style.backgroundImage = `url('${bgUrl}')`;
-}
-
-function isStandaloneHostedEnv() {
-  return /^https?:/i.test(window.location.protocol) && !/script\.google\.com|googleusercontent\.com/i.test(window.location.hostname);
-}
+function startStopwatch() { clearInterval(ar.swIv); arStopwatchTxt.textContent = `⏱️ ${formatStopwatch(ar.elapsedSec)}`; ar.swIv = setInterval(() => { ar.elapsedSec++; arStopwatchTxt.textContent = `⏱️ ${formatStopwatch(ar.elapsedSec)}`; }, 1000); }
+function stopStopwatch() { clearInterval(ar.swIv); ar.swIv = null; }
+function setMasterVolume(val) { masterVol = Math.max(0, Math.min(1, Number(val)/100)); if (audioEnabled && !bgAudio.paused) bgAudio.volume = masterVol * BGM_BASE_FACTOR; }
+function toggleAudio() { audioEnabled = !audioEnabled; audioOnOffBtn.textContent = audioEnabled ? '🔊 Audio ON' : '🔇 Audio OFF'; if (!audioEnabled) bgAudio.pause(); else playBgm('timer'); }
+function toggleTts() { ttsEnabled = !ttsEnabled; ttsOnOffBtn.textContent = ttsEnabled ? '🗣 Read ON' : '🔇 Read OFF'; if (!ttsEnabled) stopSpeechNow(); }
+function stopSpeechNow() { ttsSessionId++; if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+function playBgm(stage) { if (!audioEnabled) { bgAudio.pause(); return; } bgAudio.volume = Math.max(0, Math.min(1, masterVol * (stage === 'duck' ? BGM_DUCK_FACTOR : BGM_BASE_FACTOR))); bgAudio.play().catch(()=>{}); }
+function playSfx(kind) { if (!audioEnabled) return; const sfx = new Audio(AUDIO_MAP[kind] || AUDIO_MAP.right); sfx.volume = Math.max(0, Math.min(1, masterVol)); playBgm('duck'); sfx.play().catch(()=>{}); sfx.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); }; }
+function speakQuestionObj(q) { if (!ttsEnabled || !q) return; const b = buildSingleLanguageSpeech(q); if (b.text) speakLine(b.text, b.isOdia); }
+function speakCurrentArenaQ() { if (ar.qs && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]); }
+function applySchoolBg(val) { const u = BG_MAP[val] || BG_MAP.SSVM; document.body.style.backgroundImage = `url('${u}')`; arenaOverlay.style.backgroundImage = `url('${u}')`; }
+function isStandaloneHostedEnv() { return /^https?:/i.test(window.location.protocol) && !/script\.google\.com|googleusercontent\.com/i.test(window.location.hostname); }
 
 function callBackend(action, payload, onSuccess, onError) {
   if (!isStandaloneHostedEnv() && typeof google !== 'undefined' && google.script && google.script.run) {
     const map = {
-      getTopics: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getTopics(payload.school, payload.className, payload.subject),
-      getVerifiedQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getVerifiedQuestions(payload.school, payload.className, payload.subject, payload.topic),
-      getClassStudents: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getClassStudents(payload.school, payload.className),
-      startDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_startDailyExam(payload.school, payload.className, payload.studentName),
-      submitDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_submitDailyExam(payload.school, payload.className, payload.studentName, payload.score, payload.total),
-      addQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_addQuestion(payload),
-      updateQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_updateQuestion(payload),
-      deleteQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_deleteQuestion(payload),
-      getPendingQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getPendingQuestions(),
-      bulkUpdateQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_bulkUpdateQuestions(payload.actions),
-      addGift: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_addGift(payload.item, payload.donor),
-      getPendingGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getPendingGifts(),
-      bulkUpdateGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_bulkUpdateGifts(payload.actions),
-      getWinners: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {})).mobile_getWinners()
+      getTopics: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getTopics(payload.school, payload.className, payload.subject),
+      getVerifiedQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getVerifiedQuestions(payload.school, payload.className, payload.subject, payload.topic),
+      getClassStudents: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getClassStudents(payload.school, payload.className),
+      startDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_startDailyExam(payload.school, payload.className, payload.studentName),
+      submitDailyExam: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_submitDailyExam(payload.school, payload.className, payload.studentName, payload.score, payload.total, payload.elapsedSec),
+      addQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_addQuestion(payload),
+      updateQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_updateQuestion(payload),
+      deleteQuestion: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_deleteQuestion(payload),
+      getPendingQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getPendingQuestions(),
+      bulkUpdateQuestions: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_bulkUpdateQuestions(payload.actions),
+      addGift: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_addGift(payload.item, payload.donor),
+      getPendingGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getPendingGifts(),
+      bulkUpdateGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_bulkUpdateGifts(payload.actions),
+      getWinners: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getWinners(),
+      registerVideoQueue: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_registerVideoQueue(payload),
+      getVideoQueue: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getVideoQueue(),
+      updateVideoQueueStatus: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_updateVideoQueueStatus(payload),
+      dispatchVideoPost: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_dispatchVideoPost(payload),
+      deleteVideoQueueRow: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_deleteVideoQueueRow(payload)
     };
     if (map[action]) { map[action](); return; }
   }
-
-  fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ action, payload })
-  })
-    .then(r => r.json())
-    .then(res => {
-      if (res && res.ok) onSuccess(res.data);
-      else if (onError) onError(res && res.error ? res.error : 'API Error');
-      else alert('Error: ' + (res && res.error ? res.error : 'API Error'));
-    })
-    .catch(err => {
-      if (onError) onError(err);
-      else alert('Network Error: ' + err);
-    });
+  fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, payload }) })
+    .then(r => r.json()).then(res => res && res.ok ? onSuccess(res.data) : (onError ? onError(res && res.error || 'API Error') : alert('Error: ' + (res && res.error || 'API Error'))))
+    .catch(err => onError ? onError(err) : alert('Network Error: ' + err));
 }
 
 function verifyOfficePassword(onVerified) {
-  if (unlockedRoles.has('OFFICE') || unlockedRoles.has('MASTER')) {
-    onVerified();
-    return;
-  }
-  const pwd = prompt('Office Password Enter କରନ୍ତୁ:');
-  if (!pwd) return;
-  callBackend('verifyPassword', { role: 'OFFICE', password: pwd }, res => {
-    if (!res || !res.ok) return alert('ଭୁଲ୍ Office Password!');
-    unlockedRoles.add('OFFICE');
-    onVerified();
-  }, () => {
-    alert('Password verify ହୋଇପାରିଲା ନାହିଁ।');
-  });
+  if (unlockedRoles.has('OFFICE') || unlockedRoles.has('MASTER')) return onVerified();
+  const pwd = prompt('Office Password Enter କରନ୍ତୁ:'); if (!pwd) return;
+  callBackend('verifyPassword', { role: 'OFFICE', password: pwd }, res => { if (!res || !res.ok) return alert('ଭୁଲ୍ Office Password!'); unlockedRoles.add('OFFICE'); onVerified(); }, () => alert('Password verify ହୋଇପାରିଲା ନାହିଁ।'));
 }
-
-function syncClassDropdown(schoolId, classId, preferredVal) {
-  const sch = document.getElementById(schoolId).value;
-  const clsEl = document.getElementById(classId);
-  const arr = (sch === 'SSVM') ? SSVM_CLASSES : XAVIER_CLASSES;
-  const prev = preferredVal || clsEl.value;
-  clsEl.innerHTML = arr.map(c => `<option value="${c}">${c}</option>`).join('');
-  if (arr.includes(prev)) clsEl.value = prev;
-}
-
-function onSchoolChange(schoolId, classId, prefix) {
-  const val = document.getElementById(schoolId).value;
-  syncClassDropdown(schoolId, classId);
-  applySchoolBg(val);
-  if (prefix === 'qz') {
-    document.getElementById('qzStarSourceWrap').classList.toggle('hidden', val !== 'Star Tutorial');
-  }
-}
-
-function saveAddQMeta() {
-  try {
-    localStorage.setItem(STORAGE_ADDQ_KEY, JSON.stringify({
-      school: document.getElementById('aqSchool').value,
-      className: document.getElementById('aqClass').value,
-      subject: document.getElementById('aqSubject').value,
-      topic: document.getElementById('aqTopic').value
-    }));
-  } catch (e) {}
-}
-
-function restoreAddQMeta() {
-  try {
-    const raw = localStorage.getItem(STORAGE_ADDQ_KEY);
-    if (!raw) return;
-    const m = JSON.parse(raw);
-    if (m.school) document.getElementById('aqSchool').value = m.school;
-    syncClassDropdown('aqSchool', 'aqClass', m.className);
-    if (m.subject) document.getElementById('aqSubject').value = m.subject;
-    if (m.topic !== undefined) document.getElementById('aqTopic').value = m.topic;
-  } catch (e) {}
-}
-
+function syncClassDropdown(schoolId, classId, preferredVal) { const sch = document.getElementById(schoolId).value, clsEl = document.getElementById(classId), arr = sch === 'SSVM' ? SSVM_CLASSES : XAVIER_CLASSES, prev = preferredVal || clsEl.value; clsEl.innerHTML = arr.map(c => `<option value="${c}">${c}</option>`).join(''); if (arr.includes(prev)) clsEl.value = prev; }
+function onSchoolChange(schoolId, classId, prefix) { const val = document.getElementById(schoolId).value; syncClassDropdown(schoolId, classId); applySchoolBg(val); if (prefix === 'qz') qzStarSourceWrap.classList.toggle('hidden', val !== 'Star Tutorial'); }
+function saveAddQMeta() { try { localStorage.setItem(STORAGE_ADDQ_KEY, JSON.stringify({ school: aqSchool.value, className: aqClass.value, subject: aqSubject.value, topic: aqTopic.value })); } catch (e) {} }
+function restoreAddQMeta() { try { const m = JSON.parse(localStorage.getItem(STORAGE_ADDQ_KEY) || 'null'); if (!m) return; if (m.school) aqSchool.value = m.school; syncClassDropdown('aqSchool','aqClass',m.className); if (m.subject) aqSubject.value = m.subject; if (m.topic !== undefined) aqTopic.value = m.topic; } catch (e) {} }
 window.addEventListener('DOMContentLoaded', () => {
-  syncClassDropdown('aqSchool','aqClass');
-  syncClassDropdown('lnSchool','lnClass');
-  syncClassDropdown('cqPickSchool','cqClass');
-  syncClassDropdown('qzSchool','qzClass');
-  syncClassDropdown('deSchool','deClass');
-  applySchoolBg('SSVM');
-  restoreAddQMeta();
-  loadDailyStudents();
-  try {
-    const savedTab = localStorage.getItem(STORAGE_TAB_KEY);
-    if (savedTab && document.getElementById(savedTab)) {
-      const btn = document.querySelector(`.cap[data-tab="${savedTab}"]`);
-      openTab(savedTab, btn, true);
-    }
-  } catch (e) {}
+  ['aq','ln','qz','de'].forEach(p => syncClassDropdown(p==='qz'?'qzSchool':p+'School', p+'Class'));
+  syncClassDropdown('cqPickSchool','cqClass'); applySchoolBg('SSVM'); restoreAddQMeta(); restoreUvConfig(); updateUvCaptionPreview(); loadDailyStudents();
+  try { const savedTab = localStorage.getItem(STORAGE_TAB_KEY); if (savedTab && document.getElementById(savedTab)) openTab(savedTab, document.querySelector(`.cap[data-tab="${savedTab}"]`), true); } catch (e) {}
 });
-
-function loadDailyStudents() {
-  const s = document.getElementById('deSchool').value;
-  const c = document.getElementById('deClass').value;
-  const sel = document.getElementById('deStudentSelect');
-  sel.innerHTML = '<option value="">Loading students...</option>';
-  callBackend('getClassStudents', { school: s, className: c }, names => {
-    sel.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' +
-      (names || []).map(n => `<option value="${n}">${n}</option>`).join('');
-  }, () => {
-    sel.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>';
-  });
-}
-
-function syncDailyStudentInput() {
-  const v = document.getElementById('deStudentSelect').value;
-  if (v) document.getElementById('deName').value = v;
-}
-
+function loadDailyStudents() { deStudentSelect.innerHTML = '<option value="">Loading students...</option>'; callBackend('getClassStudents', { school: deSchool.value, className: deClass.value }, names => { deStudentSelect.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + (names||[]).map(n=>`<option value="${n}">${n}</option>`).join(''); }, () => { deStudentSelect.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>'; }); }
+function syncDailyStudentInput() { if (deStudentSelect.value) deName.value = deStudentSelect.value; }
 function refreshTopics(prefix) {
   const schoolId = prefix === 'cq' ? 'cqPickSchool' : prefix + 'School';
   let s = document.getElementById(schoolId).value;
-  if (prefix === 'qz' && s === 'Star Tutorial') s = document.getElementById('qzStarSource').value;
-  const c = document.getElementById(prefix + 'Class').value;
-  const sub = document.getElementById(prefix + 'Subject').value;
-  const topEl = document.getElementById(prefix + 'Topic');
-  topEl.innerHTML = '<option value="All">Loading...</option>';
-  callBackend('getTopics', { school: s, className: c, subject: sub }, list => {
-    topEl.innerHTML = '<option value="All">All Topics</option>' +
-      (list || []).map(t => `<option value="${t}">${t}</option>`).join('');
-  }, () => {
-    topEl.innerHTML = '<option value="All">All Topics</option>';
-  });
+  if (prefix === 'qz' && s === 'Star Tutorial') s = qzStarSource.value;
+  const topEl = document.getElementById(prefix + 'Topic'); topEl.innerHTML = '<option value="All">Loading...</option>';
+  callBackend('getTopics', { school: s, className: document.getElementById(prefix+'Class').value, subject: document.getElementById(prefix+'Subject').value }, list => { topEl.innerHTML = '<option value="All">All Topics</option>' + (list||[]).map(t=>`<option value="${t}">${t}</option>`).join(''); }, () => { topEl.innerHTML = '<option value="All">All Topics</option>'; });
 }
-
 const OFFICE_LOCKED_TABS = new Set(['tCreateQ', 'tVerifyGift', 'tVerifyQ']);
-
 function openTab(id, btn, skipLock) {
   const proceed = () => {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.cap').forEach(c => c.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    const pane = document.getElementById(id); if (pane) pane.classList.add('active');
     if (btn) btn.classList.add('active');
     try { localStorage.setItem(STORAGE_TAB_KEY, id); } catch (e) {}
     if (id === 'tVerifyQ') loadPendingQs();
@@ -1247,843 +588,126 @@ function openTab(id, btn, skipLock) {
     if (id === 'tCreateQ') refreshTopics('cq');
     if (id === 'tQuiz') refreshTopics('qz');
     if (id === 'tDaily') loadDailyStudents();
+    if (id === 'tUploadVideo') { switchUvSubTab('uvIntake'); updateUvCaptionPreview(); }
   };
-
-  if (!skipLock && OFFICE_LOCKED_TABS.has(id)) {
-    verifyOfficePassword(proceed);
-    return;
-  }
+  if (!skipLock && OFFICE_LOCKED_TABS.has(id)) return verifyOfficePassword(proceed);
   proceed();
 }
-
 function toggleAllChk(cls, val) { document.querySelectorAll('.' + cls).forEach(el => el.checked = val); }
-
 function saveNewQuestion() {
-  if (isSavingQuestion) return;
-  saveAddQMeta();
-  const payload = {
-    school: document.getElementById('aqSchool').value,
-    className: document.getElementById('aqClass').value,
-    subject: document.getElementById('aqSubject').value,
-    topic: document.getElementById('aqTopic').value.trim(),
-    question: document.getElementById('aqText').value.trim(),
-    optA: document.getElementById('aqOpt1').value.trim(),
-    optB: document.getElementById('aqOpt2').value.trim(),
-    optC: document.getElementById('aqOpt3').value.trim(),
-    optD: document.getElementById('aqOpt4').value.trim(),
-    correct: document.getElementById('aqAns').value,
-    clientReqId: `q_${Date.now()}_${Math.random().toString(36).slice(2,8)}`
-  };
+  if (isSavingQuestion) return; saveAddQMeta();
+  const payload = { school: aqSchool.value, className: aqClass.value, subject: aqSubject.value, topic: aqTopic.value.trim(), question: aqText.value.trim(), optA: aqOpt1.value.trim(), optB: aqOpt2.value.trim(), optC: aqOpt3.value.trim(), optD: aqOpt4.value.trim(), correct: aqAns.value, clientReqId: `q_${Date.now()}_${Math.random().toString(36).slice(2,8)}` };
   if (!payload.question || !payload.optA) return alert('Question ଓ Option 1 ଲେଖନ୍ତୁ।');
-
-  isSavingQuestion = true;
-  const btn = document.getElementById('aqSaveBtn');
-  if (btn) btn.disabled = true;
-
-  callBackend('addQuestion', payload, r => {
-    isSavingQuestion = false;
-    if (btn) btn.disabled = false;
-    alert('Saved (Pending) Sl no: ' + (r && r.slNo ? r.slNo : 'Next'));
-    ['aqText','aqOpt1','aqOpt2','aqOpt3','aqOpt4'].forEach(i => document.getElementById(i).value = '');
-    restoreAddQMeta();
-  }, err => {
-    isSavingQuestion = false;
-    if (btn) btn.disabled = false;
-    alert('Save failed: ' + err);
-  });
+  isSavingQuestion = true; aqSaveBtn.disabled = true;
+  callBackend('addQuestion', payload, r => { isSavingQuestion = false; aqSaveBtn.disabled = false; alert('Saved (Pending) Sl no: ' + (r&&r.slNo||'Next')); ['aqText','aqOpt1','aqOpt2','aqOpt3','aqOpt4'].forEach(i=>document.getElementById(i).value=''); restoreAddQMeta(); }, err => { isSavingQuestion = false; aqSaveBtn.disabled = false; alert('Save failed: ' + err); });
 }
-
-function updateBulkSummary(type) {
-  const rows = (type === 'q') ? pendingQRows : pendingGiftRows;
-  const map = (type === 'q') ? qActionMap : gActionMap;
-  const el = document.getElementById(type === 'q' ? 'qBulkSummary' : 'gBulkSummary');
-  let v = 0, d = 0;
-  Object.keys(map).forEach(k => { if (map[k] === 'verify') v++; if (map[k] === 'delete') d++; });
-  el.innerHTML = `<span class="sum-pill">Total: ${rows.length}</span><span class="sum-pill">Verify: ${v}</span><span class="sum-pill">Delete: ${d}</span><span class="sum-pill">Pending: ${Math.max(0, rows.length - v - d)}</span>`;
+const UV_CONFIG = { folderId: '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ', ytChannelId: 'UCD4tHggih5GYMubZd1U6nKQ', ytHandle: '@mysmartodisha', workerSessionUrl: '', intervalHours: 12, slots: '07:30, 13:00, 18:30', headline: 'Star Tutorial Quiz | @mysmartodisha', tagline: "SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883", hashtags: '#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation' };
+let uvSettingsUnlocked = false, uvQueueCache = [];
+function restoreUvConfig() { try { const raw = localStorage.getItem('sts_uv_config_v1'); if (raw) Object.assign(UV_CONFIG, JSON.parse(raw)); } catch (e) {} }
+function switchUvSubTab(id, btn) { document.querySelectorAll('.uv-subpane').forEach(p => p.classList.add('hidden')); const t = document.getElementById(id); if (t) t.classList.remove('hidden'); if (btn) { document.querySelectorAll('#tUploadVideo .card .btn-sm').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (id === 'uvQueue') loadVideoQueue(); }
+function openUvSettingsLocked(btn) {
+  const proceed = () => { uvSettingsUnlocked = true; uvCfgInterval.value = UV_CONFIG.intervalHours; uvCfgSlots.value = UV_CONFIG.slots; uvCfgFolderId.value = UV_CONFIG.folderId; uvCfgYtChannel.value = UV_CONFIG.ytChannelId; uvCfgWorkerUrl.value = UV_CONFIG.workerSessionUrl || ''; uvCfgHeadline.value = UV_CONFIG.headline; uvCfgTagline.value = UV_CONFIG.tagline; uvCfgHashtags.value = UV_CONFIG.hashtags; switchUvSubTab('uvSettings', btn); };
+  if (uvSettingsUnlocked || unlockedRoles.has('MASTER')) return proceed();
+  const pwd = prompt('Master Password Enter କରନ୍ତୁ:'); if (!pwd) return;
+  callBackend('verifyPassword', { role: 'MASTER', password: pwd }, res => { if (!res || !res.ok) return alert('ଭୁଲ୍ Master Password!'); unlockedRoles.add('MASTER'); proceed(); });
 }
-
-function loadPendingQs() {
-  qActionMap = {};
-  const box = document.getElementById('pendingQList');
-  box.innerHTML = '<div class="card">Loading...</div>';
-  callBackend('getPendingQuestions', {}, list => {
-    pendingQRows = list || [];
-    updateBulkSummary('q');
-    box.innerHTML = pendingQRows.length ? '' : '<div class="card">କୌଣସି Pending ପ୍ରଶ୍ନ ନାହିଁ।</div>';
-    pendingQRows.forEach(q => {
-      const div = document.createElement('div');
-      div.className = 'item-card';
-      div.innerHTML = `<div class="meta-badge">${q.school} • Class ${q.className} • ${q.subject} • ${q.topic}</div>
-        <div style="font-weight:800;">${q.question}</div>
-        <div style="font-size:0.84rem; color:#cbd5e1;">1) ${q.opt1} | 2) ${q.opt2}<br>3) ${q.opt3} | 4) ${q.opt4}</div>
-        <div style="margin:5px 0; color:var(--ok); font-weight:800;">Answer: ${q.answer}</div>
-        <div class="act-row">
-          <label class="act-pill" id="qv_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="verify" onchange="setRowAction('q', ${q.rowIndex}, 'verify')" /> ✅ Verify</label>
-          <label class="act-pill" id="qd_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="delete" onchange="setRowAction('q', ${q.rowIndex}, 'delete')" /> 🗑️ Delete</label>
-        </div>`;
-      box.appendChild(div);
-    });
-  });
+function saveUvSettings() { Object.assign(UV_CONFIG, { intervalHours: Math.max(1,Number(uvCfgInterval.value||12)), slots: uvCfgSlots.value.trim()||'07:30, 13:00, 18:30', folderId: uvCfgFolderId.value.trim()||UV_CONFIG.folderId, ytChannelId: uvCfgYtChannel.value.trim()||UV_CONFIG.ytChannelId, workerSessionUrl: uvCfgWorkerUrl.value.trim(), headline: uvCfgHeadline.value.trim()||UV_CONFIG.headline, tagline: uvCfgTagline.value.trim()||UV_CONFIG.tagline, hashtags: uvCfgHashtags.value.trim()||UV_CONFIG.hashtags }); try { localStorage.setItem('sts_uv_config_v1', JSON.stringify(UV_CONFIG)); } catch (e) {} updateUvCaptionPreview(); alert('Settings saved!'); }
+function toggleUvAcademicFields() { uvAcademicRow.classList.toggle('hidden', uvContentType.value !== 'academic'); updateUvCaptionPreview(); }
+function buildUvMetadata() {
+  const contentType = uvContentType.value, videoType = uvVideoType.value, school = uvSchool.value, student = uvStudent.value.trim() || 'Student', cls = uvClass.value.trim(), sub = uvSubject.value.trim(), topic = uvTopic.value.trim() || 'Learning Showcase';
+  const platforms = ['YT','FB_PAGE','IG'].filter((_, i) => [uvPlatYT.checked, uvPlatFB.checked, uvPlatIG.checked][i]);
+  const title = contentType === 'academic' ? `${cls?'Class '+cls+' ':''}${sub?sub+' ':''}- ${topic} | ${student}` : `${topic} | ${school}`;
+  const desc = [UV_CONFIG.headline, contentType==='academic'?`Student: ${student} | Class: ${cls||'-'} | Subject: ${sub||'-'} | Topic: ${topic}`:`School: ${school} | Reel: ${topic}`, `Format: ${videoType} | Slots: ${UV_CONFIG.slots}`, UV_CONFIG.tagline, UV_CONFIG.hashtags].join('\n');
+  return { contentType, videoType, school, student, cls, sub, topic, platforms, title, desc };
 }
-
-function setRowAction(type, rowIndex, action) {
-  if (type === 'q') {
-    qActionMap[rowIndex] = action;
-    document.getElementById('qv_' + rowIndex).classList.toggle('verify-on', action === 'verify');
-    document.getElementById('qd_' + rowIndex).classList.toggle('delete-on', action === 'delete');
-  } else {
-    gActionMap[rowIndex] = action;
-    document.getElementById('gv_' + rowIndex).classList.toggle('verify-on', action === 'verify');
-    document.getElementById('gd_' + rowIndex).classList.toggle('delete-on', action === 'delete');
-  }
-  updateBulkSummary(type);
-}
-
-function selectAllVerify(type) {
-  const arr = (type === 'q') ? pendingQRows : pendingGiftRows;
-  arr.forEach(item => {
-    const r = document.querySelector(`input[name="${type}a_${item.rowIndex}"][value="verify"]`);
-    if (r) { r.checked = true; setRowAction(type, item.rowIndex, 'verify'); }
-  });
-}
-
-function clearBulkSelection(type) {
-  if (type === 'q') qActionMap = {}; else gActionMap = {};
-  document.querySelectorAll(`input[name^="${type}a_"]`).forEach(el => el.checked = false);
-  document.querySelectorAll(`[id^="${type}v_"], [id^="${type}d_"]`).forEach(el => el.classList.remove('verify-on', 'delete-on'));
-  updateBulkSummary(type);
-}
-
-function saveBulkQuestions() {
-  const actions = Object.keys(qActionMap).map(k => ({ rowIndex: Number(k), action: qActionMap[k] }));
-  if (!actions.length) return alert('Verify କିମ୍ବା Delete ପାଇଁ ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
-  callBackend('bulkUpdateQuestions', { actions }, res => {
-    alert(`Saved! Verified: ${res.verified}, Deleted: ${res.deleted}`);
-    loadPendingQs();
-  });
-}
-
-function saveNewGift() {
-  const item = document.getElementById('agItem').value.trim();
-  const donor = document.getElementById('agDonor').value.trim();
-  if (!item) return alert('Gift item ଲେଖନ୍ତୁ।');
-  callBackend('addGift', { item, donor }, r => {
-    alert('Gift added Sl no: ' + r.slNo);
-    document.getElementById('agItem').value = ''; document.getElementById('agDonor').value = '';
-  });
-}
-
-function loadPendingGifts() {
-  gActionMap = {};
-  const box = document.getElementById('pendingGiftList');
-  box.innerHTML = '<div class="card">Loading...</div>';
-  callBackend('getPendingGifts', {}, list => {
-    pendingGiftRows = list || [];
-    updateBulkSummary('g');
-    box.innerHTML = pendingGiftRows.length ? '' : '<div class="card">କୌଣସି Pending Gift ନାହିଁ।</div>';
-    pendingGiftRows.forEach(g => {
-      const div = document.createElement('div');
-      div.className = 'item-card';
-      div.innerHTML = `<b>🎁 ${g.item}</b><div style="font-size:0.84rem; color:#cbd5e1;">Donated by: ${g.donor}</div>
-        <div class="act-row">
-          <label class="act-pill" id="gv_${g.rowIndex}"><input type="radio" name="ga_${g.rowIndex}" value="verify" onchange="setRowAction('g', ${g.rowIndex}, 'verify')" /> ✅ Verify</label>
-          <label class="act-pill" id="gd_${g.rowIndex}"><input type="radio" name="ga_${g.rowIndex}" value="delete" onchange="setRowAction('g', ${g.rowIndex}, 'delete')" /> 🗑️ Delete</label>
-        </div>`;
-      box.appendChild(div);
-    });
-  });
-}
-
-function saveBulkGifts() {
-  const actions = Object.keys(gActionMap).map(k => ({ rowIndex: Number(k), action: gActionMap[k] }));
-  if (!actions.length) return alert('Verify କିମ୍ବା Delete ପାଇଁ Gift select କରନ୍ତୁ।');
-  callBackend('bulkUpdateGifts', { actions }, res => {
-    alert(`Saved! Verified: ${res.verified}, Deleted: ${res.deleted}`);
-    loadPendingGifts();
-  });
-}
-
-/* ---- LEARN TAB: SEARCH + TAP EDIT / DELETE WITH OFFICE PASSWORD ---- */
-function loadLearnQs() {
-  const s = document.getElementById('lnSchool').value;
-  const c = document.getElementById('lnClass').value;
-  const sub = document.getElementById('lnSubject').value;
-  const top = document.getElementById('lnTopic').value;
-  openLearnActionIdx = -1;
-  callBackend('getVerifiedQuestions', { school: s, className: c, subject: sub, topic: top }, list => {
-    learnCache = (list || []).map(item => ({
-      ...item,
-      options: {
-        A: (item.options && item.options.A) || item.opt1 || '',
-        B: (item.options && item.options.B) || item.opt2 || '',
-        C: (item.options && item.options.C) || item.opt3 || '',
-        D: (item.options && item.options.D) || item.opt4 || ''
-      }
-    }));
-    renderLearnList();
-  });
-}
-
-function clearLearnSearch() {
-  document.getElementById('lnSearchInput').value = '';
-  renderLearnList();
-}
-
-function toggleLearnActions(idx) {
-  openLearnActionIdx = (openLearnActionIdx === idx) ? -1 : idx;
-  renderLearnList();
-}
-
-function renderLearnList() {
-  const query = String(document.getElementById('lnSearchInput').value || '').trim().toLowerCase();
-  const box = document.getElementById('learnList');
-  const filtered = learnCache.map((q, idx) => ({ q, idx })).filter(({ q }) => {
-    if (!query) return true;
-    const o = q.options || {};
-    const hay = `${q.question || ''} ${q.subject || ''} ${q.topic || ''} ${q.answerText || ''} ${o.A || ''} ${o.B || ''} ${o.C || ''} ${o.D || ''}`.toLowerCase();
-    return hay.includes(query);
-  });
-
-  document.getElementById('lnSearchCount').textContent = `Showing ${filtered.length} of ${learnCache.length} questions`;
-  box.innerHTML = filtered.length ? '' : '<div class="card">କୌଣସି Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>';
-
-  filtered.forEach(({ q, idx }) => {
-    const o = q.options || {};
-    const isOpen = openLearnActionIdx === idx;
-    const div = document.createElement('div');
-    div.className = 'item-card q-chk-row';
-    div.innerHTML = `
-      <input type="checkbox" class="lnChk" data-idx="${idx}" checked />
-      <div class="q-tap-body" onclick="toggleLearnActions(${idx})">
-        <div class="meta-badge">${q.subject || ''} • ${q.topic || ''}</div>
-        <div style="font-weight:800;">${idx + 1}. ${q.question}</div>
-        <div style="font-size:0.82rem; color:#cbd5e1; margin-top:3px;">A) ${o.A || ''} | B) ${o.B || ''} | C) ${o.C || ''} | D) ${o.D || ''}</div>
-        <div style="color:var(--ok); font-weight:800; margin-top:4px;">ଉତ୍ତର: ${q.answerText || q.correct || ''}</div>
-        <div class="q-actions-drawer ${isOpen ? 'open' : ''}" onclick="event.stopPropagation()">
-          <button type="button" class="btn btn-sm btn-gold" onclick="openEditQuestionModal(${idx})">✏️ Edit</button>
-          <button type="button" class="btn btn-sm btn-bad" onclick="deleteLearnQuestion(${idx})">🗑️ Delete</button>
-        </div>
-      </div>`;
-    box.appendChild(div);
-  });
-}
-
-function openEditQuestionModal(idx) {
-  const q = learnCache[idx];
-  if (!q) return;
-  editingLearnIdx = idx;
-  const o = q.options || {};
-  document.getElementById('edSubject').value = q.subject || '';
-  document.getElementById('edTopic').value = q.topic || '';
-  document.getElementById('edQuestion').value = q.question || '';
-  document.getElementById('edOptA').value = o.A || '';
-  document.getElementById('edOptB').value = o.B || '';
-  document.getElementById('edOptC').value = o.C || '';
-  document.getElementById('edOptD').value = o.D || '';
-  document.getElementById('edCorrect').value = q.correct || 'A';
-  document.getElementById('editQModal').classList.add('show');
-}
-
-function closeEditQModal() {
-  editingLearnIdx = -1;
-  document.getElementById('editQModal').classList.remove('show');
-}
-
-function confirmEditQuestionWithPassword() {
-  const idx = editingLearnIdx;
-  const q = learnCache[idx];
-  if (!q) return;
-  const updated = {
-    rowIndex: q.rowIndex,
-    slNo: q.slNo,
-    school: q.school || document.getElementById('lnSchool').value,
-    className: q.className || document.getElementById('lnClass').value,
-    subject: document.getElementById('edSubject').value.trim(),
-    topic: document.getElementById('edTopic').value.trim(),
-    question: document.getElementById('edQuestion').value.trim(),
-    optA: document.getElementById('edOptA').value.trim(),
-    optB: document.getElementById('edOptB').value.trim(),
-    optC: document.getElementById('edOptC').value.trim(),
-    optD: document.getElementById('edOptD').value.trim(),
-    correct: document.getElementById('edCorrect').value
-  };
-  if (!updated.question || !updated.optA) return alert('Question ଓ Option A ଲେଖନ୍ତୁ।');
-
-  verifyOfficePassword(() => {
-    const btn = document.getElementById('edSaveOkBtn');
-    if (btn) btn.disabled = true;
-    callBackend('updateQuestion', updated, () => {
-      if (btn) btn.disabled = false;
-      learnCache[idx] = {
-        ...q,
-        subject: updated.subject,
-        topic: updated.topic,
-        question: updated.question,
-        options: { A: updated.optA, B: updated.optB, C: updated.optC, D: updated.optD },
-        correct: updated.correct,
-        answerText: updated.options ? updated.options[updated.correct] : ({ A: updated.optA, B: updated.optB, C: updated.optC, D: updated.optD }[updated.correct] || '')
-      };
-      closeEditQModal();
-      renderLearnList();
-      alert('Question updated!');
-    }, err => {
-      if (btn) btn.disabled = false;
-      alert('Update failed: ' + err);
-    });
-  });
-}
-
-function deleteLearnQuestion(idx) {
-  const q = learnCache[idx];
-  if (!q) return;
-  if (!confirm('ଏହି Question ଟିକୁ Delete କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?')) return;
-  verifyOfficePassword(() => {
-    callBackend('deleteQuestion', { rowIndex: q.rowIndex, slNo: q.slNo }, () => {
-      learnCache.splice(idx, 1);
-      openLearnActionIdx = -1;
-      renderLearnList();
-      alert('Question deleted!');
-    }, err => {
-      alert('Delete failed: ' + err);
-    });
-  });
-}
-
-function triggerPrintHtml(html, pageCss) {
-  const area = document.getElementById('printArea');
-  area.innerHTML = `<style>${pageCss}</style>${html}`;
-
-  const win = window.open('', '_blank', 'width=960,height=700');
-  if (win && win.document) {
-    win.document.open();
-    win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Print Sheet</title><style>
-      * { box-sizing: border-box; font-family: 'Segoe UI', Nirmala UI, Noto Sans Oriya, sans-serif; color: #000; }
-      body { margin: 0; padding: 6mm; background: #fff; }
-      ${pageCss}
-      .two-up-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; width: 100%; }
-      .a5-sheet { border: 1.5px solid #000; padding: 6px 8px; min-height: 194mm; display: flex; flex-direction: column; justify-content: space-between; break-inside: avoid; page-break-inside: avoid; }
-      .a5-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 6px; }
-      .a5-school { font-size: 14px; font-weight: 900; text-transform: uppercase; line-height: 1.2; }
-      .a5-exam { font-size: 11.5px; font-weight: 800; line-height: 1.2; }
-      .a5-meta { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; margin-top: 3px; }
-      .a5-body { flex: 1; display: flex; flex-direction: column; gap: 3px; }
-      .a5-q { font-size: 10.2px; line-height: 1.32; margin-bottom: 2px; break-inside: avoid; }
-      .a5-opts { font-size: 9.4px; line-height: 1.22; padding-left: 10px; }
-      .learn-a4-sheet { border: 1.5px solid #000; padding: 8px 10px; background: #fff; }
-      .learn-a4-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 8px; }
-      .learn-a4-title { font-size: 16px; font-weight: 900; }
-      .qa-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-      .qa-table tr { break-inside: avoid; page-break-inside: avoid; }
-      .qa-table th, .qa-table td { border: 1px solid #333; padding: 5px 7px; text-align: left; }
-    </style></head><body>${html}<script>window.onload=function(){setTimeout(function(){window.print();},180);};<\/script></body></html>`);
-    win.document.close();
-    return;
-  }
-
-  requestAnimationFrame(() => setTimeout(() => window.print(), 140));
-}
-
-function printLearnA4() {
-  const sel = [...document.querySelectorAll('.lnChk:checked')].map(e => learnCache[+e.dataset.idx]).filter(Boolean);
-  if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
-  const sch = document.getElementById('lnSchool').selectedOptions[0].text;
-  const cls = document.getElementById('lnClass').value;
-  const rows = sel.map((q, i) =>
-    `<tr><td style="width:36px;">${i + 1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.answerText || (q.options && q.options[q.correct]) || ''}</td></tr>`
-  ).join('');
-  triggerPrintHtml(`
-    <div class="learn-a4-sheet">
-      <div class="learn-a4-head">
-        <div class="learn-a4-title">${sch}</div>
-        <div style="font-size:12px; font-weight:700; margin-top:3px;">Class: ${cls} | Total Q&A: ${sel.length}</div>
-      </div>
-      <table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table>
-    </div>`, '@page { size: A4 portrait; margin: 6mm; }');
-}
-
-function loadCreateQs() {
-  const s = document.getElementById('cqPickSchool').value;
-  const c = document.getElementById('cqClass').value;
-  const sub = document.getElementById('cqSubject').value;
-  const top = document.getElementById('cqTopic').value;
-  callBackend('getVerifiedQuestions', { school: s, className: c, subject: sub, topic: top }, list => {
-    createCache = list || [];
-    const box = document.getElementById('createQList');
-    box.innerHTML = createCache.length ? '' : '<div class="card">Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>';
-    createCache.forEach((q, i) => {
-      const div = document.createElement('div');
-      div.className = 'item-card q-chk-row';
-      div.innerHTML = `<input type="checkbox" class="cqChk" data-idx="${i}" checked />
-        <div><div style="font-weight:800;">${i+1}. ${q.question}</div>
-        <div style="font-size:0.82rem; color:#cbd5e1;">A) ${q.options.A} | B) ${q.options.B} | C) ${q.options.C} | D) ${q.options.D}</div></div>`;
-      box.appendChild(div);
-    });
-  });
-}
-
-function printTwoUpA4() {
-  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]).filter(Boolean);
-  if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
-  const printSchool = document.getElementById('cqPrintSchool').value;
-  const cls = document.getElementById('cqClass').value;
-  const sub = document.getElementById('cqSubject').value;
-  const examTitle = document.getElementById('cqExamTitle').value.trim() || 'Third Monthly Exam';
-  const withOpt = (document.querySelector('input[name="cqOptMode"]:checked').value === 'with');
-  const qFont = sel.length <= 25 ? '10.4px' : '8.8px';
-  const qGap = sel.length <= 25 ? '2px' : '1px';
-
-  const headHtml = `<div class="a5-head">
-    <div class="a5-school">${printSchool}</div>
-    <div class="a5-exam">${examTitle}</div>
-    <div class="a5-meta"><span>Class: ${cls}</span><span>Sub: ${sub}</span><span>Full Mark: ${sel.length}</span></div>
-  </div>`;
-  const bodyHtml = `<div class="a5-body">` + sel.map((q, i) =>
-    `<div class="a5-q" style="font-size:${qFont}; margin-bottom:${qGap};"><b>${i+1}. ${q.question}</b>${withOpt
-      ? `<div class="a5-opts">A) ${q.options.A} &nbsp; B) ${q.options.B} &nbsp; C) ${q.options.C} &nbsp; D) ${q.options.D}</div>`
-      : ''}</div>`
-  ).join('') + `</div>`;
-  const half = `<div class="a5-sheet">${headHtml}${bodyHtml}</div>`;
-  triggerPrintHtml(`<div class="two-up-grid">${half}${half}</div>`, '@page { size: A4 landscape; margin: 3mm; }');
-}
-
-function printAnswerSheetA4() {
-  const sel = [...document.querySelectorAll('.cqChk:checked')].map(e => createCache[+e.dataset.idx]).filter(Boolean);
-  if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
-  const printSchool = document.getElementById('cqPrintSchool').value;
-  const cls = document.getElementById('cqClass').value;
-  const sub = document.getElementById('cqSubject').value;
-  const examTitle = document.getElementById('cqExamTitle').value.trim() || 'Third Monthly Exam';
-  const rows = sel.map((q, i) =>
-    `<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.correct}) ${q.answerText}</td></tr>`
-  ).join('');
-  triggerPrintHtml(`
-    <div class="learn-a4-sheet">
-      <div class="learn-a4-head">
-        <div class="learn-a4-title">${printSchool}</div>
-        <div style="font-size:12px; font-weight:800; margin-top:2px;">${examTitle} — Answer Sheet</div>
-        <div style="font-size:11px; font-weight:700; margin-top:2px;">Class: ${cls} | Sub: ${sub} | Full Mark: ${sel.length}</div>
-      </div>
-      <table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table>
-    </div>`, '@page { size: A4 portrait; margin: 6mm; }');
-}
-
-function loadWinners() {
-  const box = document.getElementById('winnersList');
-  box.innerHTML = '<div class="card">Loading...</div>';
-  callBackend('getWinners', {}, list => {
-    box.innerHTML = (list && list.length) ? '' : '<div class="card">କୌଣସି Winner record ନାହିଁ।</div>';
-    (list || []).forEach(w => {
-      const div = document.createElement('div');
-      div.className = 'item-card';
-      div.innerHTML = `<b>🏅 ${w.name}</b> (Class ${w.className})<br><span style="color:var(--gold); font-weight:800;">Prize: ${w.prize}</span><br><small style="color:var(--muted);">${w.date} • ${w.details}</small>`;
-      box.appendChild(div);
-    });
-  });
-}
-
-function generatePassword() {
-  const role = document.getElementById('pwdRoleSelect').value;
-  callBackend('generatePassword', { role }, res => {
-    document.getElementById('pwdStatusMsg').textContent = res && res.ok
-      ? `Generated ${role} Password: ${res.password}`
-      : (res && res.error ? res.error : 'Generate failed.');
-  });
-}
-function changePassword() {
-  const role = document.getElementById('pwdRoleSelect').value;
-  const oldPwd = document.getElementById('pwdOldInput').value.trim();
-  const newPwd = document.getElementById('pwdNewInput').value.trim();
-  if (!oldPwd || !newPwd) return alert('Old Password ଓ New Password ଉଭୟ ଲେଖନ୍ତୁ।');
-  callBackend('changePassword', { role, oldPwd, newPwd }, res => {
-    document.getElementById('pwdStatusMsg').textContent = res && res.ok
-      ? `${role} Password successfully changed!`
-      : (res && res.error ? res.error : 'Change failed.');
-  });
-}
-
-function connectBoardRoom() {
-  boardRoom = document.getElementById('boardRoomInput').value.trim() || 'SSVM-1';
-  document.getElementById('boardSyncBadge').innerHTML = `<span class="sum-pill">Status: Connected (${boardRoom})</span>`;
-  clearInterval(boardPollTimer);
-  pollBoardState();
-  boardPollTimer = setInterval(pollBoardState, 1500);
-}
-function disconnectBoardRoom() {
-  clearInterval(boardPollTimer);
-  boardPollTimer = null;
-  document.getElementById('boardSyncBadge').innerHTML = '<span class="sum-pill">Status: Disconnected</span>';
-}
-function pollBoardState() {
-  callBackend('getBoardState', { room: boardRoom }, res => {
-    const s = (res && res.state) ? res.state : {};
-    const p1Turn = s.activePlayer !== 2;
-    document.getElementById('rmP1Card').classList.toggle('turn-on', p1Turn);
-    document.getElementById('rmP2Card').classList.toggle('turn-on', !p1Turn);
-    document.getElementById('rmP1Card').firstChild.textContent = `${p1Turn ? '→ ' : ''}Player 1: `;
-    document.getElementById('rmP2Card').firstChild.textContent = `${!p1Turn ? '→ ' : ''}Player 2: `;
-    if (s.p1Name) document.getElementById('rmP1Name').textContent = s.p1Name;
-    if (s.p2Name) document.getElementById('rmP2Name').textContent = s.p2Name;
-    document.getElementById('rmP1Score').textContent = s.p1Score || 0;
-    document.getElementById('rmP2Score').textContent = s.p2Score || 0;
-    document.getElementById('rmWheelText').textContent = `Selected Student: ${s.selectedStudent || '—'}`;
-    document.getElementById('rmQText').textContent = s.questionText || 'Smartboard Question Sync Preview';
-    document.getElementById('rmTimerText').textContent = `Timer: ${s.timerEnabled === false ? 'OFF' : (s.timerSec || 25) + 's'}`;
-    const qBox = document.getElementById('rmQuestionBox');
-    qBox.classList.remove('flash-right', 'flash-wrong');
-    if (s.lastResult === 'right') qBox.classList.add('flash-right');
-    if (s.lastResult === 'wrong') qBox.classList.add('flash-wrong');
-  }, () => {});
-}
-function sendBoardCmd(cmd) {
-  callBackend('setBoardCommand', { room: boardRoom, cmd }, () => {
-    setTimeout(pollBoardState, 250);
-  });
-}
-
-function startCamera() {
-  stopCamera();
-  const statusEl = document.getElementById('arCamStatus');
-  const videoEl = document.getElementById('arVideo');
-  const photoEl = document.getElementById('arPhotoPreview');
-  const snapBtn = document.getElementById('arSnapBtn');
-  videoEl.classList.toggle('mirror', useFrontCam);
-  photoEl.style.display = 'none';
-  videoEl.style.display = 'block';
-  statusEl.style.display = 'flex';
-  statusEl.innerHTML = '📷 Starting live video...';
-  snapBtn.style.outline = '';
-
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    statusEl.innerHTML = '⚠️ Camera API unavailable.<br>"Snap Photo" ବ୍ୟବହାର କରନ୍ତୁ।';
-    snapBtn.style.outline = '3px solid #fef08a';
-    return;
-  }
-
-  const constraintsList = [
-    { video: { facingMode: { ideal: useFrontCam ? 'user' : 'environment' }, width: { ideal: 640 }, height: { ideal: 640 } }, audio: false },
-    { video: { facingMode: useFrontCam ? 'user' : 'environment' }, audio: false },
-    { video: true, audio: false }
-  ];
-
-  const tryConstraint = (idx) => {
-    if (idx >= constraintsList.length) {
-      statusEl.innerHTML = '⚠️ Camera permission denied or unavailable.';
-      snapBtn.style.outline = '3px solid #fef08a';
-      return;
-    }
-    navigator.mediaDevices.getUserMedia(constraintsList[idx]).then(stream => {
-      camStream = stream;
-      videoEl.srcObject = stream;
-      videoEl.setAttribute('playsinline', '');
-      videoEl.muted = true;
-      videoEl.play().then(() => { statusEl.style.display = 'none'; }).catch(() => { statusEl.style.display = 'none'; });
-    }).catch(() => tryConstraint(idx + 1));
-  };
-  tryConstraint(0);
-}
-
-function openNativeCamera() {
-  const inp = document.getElementById('arNativeCamInput');
-  inp.setAttribute('capture', useFrontCam ? 'user' : 'environment');
-  inp.click();
-}
-function handleNativePhoto(input) {
-  if (!input.files || !input.files[0]) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    stopCamera();
-    document.getElementById('arVideo').style.display = 'none';
-    document.getElementById('arCamStatus').style.display = 'none';
-    const photoEl = document.getElementById('arPhotoPreview');
-    photoEl.src = e.target.result;
-    photoEl.style.display = 'block';
-  };
-  reader.readAsDataURL(input.files[0]);
-}
-function stopCamera() { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
-function flipCamera() { useFrontCam = !useFrontCam; startCamera(); }
-
-function setQuizMode(m) {
-  quizMode = m;
-  document.getElementById('qzSingleFields').style.display = m === 'single' ? 'block' : 'none';
-  document.getElementById('qzDualFields').style.display = m === 'dual' ? 'block' : 'none';
-}
-function setQuizMarks(n, el) {
-  document.getElementById('qzMarks').value = n;
-  document.querySelectorAll('.mark-chip').forEach(c => c.classList.remove('active'));
-  if (el) el.classList.add('active');
-}
-
-function clearArenaFeedbackStates() {
-  const ov = document.getElementById('arenaOverlay');
-  ov.classList.remove('state-right', 'state-wrong', 'state-timeout');
-}
-
-function enterArenaSetupMode(schoolName, modeTag, playerText, showCam) {
-  stopStopwatch();
-  ar.elapsedSec = 0;
-  document.getElementById('arStopwatchTxt').textContent = '⏱️ 00:00';
-  clearArenaFeedbackStates();
-  document.getElementById('arenaOverlay').classList.add('show');
-  document.getElementById('arPlayerInfo').textContent = playerText;
-  document.getElementById('arCamWrap').style.display = showCam ? 'flex' : 'none';
-  document.getElementById('arCamRing').classList.remove('playing');
-  document.getElementById('arCamControls').style.display = 'flex';
-  document.getElementById('arenaPlayArea').classList.remove('show');
-  document.getElementById('arenaResultCard').classList.remove('show');
-
-  document.getElementById('arStartGameBtn').style.display = 'inline-block';
-  document.getElementById('arLockBtn').style.display = 'none';
-  document.getElementById('arNextBtn').style.display = 'none';
-  document.getElementById('arSubmitDeBtn').style.display = 'none';
-  document.getElementById('arResetDeBtn').style.display = 'none';
-
-  if (showCam) startCamera(); else stopCamera();
-}
-
-function pickNonRepeatingQuestions(pool, count, orderMode) {
-  const fresh = pool.filter(q => !usedQuestionIds.has(String(q.slNo || q.question)));
-  let working = fresh;
-  if (!working.length) {
-    if (confirm('ସବୁ questions ସରିଗଲା! Repeat କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?')) {
-      usedQuestionIds.clear();
-      working = pool.slice();
-    } else {
-      return [];
-    }
-  }
-  if (orderMode === 'random') {
-    for (let i = working.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [working[i], working[j]] = [working[j], working[i]];
-    }
-  }
-  const picked = working.slice(0, count);
-  picked.forEach(q => usedQuestionIds.add(String(q.slNo || q.question)));
-  return picked;
-}
-
-function openQuizSetup() {
-  const s = document.getElementById('qzSchool').value;
-  const sourceSchool = s === 'Star Tutorial' ? document.getElementById('qzStarSource').value : s;
-  const c = document.getElementById('qzClass').value;
-  const sub = document.getElementById('qzSubject').value;
-  const top = document.getElementById('qzTopic').value;
-  const marks = Math.max(1, parseInt(document.getElementById('qzMarks').value || '20', 10));
-  const orderMode = document.getElementById('qzOrderMode').value || 'random';
-  const timerEnabled = document.getElementById('qzTimerEnabled').checked;
-  const timerSec = Math.max(5, parseInt(document.getElementById('qzTimerSec').value || String(DEFAULT_TIMER_SEC), 10));
-  const schEnglish = s === 'SSVM' ? 'Saraswati Sishu Vidya Mandir' : (s === 'Xavier' ? "St. Xavier's International Play School" : 'Star Tutorial');
-  applySchoolBg(s);
-
-  callBackend('getVerifiedQuestions', { school: sourceSchool, className: c, subject: sub, topic: top }, list => {
-    if (!list || !list.length) return alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
-    const selectedQs = pickNonRepeatingQuestions(list, marks, orderMode);
-    if (!selectedQs.length) return;
-    const p1 = quizMode === 'single' ? (document.getElementById('qzP1Name').value.trim() || 'Student') : (document.getElementById('qzD1Name').value.trim() || 'Player 1');
-    const p2 = quizMode === 'dual' ? (document.getElementById('qzD2Name').value.trim() || 'Player 2') : '';
-    ar = { type:'quiz', school:s, sourceSchool, className:c, p1, p2, qs:selectedQs, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:timerSec, timerEnabled, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
-    enterArenaSetupMode(schEnglish, quizMode === 'dual' ? 'Duel Quiz Competition' : 'Quiz Competition', p2 ? `${p1} vs ${p2} - Class ${c}` : `${p1} - Class ${c}`, quizMode === 'single');
-  });
-}
-
-function openDailySetup() {
-  const s = document.getElementById('deSchool').value;
-  const c = document.getElementById('deClass').value;
-  const n = document.getElementById('deName').value.trim();
-  if (!n) return alert('ପିଲାର ନାଁ ବାଛନ୍ତୁ କିମ୍ବା ଲେଖନ୍ତୁ।');
-  const localKey = getDailyExamKey(s, c, n);
+function updateUvCaptionPreview() { const m = buildUvMetadata(); uvCaptionPreview.value = `TITLE: ${m.title}\n\n${m.desc}`; }
+async function startResumableDriveUpload() {
+  const file = uvFile.files && uvFile.files[0]; if (!file) return alert('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
+  if (!UV_CONFIG.workerSessionUrl) return alert('ପ୍ରଥମେ Settings ରେ Cloudflare Worker Session URL set କରନ୍ତୁ।');
+  const meta = buildUvMetadata(); if (!meta.platforms.length) return alert('ଅତି କମ୍‌ରେ ଗୋଟେ platform select କରନ୍ତୁ।');
+  uvProgressWrap.classList.remove('hidden'); uvUploadBtn.disabled = true;
   try {
-    const saved = localStorage.getItem(localKey);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      return alert(`ଆପଣ ଆଜି (${parsed.date}) Daily Exam ଦେଇସାରିଛନ୍ତି! Score: ${parsed.score}/${parsed.total}`);
+    const sessRes = await fetch(UV_CONFIG.workerSessionUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ folderId: UV_CONFIG.folderId, fileName: file.name, mimeType: file.type || 'video/mp4', size: file.size }) });
+    const sessJson = await sessRes.json(); if (!sessJson.uploadUrl) throw new Error(sessJson.error || 'Upload session failed');
+    const chunkSize = 5 * 1024 * 1024; let offset = 0, driveFile = null;
+    while (offset < file.size) {
+      const end = Math.min(offset + chunkSize, file.size);
+      const putRes = await fetch(sessJson.uploadUrl, { method: 'PUT', headers: { 'Content-Range': `bytes ${offset}-${end-1}/${file.size}` }, body: file.slice(offset, end) });
+      if (putRes.status === 200 || putRes.status === 201) { driveFile = await putRes.json(); offset = file.size; }
+      else if (putRes.status === 308) offset = end; else throw new Error('Chunk upload failed: ' + putRes.status);
+      uvProgressTxt.textContent = `Upload: ${Math.round((offset/file.size)*100)}%`;
     }
-  } catch (e) {}
-
-  applySchoolBg(s);
-  callBackend('startDailyExam', { school: s, className: c, studentName: n }, res => {
-    if (res.alreadySubmitted) return alert(`ଆପଣ ଆଜି Daily Exam Submit କରିସାରିଛନ୍ତି! (Score: ${res.score}/${res.total})`);
-    if (!res.questions || !res.questions.length) return alert('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।');
-    ar = { type:'daily', school:s, sourceSchool:s, className:c, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
-    const schoolName = s === 'SSVM'
-      ? 'ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨'
-      : "St. Xavier's International Play School, Dumduma Phase 2";
-    enterArenaSetupMode(schoolName, 'Daily Exam', `${n} - Class ${c}`, true);
+    const fileId = (driveFile && driveFile.id) || sessJson.fileId || '';
+    callBackend('registerVideoQueue', { contentType: meta.contentType, videoType: meta.videoType, school: meta.school, studentName: meta.student, className: meta.cls, subject: meta.sub, topic: meta.topic, platforms: meta.platforms.join(','), title: meta.title, description: meta.desc, driveFileId: fileId, driveLink: fileId ? `https://drive.google.com/file/d/${fileId}/view` : '', uploadMode: uvUploadMode.value, deleteMode: uvDeleteMode.value, intervalHours: UV_CONFIG.intervalHours, timeSlots: UV_CONFIG.slots }, r => { uvUploadBtn.disabled = false; alert(`Queued! SlNo: ${r.slNo || 'Next'}`); uvFile.value = ''; }, err => { uvUploadBtn.disabled = false; alert('Queue save failed: ' + err); });
+  } catch (err) { uvUploadBtn.disabled = false; alert('Upload failed: ' + (err && err.message || err)); }
+}
+function loadVideoQueue() {
+  uvQueueList.innerHTML = '<div class="card">Loading queue...</div>';
+  callBackend('getVideoQueue', {}, rows => {
+    uvQueueCache = rows || [];
+    uvQueueList.innerHTML = uvQueueCache.length ? '' : '<div class="card">Queue ରେ କୌଣସି video ନାହିଁ।</div>';
+    uvQueueCache.forEach((v, idx) => {
+      const div = document.createElement('div'); div.className = 'item-card';
+      div.innerHTML = `<div class="meta-badge">#${v.slNo} • ${v.videoType} • ${v.verifyStatus} • ${v.uploadMode}/${v.deleteMode}</div><div style="font-weight:800;">${v.title}</div><div style="font-size:0.82rem; color:#cbd5e1; margin-top:4px;">Preview: ${v.driveLink?`<a href="${v.driveLink}" target="_blank" style="color:var(--gold);">Open Drive Video</a>`:'—'}</div><div style="font-size:0.8rem; color:#93c5fd; margin-top:4px;">YT: ${v.ytLink||'—'} | FB: ${v.fbLink||'—'} | IG: ${v.igLink||'—'}</div><div class="act-row"><button type="button" class="btn btn-sm btn-ok" onclick="approveVideoRow(${idx})">✅ Verify</button><button type="button" class="btn btn-sm btn-gold" onclick="postVideoNow(${idx})">📤 Post Now</button><button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button></div>`;
+      uvQueueList.appendChild(div);
+    });
   });
 }
+function approveVideoRow(idx) { const v = uvQueueCache[idx]; if (v) callBackend('updateVideoQueueStatus', { rowIndex: v.rowIndex, verifyStatus: 'Approved' }, loadVideoQueue); }
+function postVideoNow(idx) { const v = uvQueueCache[idx]; if (!v || String(v.verifyStatus).toLowerCase() !== 'approved') return alert('ପ୍ରଥମେ Verify / Approve କରନ୍ତୁ।'); callBackend('dispatchVideoPost', { rowIndex: v.rowIndex }, loadVideoQueue); }
+function deleteVideoRow(idx) { const v = uvQueueCache[idx]; if (v && confirm('Drive file କୁ Trash କୁ move କରିବେ କି?')) callBackend('deleteVideoQueueRow', { rowIndex: v.rowIndex, driveFileId: v.driveFileId }, loadVideoQueue); }
 
-function beginGameQuestions() {
-  document.getElementById('arCamControls').style.display = 'none';
-  document.getElementById('arCamRing').classList.add('playing');
-  document.getElementById('arStartGameBtn').style.display = 'none';
-  document.getElementById('arenaResultCard').classList.remove('show');
-  document.getElementById('arenaPlayArea').classList.add('show');
-  ar.elapsedSec = 0;
-  startStopwatch();
-  playBgm('timer');
-  renderArenaQ();
-}
-
-function renderArenaQ() {
-  clearArenaFeedbackStates();
-  const q = ar.qs[ar.idx];
-  ar.sel = null; ar.locked = false;
-  document.getElementById('arExamDateTag').textContent = ar.type === 'daily' ? `📅 ${ar.examDate}` : '';
-  document.getElementById('arPlayerInfo').textContent = ar.p2
-    ? `${ar.p1} (${ar.score1}) vs ${ar.p2} (${ar.score2}) • Turn: ${ar.turn===1?ar.p1:ar.p2}`
-    : `${ar.p1} - Class ${ar.className}`;
-  document.getElementById('arProgress').textContent = `Q ${ar.idx+1}/${ar.qs.length}`;
-  document.getElementById('arScore').textContent = ar.p2 ? `${ar.score1} - ${ar.score2}` : `Score: ${ar.score1}`;
-  const qEl = document.getElementById('arQText');
-  qEl.textContent = q.question;
-  qEl.title = q.question;
-  qEl.classList.toggle('compact-q', String(q.question || '').length > 68);
-
-  ['A','B','C','D'].forEach(k => {
-    const b = document.getElementById('ao' + k);
-    const txt = q.options[k] || '';
-    b.className = 'a-opt' + (txt.length > 26 ? ' compact-opt' : '');
-    document.getElementById('ao' + k + 'Txt').textContent = txt;
-  });
-
-  document.getElementById('arLockBtn').style.display = 'inline-block';
-  document.getElementById('arNextBtn').style.display = 'none';
-  document.getElementById('arSubmitDeBtn').style.display = 'none';
-  document.getElementById('arResetDeBtn').style.display = 'none';
-  speakQuestionObj(q);
-  startArenaTimer();
-}
-
-function pickArenaOpt(k) {
-  if (ar.locked) return;
-  ar.sel = k;
-  ['A','B','C','D'].forEach(x => document.getElementById('ao' + x).classList.toggle('selected', x === k));
-}
-
-function startArenaTimer() {
-  clearInterval(ar.iv);
-  const el = document.getElementById('arTimer');
-  const cdEl = document.getElementById('arCountdownTxt');
-  if (!ar.timerEnabled) { el.className = 'pill-timer'; cdEl.textContent = '⏱ OFF'; return; }
-  let left = ar.timer || DEFAULT_TIMER_SEC;
-  el.className = 'pill-timer'; cdEl.textContent = `⏱ ${left}s`;
-  ar.iv = setInterval(() => {
-    left--; cdEl.textContent = `⏱ ${left}s`;
-    if (left <= 7 && left > 3) el.className = 'pill-timer warn';
-    if (left <= 3) el.className = 'pill-timer crit';
-    if (left <= 0) { clearInterval(ar.iv); lockArenaAnswer(true); }
-  }, 1000);
-}
-
-function lockArenaAnswer(isTimeout) {
-  if (ar.locked) return;
-  ar.locked = true; clearInterval(ar.iv);
-  stopSpeechNow();
-  const q = ar.qs[ar.idx];
-  const ok = !!(ar.sel && ar.sel === q.correct);
-  ['A','B','C','D'].forEach(k => {
-    const b = document.getElementById('ao' + k);
-    if (k === q.correct) b.classList.add('correct');
-    else if (k === ar.sel && !ok) b.classList.add('wrong');
-  });
-
-  const ov = document.getElementById('arenaOverlay');
-  clearArenaFeedbackStates();
-  if (ok) {
-    if (ar.turn === 1) ar.score1++; else ar.score2++;
-    ov.classList.add('state-right');
-    playSfx('right');
-  } else {
-    ov.classList.add(isTimeout ? 'state-timeout' : 'state-wrong');
-    playSfx('wrong');
-  }
-
-  document.getElementById('arScore').textContent = ar.p2 ? `${ar.score1} - ${ar.score2}` : `Score: ${ar.score1}`;
-  document.getElementById('arLockBtn').style.display = 'none';
-  document.getElementById('arNextBtn').style.display = 'inline-block';
-}
-
-function showResultSummaryCard() {
-  stopStopwatch();
-  const totalTimeStr = formatStopwatch(ar.elapsedSec);
-  document.getElementById('arenaPlayArea').classList.remove('show');
-  document.getElementById('arNextBtn').style.display = 'none';
-  const card = document.getElementById('arenaResultCard');
-  card.classList.add('show');
-  const total = ar.qs.length;
-  const useOdia = (ar.school === 'SSVM');
-  document.getElementById('resDateTag').textContent = ar.type === 'daily' ? `📅 ${ar.examDate}` : '';
-  document.getElementById('resTime').textContent = `⏱️ Total Time: ${totalTimeStr}`;
-
-  if (ar.p2) {
-    const p1Pct = Math.round((ar.score1 / total) * 100);
-    const p2Pct = Math.round((ar.score2 / total) * 100);
-    const rem1 = getPercentageRemark(p1Pct, ar.p1, useOdia);
-    const rem2 = getPercentageRemark(p2Pct, ar.p2, useOdia);
-    document.getElementById('resName').textContent = `${ar.p1} vs ${ar.p2}`;
-    document.getElementById('resScore').textContent = `${ar.score1} - ${ar.score2} / ${total}`;
-    document.getElementById('resPct').textContent = `${ar.p1}: ${p1Pct}% • ${ar.p2}: ${p2Pct}%`;
-    document.getElementById('resLevel').textContent = `${rem1.level} | ${rem2.level}`;
-    document.getElementById('resRemark').textContent = `${rem1.text} ${rem2.text}`;
-    speakLine(`${rem1.text} ${rem2.text}`, useOdia);
-  } else {
-    const pct = Math.round((ar.score1 / total) * 100);
-    const rem = getPercentageRemark(pct, ar.p1, useOdia);
-    document.getElementById('resName').textContent = `${ar.p1} - Class ${ar.className}`;
-    document.getElementById('resScore').textContent = `Total Mark: ${ar.score1} / ${total}`;
-    document.getElementById('resPct').textContent = `${pct}% ଠିକ୍ ଉତ୍ତର (${ar.score1}/${total})`;
-    document.getElementById('resLevel').textContent = `${pct}% — ${rem.level}`;
-    document.getElementById('resRemark').textContent = rem.text;
-    speakLine(useOdia ? `${ar.p1} ଆପଣ ${pct} ପ୍ରତିଶତ ମାର୍କ ରଖିଛନ୍ତି। ${rem.text}` : `${pct} percent. ${rem.text}`, useOdia);
-  }
-
-  if (ar.type === 'daily') {
-    try {
-      localStorage.setItem(getDailyExamKey(ar.school, ar.className, ar.p1), JSON.stringify({
-        date: ar.examDate, score: ar.score1, total, elapsedSec: ar.elapsedSec
-      }));
-    } catch (e) {}
-    document.getElementById('arSubmitDeBtn').style.display = 'inline-block';
-    document.getElementById('arResetDeBtn').style.display = 'inline-block';
-  }
-}
-
-function nextArenaQ() {
-  if (ar.idx >= ar.qs.length - 1) {
-    showResultSummaryCard();
-    return;
-  }
-  ar.idx++;
-  if (ar.p2) ar.turn = ar.turn === 1 ? 2 : 1;
-  playBgm('timer');
-  renderArenaQ();
-}
-
-function resetDailyExam() {
-  stopStopwatch();
-  ar.idx = 0; ar.score1 = 0; ar.score2 = 0; ar.elapsedSec = 0;
-  for (let i = ar.qs.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [ar.qs[i],ar.qs[j]] = [ar.qs[j],ar.qs[i]]; }
-  beginGameQuestions();
-}
-function submitDailyExamToSheet() {
-  callBackend('submitDailyExam', {
-    school: ar.school, className: ar.className, studentName: ar.p1, score: ar.score1, total: ar.qs.length, elapsedSec: ar.elapsedSec
-  }, res => {
-    if (!res.success) return alert(res.message);
-    alert(`Submitted! Score: ${ar.score1}/${ar.qs.length} • Time: ${formatStopwatch(ar.elapsedSec)}`);
-    closeArena();
-  });
-}
-function closeArena() {
-  clearInterval(ar.iv);
-  stopStopwatch();
-  stopCamera();
-  bgAudio.pause();
-  stopSpeechNow();
-  clearArenaFeedbackStates();
-  document.getElementById('arenaOverlay').classList.remove('show');
-}
+function updateBulkSummary(type) { const rows = type==='q'?pendingQRows:pendingGiftRows, map = type==='q'?qActionMap:gActionMap, el = document.getElementById(type==='q'?'qBulkSummary':'gBulkSummary'); let v=0,d=0; Object.values(map).forEach(a=>{if(a==='verify')v++;if(a==='delete')d++;}); el.innerHTML = `<span class="sum-pill">Total: ${rows.length}</span><span class="sum-pill">Verify: ${v}</span><span class="sum-pill">Delete: ${d}</span><span class="sum-pill">Pending: ${Math.max(0,rows.length-v-d)}</span>`; }
+function loadPendingQs() { qActionMap={}; pendingQList.innerHTML='<div class="card">Loading...</div>'; callBackend('getPendingQuestions',{},list=>{ pendingQRows=list||[]; updateBulkSummary('q'); pendingQList.innerHTML=pendingQRows.length?'':'<div class="card">କୌଣସି Pending ପ୍ରଶ୍ନ ନାହିଁ।</div>'; pendingQRows.forEach(q=>{const d=document.createElement('div'); d.className='item-card'; d.innerHTML=`<div class="meta-badge">${q.school} • Class ${q.className} • ${q.subject} • ${q.topic}</div><div style="font-weight:800;">${q.question}</div><div style="font-size:0.84rem; color:#cbd5e1;">1) ${q.opt1} | 2) ${q.opt2}<br>3) ${q.opt3} | 4) ${q.opt4}</div><div style="margin:5px 0; color:var(--ok); font-weight:800;">Answer: ${q.answer}</div><div class="act-row"><label class="act-pill" id="qv_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="verify" onchange="setRowAction('q',${q.rowIndex},'verify')" /> ✅ Verify</label><label class="act-pill" id="qd_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="delete" onchange="setRowAction('q',${q.rowIndex},'delete')" /> 🗑️ Delete</label></div>`; pendingQList.appendChild(d);}); }); }
+function setRowAction(type,rowIndex,action){ if(type==='q'){qActionMap[rowIndex]=action; document.getElementById('qv_'+rowIndex).classList.toggle('verify-on',action==='verify'); document.getElementById('qd_'+rowIndex).classList.toggle('delete-on',action==='delete');}else{gActionMap[rowIndex]=action; document.getElementById('gv_'+rowIndex).classList.toggle('verify-on',action==='verify'); document.getElementById('gd_'+rowIndex).classList.toggle('delete-on',action==='delete');} updateBulkSummary(type); }
+function selectAllVerify(type){ (type==='q'?pendingQRows:pendingGiftRows).forEach(item=>{const r=document.querySelector(`input[name="${type}a_${item.rowIndex}"][value="verify"]`); if(r){r.checked=true;setRowAction(type,item.rowIndex,'verify');}}); }
+function clearBulkSelection(type){ if(type==='q')qActionMap={};else gActionMap={}; document.querySelectorAll(`input[name^="${type}a_"]`).forEach(e=>e.checked=false); document.querySelectorAll(`[id^="${type}v_"],[id^="${type}d_"]`).forEach(e=>e.classList.remove('verify-on','delete-on')); updateBulkSummary(type); }
+function saveBulkQuestions(){ const actions=Object.keys(qActionMap).map(k=>({rowIndex:Number(k),action:qActionMap[k]})); if(!actions.length) return alert('Verify କିମ୍ବା Delete ପାଇଁ ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); callBackend('bulkUpdateQuestions',{actions},res=>{alert(`Saved! Verified: ${res.verified}, Deleted: ${res.deleted}`);loadPendingQs();}); }
+function saveNewGift(){ if(!agItem.value.trim()) return alert('Gift item ଲେଖନ୍ତୁ।'); callBackend('addGift',{item:agItem.value.trim(),donor:agDonor.value.trim()},r=>{alert('Gift added Sl no: '+r.slNo);agItem.value='';agDonor.value='';}); }
+function loadPendingGifts(){ gActionMap={}; pendingGiftList.innerHTML='<div class="card">Loading...</div>'; callBackend('getPendingGifts',{},list=>{ pendingGiftRows=list||[]; updateBulkSummary('g'); pendingGiftList.innerHTML=pendingGiftRows.length?'':'<div class="card">କୌଣସି Pending Gift ନାହିଁ।</div>'; pendingGiftRows.forEach(g=>{const d=document.createElement('div'); d.className='item-card'; d.innerHTML=`<b>🎁 ${g.item}</b><div style="font-size:0.84rem; color:#cbd5e1;">Donated by: ${g.donor}</div><div class="act-row"><label class="act-pill" id="gv_${g.rowIndex}"><input type="radio" name="ga_${g.rowIndex}" value="verify" onchange="setRowAction('g',${g.rowIndex},'verify')" /> ✅ Verify</label><label class="act-pill" id="gd_${g.rowIndex}"><input type="radio" name="ga_${g.rowIndex}" value="delete" onchange="setRowAction('g',${g.rowIndex},'delete')" /> 🗑️ Delete</label></div>`; pendingGiftList.appendChild(d);}); }); }
+function saveBulkGifts(){ const actions=Object.keys(gActionMap).map(k=>({rowIndex:Number(k),action:gActionMap[k]})); if(!actions.length) return alert('Verify କିମ୍ବା Delete ପାଇଁ Gift select କରନ୍ତୁ।'); callBackend('bulkUpdateGifts',{actions},res=>{alert(`Saved! Verified: ${res.verified}, Deleted: ${res.deleted}`);loadPendingGifts();}); }
+function loadLearnQs(){ openLearnActionIdx=-1; callBackend('getVerifiedQuestions',{school:lnSchool.value,className:lnClass.value,subject:lnSubject.value,topic:lnTopic.value},list=>{ learnCache=(list||[]).map(item=>({...item,options:{A:(item.options&&item.options.A)||item.opt1||'',B:(item.options&&item.options.B)||item.opt2||'',C:(item.options&&item.options.C)||item.opt3||'',D:(item.options&&item.options.D)||item.opt4||''}})); renderLearnList(); }); }
+function clearLearnSearch(){ lnSearchInput.value=''; renderLearnList(); }
+function toggleLearnActions(idx){ openLearnActionIdx=openLearnActionIdx===idx?-1:idx; renderLearnList(); }
+function renderLearnList(){ const qStr=lnSearchInput.value.trim().toLowerCase(); const filtered=learnCache.map((q,idx)=>({q,idx})).filter(({q})=>{if(!qStr)return true;const o=q.options||{};return `${q.question||''} ${q.subject||''} ${q.topic||''} ${q.answerText||''} ${o.A||''} ${o.B||''} ${o.C||''} ${o.D||''}`.toLowerCase().includes(qStr);}); lnSearchCount.textContent=`Showing ${filtered.length} of ${learnCache.length} questions`; learnList.innerHTML=filtered.length?'':'<div class="card">କୌଣସି Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>'; filtered.forEach(({q,idx})=>{const o=q.options||{},d=document.createElement('div');d.className='item-card q-chk-row';d.innerHTML=`<input type="checkbox" class="lnChk" data-idx="${idx}" checked /><div class="q-tap-body" onclick="toggleLearnActions(${idx})"><div class="meta-badge">${q.subject||''} • ${q.topic||''}</div><div style="font-weight:800;">${idx+1}. ${q.question}</div><div style="font-size:0.82rem; color:#cbd5e1; margin-top:3px;">A) ${o.A||''} | B) ${o.B||''} | C) ${o.C||''} | D) ${o.D||''}</div><div style="color:var(--ok); font-weight:800; margin-top:4px;">ଉତ୍ତର: ${q.answerText||q.correct||''}</div><div class="q-actions-drawer ${openLearnActionIdx===idx?'open':''}" onclick="event.stopPropagation()"><button type="button" class="btn btn-sm btn-gold" onclick="openEditQuestionModal(${idx})">✏️ Edit</button><button type="button" class="btn btn-sm btn-bad" onclick="deleteLearnQuestion(${idx})">🗑️ Delete</button></div></div>`;learnList.appendChild(d);}); }
+function openEditQuestionModal(idx){ const q=learnCache[idx]; if(!q)return; editingLearnIdx=idx; const o=q.options||{}; edSubject.value=q.subject||''; edTopic.value=q.topic||''; edQuestion.value=q.question||''; edOptA.value=o.A||''; edOptB.value=o.B||''; edOptC.value=o.C||''; edOptD.value=o.D||''; edCorrect.value=q.correct||'A'; editQModal.classList.add('show'); }
+function closeEditQModal(){ editingLearnIdx=-1; editQModal.classList.remove('show'); }
+function confirmEditQuestionWithPassword(){ const idx=editingLearnIdx,q=learnCache[idx]; if(!q)return; const updated={rowIndex:q.rowIndex,slNo:q.slNo,school:q.school||lnSchool.value,className:q.className||lnClass.value,subject:edSubject.value.trim(),topic:edTopic.value.trim(),question:edQuestion.value.trim(),optA:edOptA.value.trim(),optB:edOptB.value.trim(),optC:edOptC.value.trim(),optD:edOptD.value.trim(),correct:edCorrect.value}; if(!updated.question||!updated.optA)return alert('Question ଓ Option A ଲେଖନ୍ତୁ।'); verifyOfficePassword(()=>{ edSaveOkBtn.disabled=true; callBackend('updateQuestion',updated,()=>{edSaveOkBtn.disabled=false;learnCache[idx]={...q,subject:updated.subject,topic:updated.topic,question:updated.question,options:{A:updated.optA,B:updated.optB,C:updated.optC,D:updated.optD},correct:updated.correct,answerText:({A:updated.optA,B:updated.optB,C:updated.optC,D:updated.optD}[updated.correct]||'')};closeEditQModal();renderLearnList();alert('Question updated!');},err=>{edSaveOkBtn.disabled=false;alert('Update failed: '+err);}); }); }
+function deleteLearnQuestion(idx){ const q=learnCache[idx]; if(!q||!confirm('ଏହି Question ଟିକୁ Delete କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?'))return; verifyOfficePassword(()=>{ callBackend('deleteQuestion',{rowIndex:q.rowIndex,slNo:q.slNo},()=>{learnCache.splice(idx,1);openLearnActionIdx=-1;renderLearnList();alert('Question deleted!');},err=>alert('Delete failed: '+err)); }); }
+function triggerPrintHtml(html,pageCss){ printArea.innerHTML=`<style>${pageCss}</style>${html}`; const win=window.open('','_blank','width=960,height=700'); if(win&&win.document){ win.document.open(); win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Print Sheet</title><style>*{box-sizing:border-box;font-family:'Segoe UI',Nirmala UI,Noto Sans Oriya,sans-serif;color:#000;}body{margin:0;padding:6mm;background:#fff;}${pageCss}.two-up-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;width:100%;}.a5-sheet{border:1.5px solid #000;padding:6px 8px;min-height:194mm;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;}.a5-head{text-align:center;border-bottom:1.5px solid #000;padding-bottom:4px;margin-bottom:6px;}.a5-school{font-size:14px;font-weight:900;text-transform:uppercase;}.a5-exam{font-size:11.5px;font-weight:800;}.a5-meta{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;margin-top:3px;}.a5-body{flex:1;display:flex;flex-direction:column;gap:3px;}.a5-q{font-size:10.2px;line-height:1.32;margin-bottom:2px;break-inside:avoid;}.a5-opts{font-size:9.4px;line-height:1.22;padding-left:10px;}.learn-a4-sheet{border:1.5px solid #000;padding:8px 10px;background:#fff;}.learn-a4-head{text-align:center;border-bottom:1.5px solid #000;padding-bottom:5px;margin-bottom:8px;}.learn-a4-title{font-size:16px;font-weight:900;}.qa-table{width:100%;border-collapse:collapse;font-size:11.5px;}.qa-table tr{break-inside:avoid;}.qa-table th,.qa-table td{border:1px solid #333;padding:5px 7px;text-align:left;}</style></head><body>${html}<script>window.onload=function(){setTimeout(function(){window.print();},180);};<\/script></body></html>`); win.document.close(); return; } requestAnimationFrame(()=>setTimeout(()=>window.print(),140)); }
+function printLearnA4(){ const sel=[...document.querySelectorAll('.lnChk:checked')].map(e=>learnCache[+e.dataset.idx]).filter(Boolean); if(!sel.length)return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); triggerPrintHtml(`<div class="learn-a4-sheet"><div class="learn-a4-head"><div class="learn-a4-title">${lnSchool.selectedOptions[0].text}</div><div style="font-size:12px;font-weight:700;margin-top:3px;">Class: ${lnClass.value} | Total Q&A: ${sel.length}</div></div><table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${sel.map((q,i)=>`<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%;font-weight:700;">${q.answerText||(q.options&&q.options[q.correct])||''}</td></tr>`).join('')}</tbody></table></div>`,'@page{size:A4 portrait;margin:6mm;}'); }
+function loadCreateQs(){ callBackend('getVerifiedQuestions',{school:cqPickSchool.value,className:cqClass.value,subject:cqSubject.value,topic:cqTopic.value},list=>{ createCache=list||[]; createQList.innerHTML=createCache.length?'':'<div class="card">Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>'; createCache.forEach((q,i)=>{const d=document.createElement('div');d.className='item-card q-chk-row';d.innerHTML=`<input type="checkbox" class="cqChk" data-idx="${i}" checked /><div><div style="font-weight:800;">${i+1}. ${q.question}</div><div style="font-size:0.82rem;color:#cbd5e1;">A) ${q.options.A} | B) ${q.options.B} | C) ${q.options.C} | D) ${q.options.D}</div></div>`;createQList.appendChild(d);}); }); }
+function printTwoUpA4(){ const sel=[...document.querySelectorAll('.cqChk:checked')].map(e=>createCache[+e.dataset.idx]).filter(Boolean); if(!sel.length)return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); const withOpt=document.querySelector('input[name="cqOptMode"]:checked').value==='with', qFont=sel.length<=25?'10.4px':'8.8px', qGap=sel.length<=25?'2px':'1px'; const head=`<div class="a5-head"><div class="a5-school">${cqPrintSchool.value}</div><div class="a5-exam">${cqExamTitle.value.trim()||'Third Monthly Exam'}</div><div class="a5-meta"><span>Class: ${cqClass.value}</span><span>Sub: ${cqSubject.value}</span><span>Full Mark: ${sel.length}</span></div></div>`; const body=`<div class="a5-body">`+sel.map((q,i)=>`<div class="a5-q" style="font-size:${qFont};margin-bottom:${qGap};"><b>${i+1}. ${q.question}</b>${withOpt?`<div class="a5-opts">A) ${q.options.A} &nbsp; B) ${q.options.B} &nbsp; C) ${q.options.C} &nbsp; D) ${q.options.D}</div>`:''}</div>`).join('')+`</div>`; const half=`<div class="a5-sheet">${head}${body}</div>`; triggerPrintHtml(`<div class="two-up-grid">${half}${half}</div>`,'@page{size:A4 landscape;margin:3mm;}'); }
+function printAnswerSheetA4(){ const sel=[...document.querySelectorAll('.cqChk:checked')].map(e=>createCache[+e.dataset.idx]).filter(Boolean); if(!sel.length)return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); triggerPrintHtml(`<div class="learn-a4-sheet"><div class="learn-a4-head"><div class="learn-a4-title">${cqPrintSchool.value}</div><div style="font-size:12px;font-weight:800;margin-top:2px;">${cqExamTitle.value.trim()||'Third Monthly Exam'} — Answer Sheet</div><div style="font-size:11px;font-weight:700;margin-top:2px;">Class: ${cqClass.value} | Sub: ${cqSubject.value} | Full Mark: ${sel.length}</div></div><table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${sel.map((q,i)=>`<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%;font-weight:700;">${q.correct}) ${q.answerText}</td></tr>`).join('')}</tbody></table></div>`,'@page{size:A4 portrait;margin:6mm;}'); }
+function loadWinners(){ winnersList.innerHTML='<div class="card">Loading...</div>'; callBackend('getWinners',{},list=>{ winnersList.innerHTML=(list&&list.length)?'':'<div class="card">କୌଣସି Winner record ନାହିଁ।</div>'; (list||[]).forEach(w=>{const d=document.createElement('div');d.className='item-card';d.innerHTML=`<b>🏅 ${w.name}</b> (Class ${w.className})<br><span style="color:var(--gold);font-weight:800;">Prize: ${w.prize}</span><br><small style="color:var(--muted);">${w.date} • ${w.details}</small>`;winnersList.appendChild(d);}); }); }
+function generatePassword(){ const role=pwdRoleSelect.value; callBackend('generatePassword',{role},res=>pwdStatusMsg.textContent=res&&res.ok?`Generated ${role} Password: ${res.password}`:(res&&res.error||'Generate failed.')); }
+function changePassword(){ const role=pwdRoleSelect.value,oldPwd=pwdOldInput.value.trim(),newPwd=pwdNewInput.value.trim(); if(!oldPwd||!newPwd)return alert('Old Password ଓ New Password ଉଭୟ ଲେଖନ୍ତୁ।'); callBackend('changePassword',{role,oldPwd,newPwd},res=>pwdStatusMsg.textContent=res&&res.ok?`${role} Password successfully changed!`:(res&&res.error||'Change failed.')); }
+function connectBoardRoom(){ boardRoom=boardRoomInput.value.trim()||'SSVM-1'; boardSyncBadge.innerHTML=`<span class="sum-pill">Status: Connected (${boardRoom})</span>`; clearInterval(boardPollTimer); pollBoardState(); boardPollTimer=setInterval(pollBoardState,1500); }
+function disconnectBoardRoom(){ clearInterval(boardPollTimer); boardPollTimer=null; boardSyncBadge.innerHTML='<span class="sum-pill">Status: Disconnected</span>'; }
+function pollBoardState(){ callBackend('getBoardState',{room:boardRoom},res=>{const s=(res&&res.state)||{};const p1t=s.activePlayer!==2;rmP1Card.classList.toggle('turn-on',p1t);rmP2Card.classList.toggle('turn-on',!p1t);rmP1Card.firstChild.textContent=`${p1t?'→ ':''}Player 1: `;rmP2Card.firstChild.textContent=`${!p1t?'→ ':''}Player 2: `;if(s.p1Name)rmP1Name.textContent=s.p1Name;if(s.p2Name)rmP2Name.textContent=s.p2Name;rmP1Score.textContent=s.p1Score||0;rmP2Score.textContent=s.p2Score||0;rmWheelText.textContent=`Selected Student: ${s.selectedStudent||'—'}`;rmQText.textContent=s.questionText||'Smartboard Question Sync Preview';rmTimerText.textContent=`Timer: ${s.timerEnabled===false?'OFF':(s.timerSec||25)+'s'}`;rmQuestionBox.classList.remove('flash-right','flash-wrong');if(s.lastResult==='right')rmQuestionBox.classList.add('flash-right');if(s.lastResult==='wrong')rmQuestionBox.classList.add('flash-wrong');},()=>{}); }
+function sendBoardCmd(cmd){ callBackend('setBoardCommand',{room:boardRoom,cmd},()=>setTimeout(pollBoardState,250)); }
+function startCamera(){ stopCamera(); arVideo.classList.toggle('mirror',useFrontCam); arPhotoPreview.style.display='none'; arVideo.style.display='block'; arCamStatus.style.display='flex'; arCamStatus.innerHTML='📷 Starting live video...'; arSnapBtn.style.outline=''; if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){arCamStatus.innerHTML='⚠️ Camera API unavailable.<br>"Snap Photo" ବ୍ୟବହାର କରନ୍ତୁ।';arSnapBtn.style.outline='3px solid #fef08a';return;} const list=[{video:{facingMode:{ideal:useFrontCam?'user':'environment'},width:{ideal:640},height:{ideal:640}},audio:false},{video:{facingMode:useFrontCam?'user':'environment'},audio:false},{video:true,audio:false}]; const tryC=i=>{if(i>=list.length){arCamStatus.innerHTML='⚠️ Camera permission denied or unavailable.';arSnapBtn.style.outline='3px solid #fef08a';return;}navigator.mediaDevices.getUserMedia(list[i]).then(st=>{camStream=st;arVideo.srcObject=st;arVideo.setAttribute('playsinline','');arVideo.muted=true;arVideo.play().then(()=>{arCamStatus.style.display='none';}).catch(()=>{arCamStatus.style.display='none';});}).catch(()=>tryC(i+1));}; tryC(0); }
+function openNativeCamera(){ arNativeCamInput.setAttribute('capture',useFrontCam?'user':'environment'); arNativeCamInput.click(); }
+function handleNativePhoto(input){ if(!input.files||!input.files[0])return; const r=new FileReader(); r.onload=e=>{stopCamera();arVideo.style.display='none';arCamStatus.style.display='none';arPhotoPreview.src=e.target.result;arPhotoPreview.style.display='block';}; r.readAsDataURL(input.files[0]); }
+function stopCamera(){ if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;} }
+function flipCamera(){ useFrontCam=!useFrontCam; startCamera(); }
+function setQuizMode(m){ quizMode=m; qzSingleFields.style.display=m==='single'?'block':'none'; qzDualFields.style.display=m==='dual'?'block':'none'; }
+function setQuizMarks(n,el){ qzMarks.value=n; document.querySelectorAll('.mark-chip').forEach(c=>c.classList.remove('active')); if(el)el.classList.add('active'); }
+function clearArenaFeedbackStates(){ arenaOverlay.classList.remove('state-right','state-wrong','state-timeout'); }
+function enterArenaSetupMode(schoolName,modeTag,playerText,showCam){ stopStopwatch(); ar.elapsedSec=0; arStopwatchTxt.textContent='⏱️ 00:00'; clearArenaFeedbackStates(); arenaOverlay.classList.add('show'); arPlayerInfo.textContent=playerText; arCamWrap.style.display=showCam?'flex':'none'; arCamRing.classList.remove('playing'); arCamControls.style.display='flex'; arenaPlayArea.classList.remove('show'); arenaResultCard.classList.remove('show'); arStartGameBtn.style.display='inline-block'; arLockBtn.style.display=arNextBtn.style.display=arSubmitDeBtn.style.display=arResetDeBtn.style.display='none'; if(showCam)startCamera();else stopCamera(); }
+function pickNonRepeatingQuestions(pool,count,orderMode){ const fresh=pool.filter(q=>!usedQuestionIds.has(String(q.slNo||q.question))); let w=fresh; if(!w.length){if(!confirm('ସବୁ questions ସରିଗଲା! Repeat କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?'))return[];usedQuestionIds.clear();w=pool.slice();} if(orderMode==='random'){for(let i=w.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[w[i],w[j]]=[w[j],w[i]];}} const p=w.slice(0,count); p.forEach(q=>usedQuestionIds.add(String(q.slNo||q.question))); return p; }
+function openQuizSetup(){ const s=qzSchool.value,sourceSchool=s==='Star Tutorial'?qzStarSource.value:s,c=qzClass.value,marks=Math.max(1,parseInt(qzMarks.value||'20',10)),orderMode=qzOrderMode.value||'random',timerEnabled=qzTimerEnabled.checked,timerSec=Math.max(5,parseInt(qzTimerSec.value||String(DEFAULT_TIMER_SEC),10)); applySchoolBg(s); callBackend('getVerifiedQuestions',{school:sourceSchool,className:c,subject:qzSubject.value,topic:qzTopic.value},list=>{ if(!list||!list.length)return alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।'); const picked=pickNonRepeatingQuestions(list,marks,orderMode); if(!picked.length)return; const p1=quizMode==='single'?(qzP1Name.value.trim()||'Student'):(qzD1Name.value.trim()||'Player 1'),p2=quizMode==='dual'?(qzD2Name.value.trim()||'Player 2'):''; ar={type:'quiz',school:s,sourceSchool,className:c,p1,p2,qs:picked,idx:0,score1:0,score2:0,turn:1,sel:null,locked:false,timer:timerSec,timerEnabled,iv:null,swIv:null,elapsedSec:0,examDate:formatDisplayDate()}; enterArenaSetupMode(s,'Quiz',p2?`${p1} vs ${p2} - Class ${c}`:`${p1} - Class ${c}`,quizMode==='single'); }); }
+function openDailySetup(){ const s=deSchool.value,c=deClass.value,n=deName.value.trim(); if(!n)return alert('ପିଲାର ନାଁ ବାଛନ୍ତୁ କିମ୍ବା ଲେଖନ୍ତୁ।'); try{const saved=JSON.parse(localStorage.getItem(getDailyExamKey(s,c,n))||'null');if(saved)return alert(`ଆପଣ ଆଜି (${saved.date}) Daily Exam ଦେଇସାରିଛନ୍ତି! Score: ${saved.score}/${saved.total}`);}catch(e){} applySchoolBg(s); callBackend('startDailyExam',{school:s,className:c,studentName:n},res=>{ if(res.alreadySubmitted)return alert(`ଆପଣ ଆଜି Daily Exam Submit କରିସାରିଛନ୍ତି! (Score: ${res.score}/${res.total})`); if(!res.questions||!res.questions.length)return alert('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।'); ar={type:'daily',school:s,sourceSchool:s,className:c,p1:n,p2:'',qs:res.questions,idx:0,score1:0,score2:0,turn:1,sel:null,locked:false,timer:DEFAULT_TIMER_SEC,timerEnabled:true,iv:null,swIv:null,elapsedSec:0,examDate:formatDisplayDate()}; enterArenaSetupMode(s,'Daily Exam',`${n} - Class ${c}`,true); }); }
+function beginGameQuestions(){ arCamControls.style.display='none'; arCamRing.classList.add('playing'); arStartGameBtn.style.display='none'; arenaResultCard.classList.remove('show'); arenaPlayArea.classList.add('show'); ar.elapsedSec=0; startStopwatch(); playBgm('timer'); renderArenaQ(); }
+function renderArenaQ(){ clearArenaFeedbackStates(); const q=ar.qs[ar.idx]; ar.sel=null; ar.locked=false; arExamDateTag.textContent=ar.type==='daily'?`📅 ${ar.examDate}`:''; arPlayerInfo.textContent=ar.p2?`${ar.p1} (${ar.score1}) vs ${ar.p2} (${ar.score2}) • Turn: ${ar.turn===1?ar.p1:ar.p2}`:`${ar.p1} - Class ${ar.className}`; arProgress.textContent=`Q ${ar.idx+1}/${ar.qs.length}`; arScore.textContent=ar.p2?`${ar.score1} - ${ar.score2}`:`Score: ${ar.score1}`; arQText.textContent=q.question; arQText.title=q.question; arQText.classList.toggle('compact-q',String(q.question||'').length>68); ['A','B','C','D'].forEach(k=>{const b=document.getElementById('ao'+k),t=q.options[k]||'';b.className='a-opt'+(t.length>26?' compact-opt':'');document.getElementById('ao'+k+'Txt').textContent=t;}); arLockBtn.style.display='inline-block'; arNextBtn.style.display=arSubmitDeBtn.style.display=arResetDeBtn.style.display='none'; speakQuestionObj(q); startArenaTimer(); }
+function pickArenaOpt(k){ if(ar.locked)return; ar.sel=k; ['A','B','C','D'].forEach(x=>document.getElementById('ao'+x).classList.toggle('selected',x===k)); }
+function startArenaTimer(){ clearInterval(ar.iv); if(!ar.timerEnabled){arTimer.className='pill-timer';arCountdownTxt.textContent='⏱ OFF';return;} let left=ar.timer||DEFAULT_TIMER_SEC; arTimer.className='pill-timer'; arCountdownTxt.textContent=`⏱ ${left}s`; ar.iv=setInterval(()=>{left--;arCountdownTxt.textContent=`⏱ ${left}s`;if(left<=7&&left>3)arTimer.className='pill-timer warn';if(left<=3)arTimer.className='pill-timer crit';if(left<=0){clearInterval(ar.iv);lockArenaAnswer(true);}},1000); }
+function lockArenaAnswer(isTimeout){ if(ar.locked)return; ar.locked=true; clearInterval(ar.iv); stopSpeechNow(); const q=ar.qs[ar.idx],ok=!!(ar.sel&&ar.sel===q.correct); ['A','B','C','D'].forEach(k=>{const b=document.getElementById('ao'+k);if(k===q.correct)b.classList.add('correct');else if(k===ar.sel&&!ok)b.classList.add('wrong');}); clearArenaFeedbackStates(); if(ok){if(ar.turn===1)ar.score1++;else ar.score2++;arenaOverlay.classList.add('state-right');playSfx('right');}else{arenaOverlay.classList.add(isTimeout?'state-timeout':'state-wrong');playSfx('wrong');} arScore.textContent=ar.p2?`${ar.score1} - ${ar.score2}`:`Score: ${ar.score1}`; arLockBtn.style.display='none'; arNextBtn.style.display='inline-block'; }
+function showResultSummaryCard(){ stopStopwatch(); const totalTimeStr=formatStopwatch(ar.elapsedSec); arenaPlayArea.classList.remove('show'); arNextBtn.style.display='none'; arenaResultCard.classList.add('show'); const total=ar.qs.length,useOdia=ar.school==='SSVM'; resDateTag.textContent=ar.type==='daily'?`📅 ${ar.examDate}`:''; resTime.textContent=`⏱️ Total Time: ${totalTimeStr}`; if(ar.p2){const p1p=Math.round(ar.score1/total*100),p2p=Math.round(ar.score2/total*100),r1=getPercentageRemark(p1p,ar.p1,useOdia),r2=getPercentageRemark(p2p,ar.p2,useOdia);resName.textContent=`${ar.p1} vs ${ar.p2}`;resScore.textContent=`${ar.score1} - ${ar.score2} / ${total}`;resPct.textContent=`${ar.p1}: ${p1p}% • ${ar.p2}: ${p2p}%`;resLevel.textContent=`${r1.level} | ${r2.level}`;resRemark.textContent=`${r1.text} ${r2.text}`;speakLine(`${r1.text} ${r2.text}`,useOdia);}else{const pct=Math.round(ar.score1/total*100),rem=getPercentageRemark(pct,ar.p1,useOdia);resName.textContent=`${ar.p1} - Class ${ar.className}`;resScore.textContent=`Total Mark: ${ar.score1} / ${total}`;resPct.textContent=`${pct}% ଠିକ୍ ଉତ୍ତର (${ar.score1}/${total})`;resLevel.textContent=`${pct}% — ${rem.level}`;resRemark.textContent=rem.text;speakLine(useOdia?`${ar.p1} ଆପଣ ${pct} ପ୍ରତିଶତ ମାର୍କ ରଖିଛନ୍ତି। ${rem.text}`:`${pct} percent. ${rem.text}`,useOdia);} if(ar.type==='daily'){try{localStorage.setItem(getDailyExamKey(ar.school,ar.className,ar.p1),JSON.stringify({date:ar.examDate,score:ar.score1,total,elapsedSec:ar.elapsedSec}));}catch(e){}arSubmitDeBtn.style.display=arResetDeBtn.style.display='inline-block';} }
+function nextArenaQ(){ if(ar.idx>=ar.qs.length-1)return showResultSummaryCard(); ar.idx++; if(ar.p2)ar.turn=ar.turn===1?2:1; playBgm('timer'); renderArenaQ(); }
+function resetDailyExam(){ stopStopwatch(); ar.idx=ar.score1=ar.score2=ar.elapsedSec=0; for(let i=ar.qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ar.qs[i],ar.qs[j]]=[ar.qs[j],ar.qs[i]];} beginGameQuestions(); }
+function submitDailyExamToSheet(){ callBackend('submitDailyExam',{school:ar.school,className:ar.className,studentName:ar.p1,score:ar.score1,total:ar.qs.length,elapsedSec:ar.elapsedSec},res=>{if(!res.success)return alert(res.message);alert(`Submitted! Score: ${ar.score1}/${ar.qs.length} • Time: ${formatStopwatch(ar.elapsedSec)}`);closeArena();}); }
+function closeArena(){ clearInterval(ar.iv); stopStopwatch(); stopCamera(); bgAudio.pause(); stopSpeechNow(); clearArenaFeedbackStates(); arenaOverlay.classList.remove('show'); }
 </script>
 </body>
 </html>
