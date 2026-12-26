@@ -284,14 +284,16 @@
       <button class="btn btn-ok" id="aqSaveBtn" onclick="saveNewQuestion()">💾 Save Question (Pending)</button>
     </div>
   </div>
+
+  <!-- UPLOAD VIDEO (PLATFORMS & MODES IN SETTINGS) -->
   <div id="tUploadVideo" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
         <div class="card-title" style="margin:0;">🎬 Upload Video Queue (@mysmartodisha)</div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-blue" onclick="switchUvSubTab('uvIntake', this)">📤 Upload</button>
-          <button type="button" class="btn btn-sm btn-ghost" onclick="switchUvSubTab('uvQueue', this)">📋 Verify & Post</button>
-          <button type="button" class="btn btn-sm btn-gold" onclick="openUvSettingsLocked(this)">🔐 Settings</button>
+          <button type="button" class="btn btn-sm btn-blue" id="uvSubBtnIntake" onclick="switchUvSubTab('uvIntake', this)">📤 Upload</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="uvSubBtnQueue" onclick="openUvVerifyLocked(this)">📋 Verify & Post</button>
+          <button type="button" class="btn btn-sm btn-gold" id="uvSubBtnSettings" onclick="openUvSettingsLocked(this)">🔐 Settings</button>
         </div>
       </div>
     </div>
@@ -307,37 +309,77 @@
           <div><label>School</label><select id="uvSchool" onchange="updateUvCaptionPreview()"><option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option><option value="St. Xavier's International Play School">St. Xavier's International Play School</option><option value="Star Tutorial">Star Tutorial</option></select></div>
           <div id="uvStudentWrap"><label>Student Name</label><input id="uvStudent" placeholder="ପିଲାର ନାଁ" oninput="updateUvCaptionPreview()" /></div>
         </div>
-        <div class="row2" id="uvAcademicRow"><div><label>Class</label><input id="uvClass" placeholder="e.g. 5 / 8 / UKG" oninput="updateUvCaptionPreview()" /></div><div><label>Subject</label><input id="uvSubject" placeholder="e.g. Math / English / GK" oninput="updateUvCaptionPreview()" /></div></div>
+        <div class="row2" id="uvAcademicRow">
+          <div><label>Class</label><input id="uvClass" placeholder="e.g. 5 / 8 / UKG" oninput="updateUvCaptionPreview()" /></div>
+          <div><label>Subject</label><input id="uvSubject" placeholder="e.g. Math / English / GK" oninput="updateUvCaptionPreview()" /></div>
+        </div>
         <div id="uvTopicWrap"><label>Topic / Event Title</label><input id="uvTopic" placeholder="Topic ବା Reel ବିଷୟ" oninput="updateUvCaptionPreview()" /></div>
-        <label>Target Platforms</label>
-        <div class="act-row">
-          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatYT" checked /> YouTube (@mysmartodisha)</label>
-          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatFB" checked /> Facebook Page</label>
-          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatIG" checked /> Instagram</label>
+
+        <label>Video File (MP4 / MOV)</label>
+        <input id="uvFile" type="file" accept="video/*" />
+        <div id="uvProgressWrap" class="hidden" style="margin-top:8px;">
+          <div class="summary-bar"><span class="sum-pill" id="uvProgressTxt">Upload: 0%</span></div>
         </div>
-        <div class="row2">
-          <div><label>Upload Mode (After Verify)</label><select id="uvUploadMode"><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></div>
-          <div><label>Delete Mode (After Upload)</label><select id="uvDeleteMode"><option value="Manual">Manual</option><option value="Automatic">Automatic (Move to Trash)</option></select></div>
-        </div>
-        <label>Video File (MP4 / MOV)</label><input id="uvFile" type="file" accept="video/*" />
-        <div id="uvProgressWrap" class="hidden" style="margin-top:8px;"><div class="summary-bar"><span class="sum-pill" id="uvProgressTxt">Upload: 0%</span></div></div>
-        <label>Auto-Generated Title & Description Preview</label><textarea id="uvCaptionPreview" readonly></textarea>
+
+        <label>Auto-Generated Title & Description Preview</label>
+        <textarea id="uvCaptionPreview" readonly></textarea>
         <button type="button" class="btn btn-ok" id="uvUploadBtn" onclick="startResumableDriveUpload()">🚀 Upload Video to Drive Queue</button>
       </div>
     </div>
 
-    <div id="uvQueue" class="uv-subpane hidden"><div class="card"><div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;"><div class="card-title" style="margin:0;">📋 VideoQueue — Verify, Post & Links</div><button type="button" class="btn btn-sm btn-blue" onclick="loadVideoQueue()">🔄 Refresh</button></div></div><div id="uvQueueList"></div></div>
+    <div id="uvQueue" class="uv-subpane hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="card-title" style="margin:0;">📋 VideoQueue — Verify, Post & Links (Staff Locked)</div>
+          <button type="button" class="btn btn-sm btn-blue" onclick="loadVideoQueue()">🔄 Refresh</button>
+        </div>
+      </div>
+      <div id="uvQueueList"></div>
+    </div>
 
     <div id="uvSettings" class="uv-subpane hidden">
       <div class="card">
         <div class="card-title">🔐 Publishing Settings (Master Password Locked)</div>
-        <div class="row2"><div><label>Default Interval (Hours)</label><input id="uvCfgInterval" type="number" value="12" min="1" max="168" /></div><div><label>Daily Time Slots (IST)</label><input id="uvCfgSlots" value="07:30, 13:00, 18:30" /></div></div>
-        <div class="row2"><div><label>Drive Folder ID</label><input id="uvCfgFolderId" value="1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ" /></div><div><label>YouTube Channel ID</label><input id="uvCfgYtChannel" value="UCD4tHggih5GYMubZd1U6nKQ" /></div></div>
+        <div class="row2">
+          <div><label>Upload Mode (After Verify)</label><select id="uvCfgUploadMode"><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></div>
+          <div><label>Delete Mode (After Upload)</label><select id="uvCfgDeleteMode"><option value="Manual">Manual</option><option value="Automatic">Automatic (Move to Trash)</option></select></div>
+        </div>
+        <div class="row2">
+          <div><label>Default Interval (Hours)</label><input id="uvCfgInterval" type="number" value="12" min="1" max="168" /></div>
+          <div><label>Daily Time Slots (IST)</label><input id="uvCfgSlots" value="07:30, 13:00, 18:30" /></div>
+        </div>
+        <div class="row2">
+          <div><label>Drive Folder ID</label><input id="uvCfgFolderId" value="1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ" /></div>
+          <div><label>YouTube Channel ID</label><input id="uvCfgYtChannel" value="UCD4tHggih5GYMubZd1U6nKQ" /></div>
+        </div>
         <label>Cloudflare Worker Session URL</label><input id="uvCfgWorkerUrl" placeholder="https://your-worker.workers.dev" />
+
+        <div class="item-card" style="margin-top:12px;">
+          <div class="card-title" style="margin-bottom:6px;">🏫 Saraswati Sishu Vidya Mandir (SSVM) Upload Platform</div>
+          <label>YouTube Link / Channel</label><input id="uvSsvmYt" placeholder="https://youtube.com/@..." />
+          <label>Facebook Link / Page</label><input id="uvSsvmFb" placeholder="https://facebook.com/..." />
+          <label>Instagram Link / Profile</label><input id="uvSsvmIg" placeholder="https://instagram.com/..." />
+        </div>
+
+        <div class="item-card">
+          <div class="card-title" style="margin-bottom:6px;">🏫 St. Xavier's International Play School Upload Platform</div>
+          <label>YouTube Link / Channel</label><input id="uvXavierYt" placeholder="https://youtube.com/@..." />
+          <label>Facebook Link / Page</label><input id="uvXavierFb" placeholder="https://facebook.com/..." />
+          <label>Instagram Link / Profile</label><input id="uvXavierIg" placeholder="https://instagram.com/..." />
+        </div>
+
+        <div class="item-card">
+          <div class="card-title" style="margin-bottom:6px;">🏫 Star Tutorial Upload Platform</div>
+          <label>YouTube Link / Channel</label><input id="uvStarYt" placeholder="https://youtube.com/@..." />
+          <label>Facebook Link / Page</label><input id="uvStarFb" placeholder="https://facebook.com/..." />
+          <label>Instagram Link / Profile</label><input id="uvStarIg" placeholder="https://instagram.com/..." />
+        </div>
+
+        <label>WhatsApp Group Link (Reference / Notify)</label><input id="uvCfgWaGroup" placeholder="https://chat.whatsapp.com/..." />
         <label>Headline Prefix</label><input id="uvCfgHeadline" value="Star Tutorial Quiz | @mysmartodisha" />
         <label>Tagline / Footer Credit</label><input id="uvCfgTagline" value="SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883" />
         <label>Default Hashtags</label><input id="uvCfgHashtags" value="#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation" />
-        <button type="button" class="btn btn-gold" onclick="saveUvSettings()">💾 Save Settings</button>
+        <button type="button" class="btn btn-gold" onclick="saveUvSettings()">✅ OK & Save Settings</button>
       </div>
     </div>
   </div>
@@ -373,17 +415,7 @@
   <div id="tBoardRemote" class="tab-pane"><div class="card"><div class="card-title">📺 Operate Smartboard Quiz (Landscape Remote + 2-Way Sync)</div><div class="row2"><div><label>Room Code</label><input id="boardRoomInput" value="SSVM-1" /></div><div style="display:flex;align-items:flex-end;gap:6px;"><button class="btn btn-ok" style="margin-top:0;" onclick="connectBoardRoom()">Connect</button><button class="btn btn-ghost" style="margin-top:0;" onclick="disconnectBoardRoom()">Stop</button></div></div><div id="boardSyncBadge" class="summary-bar"><span class="sum-pill">Status: Disconnected</span></div><div class="board-stage" style="margin-top:10px;"><div class="players-row"><div class="p-card turn-on" id="rmP1Card">→ Player 1: <span id="rmP1Name">Player 1</span> (<span id="rmP1Score">0</span>)</div><div class="p-card" id="rmP2Card">Player 2: <span id="rmP2Name">Player 2</span> (<span id="rmP2Score">0</span>)</div></div><div class="board-q-box" id="rmQuestionBox"><div id="rmWheelText" style="color:var(--gold); font-size:0.88rem;">Selected Student: —</div><div id="rmQText" style="margin-top:4px;">Smartboard Question Sync Preview</div></div><div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--muted);"><span id="rmTimerText">Timer: 25s</span><span id="rmPoolText">Mode: Random (No-Repeat)</span></div></div><div class="row2"><button class="btn btn-gold" onclick="sendBoardCmd('SPIN_WHEEL')">🎡 Spin Wheel</button><button class="btn btn-ok" onclick="sendBoardCmd('NEXT_RANDOM_NO_REPEAT')">➡ Next Question (Random)</button></div><div class="row2"><button class="btn btn-blue" onclick="sendBoardCmd('REVEAL_ANSWER')">✔ Reveal Answer</button><button class="btn btn-ghost" onclick="sendBoardCmd('SWITCH_TURN')">↔ Switch Turn</button></div><div class="row2"><button class="btn btn-ghost" onclick="sendBoardCmd('TOGGLE_TIMER')">⏱ Timer On/Off</button><button class="btn btn-bad" onclick="sendBoardCmd('RESET_POOL')">🔁 Repeat Exhausted Pool</button></div></div></div>
 </div>
 
-<div id="editQModal" onclick="if(event.target===this) closeEditQModal()">
-  <div class="edit-modal-card">
-    <div class="card-title">✏️ Edit Question (Office Password Required on OK)</div>
-    <div class="row2"><div><label>Subject</label><input id="edSubject" /></div><div><label>Topic</label><input id="edTopic" /></div></div>
-    <label>Question</label><textarea id="edQuestion"></textarea>
-    <div class="row2"><div><label>Option A</label><input id="edOptA" /></div><div><label>Option B</label><input id="edOptB" /></div></div>
-    <div class="row2"><div><label>Option C</label><input id="edOptC" /></div><div><label>Option D</label><input id="edOptD" /></div></div>
-    <label>Correct Answer</label><select id="edCorrect"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
-    <div class="row2"><button class="btn btn-ok" id="edSaveOkBtn" onclick="confirmEditQuestionWithPassword()">✅ OK & Save</button><button class="btn btn-ghost" onclick="closeEditQModal()">✕ Cancel</button></div>
-  </div>
-</div>
+<div id="editQModal" onclick="if(event.target===this) closeEditQModal()"><div class="edit-modal-card"><div class="card-title">✏️ Edit Question (Office Password Required on OK)</div><div class="row2"><div><label>Subject</label><input id="edSubject" /></div><div><label>Topic</label><input id="edTopic" /></div></div><label>Question</label><textarea id="edQuestion"></textarea><div class="row2"><div><label>Option A</label><input id="edOptA" /></div><div><label>Option B</label><input id="edOptB" /></div></div><div class="row2"><div><label>Option C</label><input id="edOptC" /></div><div><label>Option D</label><input id="edOptD" /></div></div><label>Correct Answer</label><select id="edCorrect"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select><div class="row2"><button class="btn btn-ok" id="edSaveOkBtn" onclick="confirmEditQuestionWithPassword()">✅ OK & Save</button><button class="btn btn-ghost" onclick="closeEditQModal()">✕ Cancel</button></div></div></div>
 
 <div id="arenaOverlay">
   <div>
@@ -426,6 +458,7 @@
 </div>
 </div>
 <div id="printArea"></div>
+
 <script>
 const BASE_URL = 'https://softech2raj-lab.github.io/star-tutorial-quiz/';
 const API_URL  = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
@@ -537,6 +570,8 @@ function callBackend(action, payload, onSuccess, onError) {
       getPendingGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getPendingGifts(),
       bulkUpdateGifts: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_bulkUpdateGifts(payload.actions),
       getWinners: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getWinners(),
+      getVideoSettings: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getVideoSettings(),
+      saveVideoSettings: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_saveVideoSettings(payload),
       registerVideoQueue: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_registerVideoQueue(payload),
       getVideoQueue: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_getVideoQueue(),
       updateVideoQueueStatus: () => google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError||(()=>{})).mobile_updateVideoQueueStatus(payload),
@@ -550,29 +585,38 @@ function callBackend(action, payload, onSuccess, onError) {
     .catch(err => onError ? onError(err) : alert('Network Error: ' + err));
 }
 
-function verifyOfficePassword(onVerified) {
-  if (unlockedRoles.has('OFFICE') || unlockedRoles.has('MASTER')) return onVerified();
-  const pwd = prompt('Office Password Enter କରନ୍ତୁ:'); if (!pwd) return;
-  callBackend('verifyPassword', { role: 'OFFICE', password: pwd }, res => { if (!res || !res.ok) return alert('ଭୁଲ୍ Office Password!'); unlockedRoles.add('OFFICE'); onVerified(); }, () => alert('Password verify ହୋଇପାରିଲା ନାହିଁ।'));
+function verifyRolePassword(role, onVerified) {
+  if (unlockedRoles.has(role) || unlockedRoles.has('MASTER')) return onVerified();
+  const pwd = prompt(`${role} Password Enter କରନ୍ତୁ:`); if (!pwd) return;
+  callBackend('verifyPassword', { role, password: pwd }, res => {
+    if (!res || !res.ok) return alert(`ଭୁଲ୍ ${role} Password!`);
+    unlockedRoles.add(role);
+    if (res.matchedRole === 'MASTER') unlockedRoles.add('MASTER');
+    onVerified();
+  }, () => alert('Password verify ହୋଇପାରିଲା ନାହିଁ।'));
 }
+function verifyOfficePassword(onVerified) { verifyRolePassword('OFFICE', onVerified); }
+
 function syncClassDropdown(schoolId, classId, preferredVal) { const sch = document.getElementById(schoolId).value, clsEl = document.getElementById(classId), arr = sch === 'SSVM' ? SSVM_CLASSES : XAVIER_CLASSES, prev = preferredVal || clsEl.value; clsEl.innerHTML = arr.map(c => `<option value="${c}">${c}</option>`).join(''); if (arr.includes(prev)) clsEl.value = prev; }
 function onSchoolChange(schoolId, classId, prefix) { const val = document.getElementById(schoolId).value; syncClassDropdown(schoolId, classId); applySchoolBg(val); if (prefix === 'qz') qzStarSourceWrap.classList.toggle('hidden', val !== 'Star Tutorial'); }
 function saveAddQMeta() { try { localStorage.setItem(STORAGE_ADDQ_KEY, JSON.stringify({ school: aqSchool.value, className: aqClass.value, subject: aqSubject.value, topic: aqTopic.value })); } catch (e) {} }
 function restoreAddQMeta() { try { const m = JSON.parse(localStorage.getItem(STORAGE_ADDQ_KEY) || 'null'); if (!m) return; if (m.school) aqSchool.value = m.school; syncClassDropdown('aqSchool','aqClass',m.className); if (m.subject) aqSubject.value = m.subject; if (m.topic !== undefined) aqTopic.value = m.topic; } catch (e) {} }
+
 window.addEventListener('DOMContentLoaded', () => {
   ['aq','ln','qz','de'].forEach(p => syncClassDropdown(p==='qz'?'qzSchool':p+'School', p+'Class'));
   syncClassDropdown('cqPickSchool','cqClass'); applySchoolBg('SSVM'); restoreAddQMeta(); restoreUvConfig(); updateUvCaptionPreview(); loadDailyStudents();
   try { const savedTab = localStorage.getItem(STORAGE_TAB_KEY); if (savedTab && document.getElementById(savedTab)) openTab(savedTab, document.querySelector(`.cap[data-tab="${savedTab}"]`), true); } catch (e) {}
 });
+
 function loadDailyStudents() { deStudentSelect.innerHTML = '<option value="">Loading students...</option>'; callBackend('getClassStudents', { school: deSchool.value, className: deClass.value }, names => { deStudentSelect.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + (names||[]).map(n=>`<option value="${n}">${n}</option>`).join(''); }, () => { deStudentSelect.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>'; }); }
 function syncDailyStudentInput() { if (deStudentSelect.value) deName.value = deStudentSelect.value; }
 function refreshTopics(prefix) {
-  const schoolId = prefix === 'cq' ? 'cqPickSchool' : prefix + 'School';
-  let s = document.getElementById(schoolId).value;
+  const schoolId = prefix === 'cq' ? 'cqPickSchool' : prefix + 'School'; let s = document.getElementById(schoolId).value;
   if (prefix === 'qz' && s === 'Star Tutorial') s = qzStarSource.value;
   const topEl = document.getElementById(prefix + 'Topic'); topEl.innerHTML = '<option value="All">Loading...</option>';
   callBackend('getTopics', { school: s, className: document.getElementById(prefix+'Class').value, subject: document.getElementById(prefix+'Subject').value }, list => { topEl.innerHTML = '<option value="All">All Topics</option>' + (list||[]).map(t=>`<option value="${t}">${t}</option>`).join(''); }, () => { topEl.innerHTML = '<option value="All">All Topics</option>'; });
 }
+
 const OFFICE_LOCKED_TABS = new Set(['tCreateQ', 'tVerifyGift', 'tVerifyQ']);
 function openTab(id, btn, skipLock) {
   const proceed = () => {
@@ -588,11 +632,12 @@ function openTab(id, btn, skipLock) {
     if (id === 'tCreateQ') refreshTopics('cq');
     if (id === 'tQuiz') refreshTopics('qz');
     if (id === 'tDaily') loadDailyStudents();
-    if (id === 'tUploadVideo') { switchUvSubTab('uvIntake'); updateUvCaptionPreview(); }
+    if (id === 'tUploadVideo') { switchUvSubTab('uvIntake', document.getElementById('uvSubBtnIntake')); updateUvCaptionPreview(); }
   };
   if (!skipLock && OFFICE_LOCKED_TABS.has(id)) return verifyOfficePassword(proceed);
   proceed();
 }
+
 function toggleAllChk(cls, val) { document.querySelectorAll('.' + cls).forEach(el => el.checked = val); }
 function saveNewQuestion() {
   if (isSavingQuestion) return; saveAddQMeta();
@@ -601,30 +646,109 @@ function saveNewQuestion() {
   isSavingQuestion = true; aqSaveBtn.disabled = true;
   callBackend('addQuestion', payload, r => { isSavingQuestion = false; aqSaveBtn.disabled = false; alert('Saved (Pending) Sl no: ' + (r&&r.slNo||'Next')); ['aqText','aqOpt1','aqOpt2','aqOpt3','aqOpt4'].forEach(i=>document.getElementById(i).value=''); restoreAddQMeta(); }, err => { isSavingQuestion = false; aqSaveBtn.disabled = false; alert('Save failed: ' + err); });
 }
-const UV_CONFIG = { folderId: '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ', ytChannelId: 'UCD4tHggih5GYMubZd1U6nKQ', ytHandle: '@mysmartodisha', workerSessionUrl: '', intervalHours: 12, slots: '07:30, 13:00, 18:30', headline: 'Star Tutorial Quiz | @mysmartodisha', tagline: "SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883", hashtags: '#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation' };
-let uvSettingsUnlocked = false, uvQueueCache = [];
-function restoreUvConfig() { try { const raw = localStorage.getItem('sts_uv_config_v1'); if (raw) Object.assign(UV_CONFIG, JSON.parse(raw)); } catch (e) {} }
-function switchUvSubTab(id, btn) { document.querySelectorAll('.uv-subpane').forEach(p => p.classList.add('hidden')); const t = document.getElementById(id); if (t) t.classList.remove('hidden'); if (btn) { document.querySelectorAll('#tUploadVideo .card .btn-sm').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } if (id === 'uvQueue') loadVideoQueue(); }
-function openUvSettingsLocked(btn) {
-  const proceed = () => { uvSettingsUnlocked = true; uvCfgInterval.value = UV_CONFIG.intervalHours; uvCfgSlots.value = UV_CONFIG.slots; uvCfgFolderId.value = UV_CONFIG.folderId; uvCfgYtChannel.value = UV_CONFIG.ytChannelId; uvCfgWorkerUrl.value = UV_CONFIG.workerSessionUrl || ''; uvCfgHeadline.value = UV_CONFIG.headline; uvCfgTagline.value = UV_CONFIG.tagline; uvCfgHashtags.value = UV_CONFIG.hashtags; switchUvSubTab('uvSettings', btn); };
-  if (uvSettingsUnlocked || unlockedRoles.has('MASTER')) return proceed();
-  const pwd = prompt('Master Password Enter କରନ୍ତୁ:'); if (!pwd) return;
-  callBackend('verifyPassword', { role: 'MASTER', password: pwd }, res => { if (!res || !res.ok) return alert('ଭୁଲ୍ Master Password!'); unlockedRoles.add('MASTER'); proceed(); });
+
+/* ---- UPLOAD VIDEO + SCHOOL-WISE SETTINGS ---- */
+const UV_CONFIG = {
+  folderId: '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ',
+  ytChannelId: 'UCD4tHggih5GYMubZd1U6nKQ',
+  ytHandle: '@mysmartodisha',
+  workerSessionUrl: '',
+  uploadMode: 'Manual',
+  deleteMode: 'Manual',
+  intervalHours: 12,
+  slots: '07:30, 13:00, 18:30',
+  whatsappGroupLink: '',
+  headline: 'Star Tutorial Quiz | @mysmartodisha',
+  tagline: "SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883",
+  hashtags: '#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation',
+  schools: { ssvm: { yt:'', fb:'', ig:'' }, xavier: { yt:'', fb:'', ig:'' }, star: { yt:'', fb:'', ig:'' } }
+};
+let uvQueueCache = [];
+
+function applySettingsObj_(s) {
+  if (!s || typeof s !== 'object') return;
+  Object.assign(UV_CONFIG, s);
+  UV_CONFIG.schools = Object.assign({ ssvm:{yt:'',fb:'',ig:''}, xavier:{yt:'',fb:'',ig:''}, star:{yt:'',fb:'',ig:''} }, s.schools || {});
 }
-function saveUvSettings() { Object.assign(UV_CONFIG, { intervalHours: Math.max(1,Number(uvCfgInterval.value||12)), slots: uvCfgSlots.value.trim()||'07:30, 13:00, 18:30', folderId: uvCfgFolderId.value.trim()||UV_CONFIG.folderId, ytChannelId: uvCfgYtChannel.value.trim()||UV_CONFIG.ytChannelId, workerSessionUrl: uvCfgWorkerUrl.value.trim(), headline: uvCfgHeadline.value.trim()||UV_CONFIG.headline, tagline: uvCfgTagline.value.trim()||UV_CONFIG.tagline, hashtags: uvCfgHashtags.value.trim()||UV_CONFIG.hashtags }); try { localStorage.setItem('sts_uv_config_v1', JSON.stringify(UV_CONFIG)); } catch (e) {} updateUvCaptionPreview(); alert('Settings saved!'); }
+
+function restoreUvConfig() {
+  try { const raw = localStorage.getItem('sts_uv_config_v2'); if (raw) applySettingsObj_(JSON.parse(raw)); } catch (e) {}
+  callBackend('getVideoSettings', {}, remote => {
+    if (remote && Object.keys(remote).length) {
+      applySettingsObj_(remote);
+      try { localStorage.setItem('sts_uv_config_v2', JSON.stringify(UV_CONFIG)); } catch (e) {}
+      updateUvCaptionPreview();
+    }
+  }, () => {});
+}
+
+function switchUvSubTab(id, btn) {
+  document.querySelectorAll('.uv-subpane').forEach(p => p.classList.add('hidden'));
+  const t = document.getElementById(id); if (t) t.classList.remove('hidden');
+  if (btn) { document.querySelectorAll('#tUploadVideo .card .btn-sm').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  if (id === 'uvQueue') loadVideoQueue();
+}
+
+function openUvVerifyLocked(btn) { verifyRolePassword('STAFF', () => switchUvSubTab('uvQueue', btn)); }
+
+function openUvSettingsLocked(btn) {
+  verifyRolePassword('MASTER', () => {
+    uvCfgUploadMode.value = UV_CONFIG.uploadMode || 'Manual';
+    uvCfgDeleteMode.value = UV_CONFIG.deleteMode || 'Manual';
+    uvCfgInterval.value = UV_CONFIG.intervalHours || 12;
+    uvCfgSlots.value = UV_CONFIG.slots || '07:30, 13:00, 18:30';
+    uvCfgFolderId.value = UV_CONFIG.folderId || '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ';
+    uvCfgYtChannel.value = UV_CONFIG.ytChannelId || 'UCD4tHggih5GYMubZd1U6nKQ';
+    uvCfgWorkerUrl.value = UV_CONFIG.workerSessionUrl || '';
+    uvSsvmYt.value = UV_CONFIG.schools.ssvm.yt || ''; uvSsvmFb.value = UV_CONFIG.schools.ssvm.fb || ''; uvSsvmIg.value = UV_CONFIG.schools.ssvm.ig || '';
+    uvXavierYt.value = UV_CONFIG.schools.xavier.yt || ''; uvXavierFb.value = UV_CONFIG.schools.xavier.fb || ''; uvXavierIg.value = UV_CONFIG.schools.xavier.ig || '';
+    uvStarYt.value = UV_CONFIG.schools.star.yt || ''; uvStarFb.value = UV_CONFIG.schools.star.fb || ''; uvStarIg.value = UV_CONFIG.schools.star.ig || '';
+    uvCfgWaGroup.value = UV_CONFIG.whatsappGroupLink || '';
+    uvCfgHeadline.value = UV_CONFIG.headline || ''; uvCfgTagline.value = UV_CONFIG.tagline || ''; uvCfgHashtags.value = UV_CONFIG.hashtags || '';
+    switchUvSubTab('uvSettings', btn);
+  });
+}
+
+function saveUvSettings() {
+  applySettingsObj_({
+    uploadMode: uvCfgUploadMode.value, deleteMode: uvCfgDeleteMode.value,
+    intervalHours: Math.max(1, Number(uvCfgInterval.value || 12)),
+    slots: uvCfgSlots.value.trim() || '07:30, 13:00, 18:30',
+    folderId: uvCfgFolderId.value.trim() || UV_CONFIG.folderId,
+    ytChannelId: uvCfgYtChannel.value.trim() || UV_CONFIG.ytChannelId,
+    workerSessionUrl: uvCfgWorkerUrl.value.trim(),
+    whatsappGroupLink: uvCfgWaGroup.value.trim(),
+    headline: uvCfgHeadline.value.trim() || UV_CONFIG.headline,
+    tagline: uvCfgTagline.value.trim() || UV_CONFIG.tagline,
+    hashtags: uvCfgHashtags.value.trim() || UV_CONFIG.hashtags,
+    schools: {
+      ssvm: { yt: uvSsvmYt.value.trim(), fb: uvSsvmFb.value.trim(), ig: uvSsvmIg.value.trim() },
+      xavier: { yt: uvXavierYt.value.trim(), fb: uvXavierFb.value.trim(), ig: uvXavierIg.value.trim() },
+      star: { yt: uvStarYt.value.trim(), fb: uvStarFb.value.trim(), ig: uvStarIg.value.trim() }
+    }
+  });
+  try { localStorage.setItem('sts_uv_config_v2', JSON.stringify(UV_CONFIG)); } catch (e) {}
+  callBackend('saveVideoSettings', UV_CONFIG, () => { updateUvCaptionPreview(); alert('Settings saved to Sheet!'); }, () => { updateUvCaptionPreview(); alert('Settings saved locally.'); });
+}
+
+function getSchoolKey_(school) { const s = String(school || '').toLowerCase(); if (s.includes('xavier')) return 'xavier'; if (s.includes('star')) return 'star'; return 'ssvm'; }
 function toggleUvAcademicFields() { uvAcademicRow.classList.toggle('hidden', uvContentType.value !== 'academic'); updateUvCaptionPreview(); }
+
 function buildUvMetadata() {
-  const contentType = uvContentType.value, videoType = uvVideoType.value, school = uvSchool.value, student = uvStudent.value.trim() || 'Student', cls = uvClass.value.trim(), sub = uvSubject.value.trim(), topic = uvTopic.value.trim() || 'Learning Showcase';
-  const platforms = ['YT','FB_PAGE','IG'].filter((_, i) => [uvPlatYT.checked, uvPlatFB.checked, uvPlatIG.checked][i]);
+  const contentType = uvContentType.value, videoType = uvVideoType.value, school = uvSchool.value;
+  const student = uvStudent.value.trim() || 'Student', cls = uvClass.value.trim(), sub = uvSubject.value.trim(), topic = uvTopic.value.trim() || 'Learning Showcase';
+  const sLinks = UV_CONFIG.schools[getSchoolKey_(school)] || {};
+  const platforms = ['YT','FB_PAGE','IG'].filter((_, i) => [sLinks.yt, sLinks.fb, sLinks.ig][i]);
   const title = contentType === 'academic' ? `${cls?'Class '+cls+' ':''}${sub?sub+' ':''}- ${topic} | ${student}` : `${topic} | ${school}`;
-  const desc = [UV_CONFIG.headline, contentType==='academic'?`Student: ${student} | Class: ${cls||'-'} | Subject: ${sub||'-'} | Topic: ${topic}`:`School: ${school} | Reel: ${topic}`, `Format: ${videoType} | Slots: ${UV_CONFIG.slots}`, UV_CONFIG.tagline, UV_CONFIG.hashtags].join('\n');
+  const desc = [UV_CONFIG.headline, contentType==='academic'?`Student: ${student} | Class: ${cls||'-'} | Subject: ${sub||'-'} | Topic: ${topic}`:`School: ${school} | Reel: ${topic}`, `Targets: ${platforms.length?platforms.join(', '):'Settings ରେ link ଦିଅନ୍ତୁ'} | Mode: ${UV_CONFIG.uploadMode}/${UV_CONFIG.deleteMode}`, UV_CONFIG.tagline, UV_CONFIG.hashtags].join('\n');
   return { contentType, videoType, school, student, cls, sub, topic, platforms, title, desc };
 }
 function updateUvCaptionPreview() { const m = buildUvMetadata(); uvCaptionPreview.value = `TITLE: ${m.title}\n\n${m.desc}`; }
+
 async function startResumableDriveUpload() {
   const file = uvFile.files && uvFile.files[0]; if (!file) return alert('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
-  if (!UV_CONFIG.workerSessionUrl) return alert('ପ୍ରଥମେ Settings ରେ Cloudflare Worker Session URL set କରନ୍ତୁ।');
-  const meta = buildUvMetadata(); if (!meta.platforms.length) return alert('ଅତି କମ୍‌ରେ ଗୋଟେ platform select କରନ୍ତୁ।');
+  if (!UV_CONFIG.workerSessionUrl) return alert('ପ୍ରଥମେ Settings (Master Password) ରେ Cloudflare Worker Session URL set କରନ୍ତୁ।');
+  const meta = buildUvMetadata();
   uvProgressWrap.classList.remove('hidden'); uvUploadBtn.disabled = true;
   try {
     const sessRes = await fetch(UV_CONFIG.workerSessionUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ folderId: UV_CONFIG.folderId, fileName: file.name, mimeType: file.type || 'video/mp4', size: file.size }) });
@@ -638,9 +762,10 @@ async function startResumableDriveUpload() {
       uvProgressTxt.textContent = `Upload: ${Math.round((offset/file.size)*100)}%`;
     }
     const fileId = (driveFile && driveFile.id) || sessJson.fileId || '';
-    callBackend('registerVideoQueue', { contentType: meta.contentType, videoType: meta.videoType, school: meta.school, studentName: meta.student, className: meta.cls, subject: meta.sub, topic: meta.topic, platforms: meta.platforms.join(','), title: meta.title, description: meta.desc, driveFileId: fileId, driveLink: fileId ? `https://drive.google.com/file/d/${fileId}/view` : '', uploadMode: uvUploadMode.value, deleteMode: uvDeleteMode.value, intervalHours: UV_CONFIG.intervalHours, timeSlots: UV_CONFIG.slots }, r => { uvUploadBtn.disabled = false; alert(`Queued! SlNo: ${r.slNo || 'Next'}`); uvFile.value = ''; }, err => { uvUploadBtn.disabled = false; alert('Queue save failed: ' + err); });
+    callBackend('registerVideoQueue', { contentType: meta.contentType, videoType: meta.videoType, school: meta.school, studentName: meta.student, className: meta.cls, subject: meta.sub, topic: meta.topic, platforms: meta.platforms.join(','), title: meta.title, description: meta.desc, driveFileId: fileId, driveLink: fileId ? `https://drive.google.com/file/d/${fileId}/view` : '', uploadMode: UV_CONFIG.uploadMode, deleteMode: UV_CONFIG.deleteMode, intervalHours: UV_CONFIG.intervalHours, timeSlots: UV_CONFIG.slots }, r => { uvUploadBtn.disabled = false; alert(`Queued! SlNo: ${r.slNo || 'Next'}`); uvFile.value = ''; }, err => { uvUploadBtn.disabled = false; alert('Queue save failed: ' + err); });
   } catch (err) { uvUploadBtn.disabled = false; alert('Upload failed: ' + (err && err.message || err)); }
 }
+
 function loadVideoQueue() {
   uvQueueList.innerHTML = '<div class="card">Loading queue...</div>';
   callBackend('getVideoQueue', {}, rows => {
@@ -648,13 +773,20 @@ function loadVideoQueue() {
     uvQueueList.innerHTML = uvQueueCache.length ? '' : '<div class="card">Queue ରେ କୌଣସି video ନାହିଁ।</div>';
     uvQueueCache.forEach((v, idx) => {
       const div = document.createElement('div'); div.className = 'item-card';
-      div.innerHTML = `<div class="meta-badge">#${v.slNo} • ${v.videoType} • ${v.verifyStatus} • ${v.uploadMode}/${v.deleteMode}</div><div style="font-weight:800;">${v.title}</div><div style="font-size:0.82rem; color:#cbd5e1; margin-top:4px;">Preview: ${v.driveLink?`<a href="${v.driveLink}" target="_blank" style="color:var(--gold);">Open Drive Video</a>`:'—'}</div><div style="font-size:0.8rem; color:#93c5fd; margin-top:4px;">YT: ${v.ytLink||'—'} | FB: ${v.fbLink||'—'} | IG: ${v.igLink||'—'}</div><div class="act-row"><button type="button" class="btn btn-sm btn-ok" onclick="approveVideoRow(${idx})">✅ Verify</button><button type="button" class="btn btn-sm btn-gold" onclick="postVideoNow(${idx})">📤 Post Now</button><button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button></div>`;
+      div.innerHTML = `<div class="meta-badge">#${v.slNo} • ${v.school} • ${v.videoType} • ${v.verifyStatus} • ${v.uploadMode}/${v.deleteMode}</div><div style="font-weight:800;">${v.title}</div><div style="font-size:0.82rem; color:#cbd5e1; margin-top:4px;">Preview: ${v.driveLink?`<a href="${v.driveLink}" target="_blank" style="color:var(--gold);">Open Drive Video</a>`:'—'}</div><div style="font-size:0.8rem; color:#93c5fd; margin-top:4px;">YT: ${v.ytLink||'—'} | FB: ${v.fbLink||'—'} | IG: ${v.igLink||'—'}</div><div class="act-row"><button type="button" class="btn btn-sm btn-ok" onclick="approveVideoRow(${idx})">✅ Verify</button><button type="button" class="btn btn-sm btn-gold" onclick="postVideoNow(${idx})">📤 Post Now</button><button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button></div>`;
       uvQueueList.appendChild(div);
     });
   });
 }
-function approveVideoRow(idx) { const v = uvQueueCache[idx]; if (v) callBackend('updateVideoQueueStatus', { rowIndex: v.rowIndex, verifyStatus: 'Approved' }, loadVideoQueue); }
-function postVideoNow(idx) { const v = uvQueueCache[idx]; if (!v || String(v.verifyStatus).toLowerCase() !== 'approved') return alert('ପ୍ରଥମେ Verify / Approve କରନ୍ତୁ।'); callBackend('dispatchVideoPost', { rowIndex: v.rowIndex }, loadVideoQueue); }
+
+function approveVideoRow(idx) {
+  const v = uvQueueCache[idx]; if (!v) return;
+  callBackend('updateVideoQueueStatus', { rowIndex: v.rowIndex, verifyStatus: 'Approved' }, () => {
+    if (String(v.uploadMode || UV_CONFIG.uploadMode).toLowerCase() === 'automatic') callBackend('dispatchVideoPost', { rowIndex: v.rowIndex }, loadVideoQueue);
+    else loadVideoQueue();
+  });
+}
+function postVideoNow(idx) { const v = uvQueueCache[idx]; if (!v || !['approved','verified'].includes(String(v.verifyStatus).toLowerCase())) return alert('ପ୍ରଥମେ Verify କରନ୍ତୁ।'); callBackend('dispatchVideoPost', { rowIndex: v.rowIndex }, loadVideoQueue); }
 function deleteVideoRow(idx) { const v = uvQueueCache[idx]; if (v && confirm('Drive file କୁ Trash କୁ move କରିବେ କି?')) callBackend('deleteVideoQueueRow', { rowIndex: v.rowIndex, driveFileId: v.driveFileId }, loadVideoQueue); }
 
 function updateBulkSummary(type) { const rows = type==='q'?pendingQRows:pendingGiftRows, map = type==='q'?qActionMap:gActionMap, el = document.getElementById(type==='q'?'qBulkSummary':'gBulkSummary'); let v=0,d=0; Object.values(map).forEach(a=>{if(a==='verify')v++;if(a==='delete')d++;}); el.innerHTML = `<span class="sum-pill">Total: ${rows.length}</span><span class="sum-pill">Verify: ${v}</span><span class="sum-pill">Delete: ${d}</span><span class="sum-pill">Pending: ${Math.max(0,rows.length-v-d)}</span>`; }
@@ -677,7 +809,7 @@ function deleteLearnQuestion(idx){ const q=learnCache[idx]; if(!q||!confirm('ଏ
 function triggerPrintHtml(html,pageCss){ printArea.innerHTML=`<style>${pageCss}</style>${html}`; const win=window.open('','_blank','width=960,height=700'); if(win&&win.document){ win.document.open(); win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Print Sheet</title><style>*{box-sizing:border-box;font-family:'Segoe UI',Nirmala UI,Noto Sans Oriya,sans-serif;color:#000;}body{margin:0;padding:6mm;background:#fff;}${pageCss}.two-up-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;width:100%;}.a5-sheet{border:1.5px solid #000;padding:6px 8px;min-height:194mm;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;}.a5-head{text-align:center;border-bottom:1.5px solid #000;padding-bottom:4px;margin-bottom:6px;}.a5-school{font-size:14px;font-weight:900;text-transform:uppercase;}.a5-exam{font-size:11.5px;font-weight:800;}.a5-meta{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;margin-top:3px;}.a5-body{flex:1;display:flex;flex-direction:column;gap:3px;}.a5-q{font-size:10.2px;line-height:1.32;margin-bottom:2px;break-inside:avoid;}.a5-opts{font-size:9.4px;line-height:1.22;padding-left:10px;}.learn-a4-sheet{border:1.5px solid #000;padding:8px 10px;background:#fff;}.learn-a4-head{text-align:center;border-bottom:1.5px solid #000;padding-bottom:5px;margin-bottom:8px;}.learn-a4-title{font-size:16px;font-weight:900;}.qa-table{width:100%;border-collapse:collapse;font-size:11.5px;}.qa-table tr{break-inside:avoid;}.qa-table th,.qa-table td{border:1px solid #333;padding:5px 7px;text-align:left;}</style></head><body>${html}<script>window.onload=function(){setTimeout(function(){window.print();},180);};<\/script></body></html>`); win.document.close(); return; } requestAnimationFrame(()=>setTimeout(()=>window.print(),140)); }
 function printLearnA4(){ const sel=[...document.querySelectorAll('.lnChk:checked')].map(e=>learnCache[+e.dataset.idx]).filter(Boolean); if(!sel.length)return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); triggerPrintHtml(`<div class="learn-a4-sheet"><div class="learn-a4-head"><div class="learn-a4-title">${lnSchool.selectedOptions[0].text}</div><div style="font-size:12px;font-weight:700;margin-top:3px;">Class: ${lnClass.value} | Total Q&A: ${sel.length}</div></div><table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${sel.map((q,i)=>`<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%;font-weight:700;">${q.answerText||(q.options&&q.options[q.correct])||''}</td></tr>`).join('')}</tbody></table></div>`,'@page{size:A4 portrait;margin:6mm;}'); }
 function loadCreateQs(){ callBackend('getVerifiedQuestions',{school:cqPickSchool.value,className:cqClass.value,subject:cqSubject.value,topic:cqTopic.value},list=>{ createCache=list||[]; createQList.innerHTML=createCache.length?'':'<div class="card">Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।</div>'; createCache.forEach((q,i)=>{const d=document.createElement('div');d.className='item-card q-chk-row';d.innerHTML=`<input type="checkbox" class="cqChk" data-idx="${i}" checked /><div><div style="font-weight:800;">${i+1}. ${q.question}</div><div style="font-size:0.82rem;color:#cbd5e1;">A) ${q.options.A} | B) ${q.options.B} | C) ${q.options.C} | D) ${q.options.D}</div></div>`;createQList.appendChild(d);}); }); }
-function printTwoUpA4(){ const sel=[...document.querySelectorAll('.cqChk:checked')].map(e=>createCache[+e.dataset.idx]).filter(Boolean); if(!sel.length)return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); const withOpt=document.querySelector('input[name="cqOptMode"]:checked').value==='with', qFont=sel.length<=25?'10.4px':'8.8px', qGap=sel.length<=25?'2px':'1px'; const head=`<div class="a5-head"><div class="a5-school">${cqPrintSchool.value}</div><div class="a5-exam">${cqExamTitle.value.trim()||'Third Monthly Exam'}</div><div class="a5-meta"><span>Class: ${cqClass.value}</span><span>Sub: ${cqSubject.value}</span><span>Full Mark: ${sel.length}</span></div></div>`; const body=`<div class="a5-body">`+sel.map((q,i)=>`<div class="a5-q" style="font-size:${qFont};margin-bottom:${qGap};"><b>${i+1}. ${q.question}</b>${withOpt?`<div class="a5-opts">A) ${q.options.A} &nbsp; B) ${q.options.B} &nbsp; C) ${q.options.C} &nbsp; D) ${q.options.D}</div>`:''}</div>`).join('')+`</div>`; const half=`<div class="a5-sheet">${head}${body}</div>`; triggerPrintHtml(`<div class="two-up-grid">${half}${half}</div>`,'@page{size:A4 landscape;margin:3mm;}'); }
+function printTwoUpA4(){ const sel=[...document.querySelectorAll('.cqChk:checked')].map(e=>createCache[+e.dataset.idx]).filter(Boolean); if(!sel.length)return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); const withOpt=document.querySelector('input[name="cqOptMode"]:checked').value==='with',qFont=sel.length<=25?'10.4px':'8.8px',qGap=sel.length<=25?'2px':'1px'; const head=`<div class="a5-head"><div class="a5-school">${cqPrintSchool.value}</div><div class="a5-exam">${cqExamTitle.value.trim()||'Third Monthly Exam'}</div><div class="a5-meta"><span>Class: ${cqClass.value}</span><span>Sub: ${cqSubject.value}</span><span>Full Mark: ${sel.length}</span></div></div>`; const body=`<div class="a5-body">`+sel.map((q,i)=>`<div class="a5-q" style="font-size:${qFont};margin-bottom:${qGap};"><b>${i+1}. ${q.question}</b>${withOpt?`<div class="a5-opts">A) ${q.options.A} &nbsp; B) ${q.options.B} &nbsp; C) ${q.options.C} &nbsp; D) ${q.options.D}</div>`:''}</div>`).join('')+`</div>`; const half=`<div class="a5-sheet">${head}${body}</div>`; triggerPrintHtml(`<div class="two-up-grid">${half}${half}</div>`,'@page{size:A4 landscape;margin:3mm;}'); }
 function printAnswerSheetA4(){ const sel=[...document.querySelectorAll('.cqChk:checked')].map(e=>createCache[+e.dataset.idx]).filter(Boolean); if(!sel.length)return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।'); triggerPrintHtml(`<div class="learn-a4-sheet"><div class="learn-a4-head"><div class="learn-a4-title">${cqPrintSchool.value}</div><div style="font-size:12px;font-weight:800;margin-top:2px;">${cqExamTitle.value.trim()||'Third Monthly Exam'} — Answer Sheet</div><div style="font-size:11px;font-weight:700;margin-top:2px;">Class: ${cqClass.value} | Sub: ${cqSubject.value} | Full Mark: ${sel.length}</div></div><table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${sel.map((q,i)=>`<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%;font-weight:700;">${q.correct}) ${q.answerText}</td></tr>`).join('')}</tbody></table></div>`,'@page{size:A4 portrait;margin:6mm;}'); }
 function loadWinners(){ winnersList.innerHTML='<div class="card">Loading...</div>'; callBackend('getWinners',{},list=>{ winnersList.innerHTML=(list&&list.length)?'':'<div class="card">କୌଣସି Winner record ନାହିଁ।</div>'; (list||[]).forEach(w=>{const d=document.createElement('div');d.className='item-card';d.innerHTML=`<b>🏅 ${w.name}</b> (Class ${w.className})<br><span style="color:var(--gold);font-weight:800;">Prize: ${w.prize}</span><br><small style="color:var(--muted);">${w.date} • ${w.details}</small>`;winnersList.appendChild(d);}); }); }
 function generatePassword(){ const role=pwdRoleSelect.value; callBackend('generatePassword',{role},res=>pwdStatusMsg.textContent=res&&res.ok?`Generated ${role} Password: ${res.password}`:(res&&res.error||'Generate failed.')); }
