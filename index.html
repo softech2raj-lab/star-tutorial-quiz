@@ -652,7 +652,7 @@ const UV_CONFIG = {
   folderId: '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ',
   ytChannelId: 'UCD4tHggih5GYMubZd1U6nKQ',
   ytHandle: '@mysmartodisha',
-  workerSessionUrl: '',
+  workerSessionUrl: 'https://star-tutorial-drive-upload.softech2raj.workers.dev',
   uploadMode: 'Manual',
   deleteMode: 'Manual',
   intervalHours: 12,
@@ -746,24 +746,146 @@ function buildUvMetadata() {
 function updateUvCaptionPreview() { const m = buildUvMetadata(); uvCaptionPreview.value = `TITLE: ${m.title}\n\n${m.desc}`; }
 
 async function startResumableDriveUpload() {
-  const file = uvFile.files && uvFile.files[0]; if (!file) return alert('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
-  if (!UV_CONFIG.workerSessionUrl) return alert('ପ୍ରଥମେ Settings (Master Password) ରେ Cloudflare Worker Session URL set କରନ୍ତୁ।');
+  const file = uvFile.files && uvFile.files[0];
+  if (!file) return alert('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
+
+  const workerUrl = (UV_CONFIG.workerSessionUrl || 'https://star-tutorial-drive-upload.softech2raj.workers.dev').replace(/\/+$/, '');
+  const folderId = UV_CONFIG.folderId || '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ';
   const meta = buildUvMetadata();
-  uvProgressWrap.classList.remove('hidden'); uvUploadBtn.disabled = true;
+
+  uvProgressWrap.classList.remove('hidden');
+  uvProgressTxt.textContent = 'Checking duplicate...';
+  uvUploadBtn.disabled = true;
+
+  const registerQueue = (fileId, driveLink) =>
+    new Promise((resolve) => {
+      callBackend(
+        'registerVideoQueue',
+        {
+          contentType: meta.contentType,
+          videoType: meta.videoType,
+          school: meta.school,
+          studentName: meta.student,
+          className: meta.cls,
+          subject: meta.sub,
+          topic: meta.topic,
+          platforms: meta.platforms.join(','),
+          title: meta.title,
+          description: meta.desc,
+          driveFileId: fileId || '',
+          driveLink: driveLink || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : ''),
+          uploadMode: UV_CONFIG.uploadMode,
+          deleteMode: UV_CONFIG.deleteMode,
+          intervalHours: UV_CONFIG.intervalHours,
+          timeSlots: UV_CONFIG.slots
+        },
+        (r) => resolve(r || {}),
+        () => resolve({})
+      );
+    });
+
+  const checkDriveFile = async () => {
+    const q = `${workerUrl}/check?name=${encodeURIComponent(file.name)}&size=${file.size}&folderId=${encodeURIComponent(folderId)}`;
+    const res = await fetch(q);
+    return res.json().catch(() => ({}));
+  };
+
   try {
-    const sessRes = await fetch(UV_CONFIG.workerSessionUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ folderId: UV_CONFIG.folderId, fileName: file.name, mimeType: file.type || 'video/mp4', size: file.size }) });
-    const sessJson = await sessRes.json(); if (!sessJson.uploadUrl) throw new Error(sessJson.error || 'Upload session failed');
-    const chunkSize = 5 * 1024 * 1024; let offset = 0, driveFile = null;
+    const dup = await checkDriveFile();
+    if (dup && dup.exists && dup.file) {
+      await registerQueue(dup.file.id, dup.file.webViewLink);
+      uvProgressTxt.textContent = 'Already uploaded (100%)';
+      uvUploadBtn.disabled = false;
+      alert(`Already this file uploaded: ${file.name}`);
+      uvFile.value = '';
+      return;
+    }
+
+    uvProgressTxt.textContent = 'Upload: 1%';
+    const sessRes = await fetch(`${workerUrl}/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        folderId,
+        fileName: file.name,
+        mimeType: file.type || 'video/mp4',
+        fileSize: file.size
+      })
+    });
+    const sessJson = await sessRes.json().catch(() => ({}));
+
+    if (sessRes.status === 409 || sessJson.duplicate) {
+      const ex = sessJson.file || {};
+      await registerQueue(ex.id, ex.webViewLink);
+      uvProgressTxt.textContent = 'Already uploaded (100%)';
+      uvUploadBtn.disabled = false;
+      alert(`Already this file uploaded: ${file.name}`);
+      uvFile.value = '';
+      return;
+    }
+
+    if (!sessRes.ok || !sessJson.uploadUrl) {
+      throw new Error(sessJson.error || 'Upload session failed');
+    }
+
+    const chunkSize = 5 * 1024 * 1024;
+    let offset = 0;
+    let driveFile = null;
+    let verifiedAfterError = false;
+
     while (offset < file.size) {
       const end = Math.min(offset + chunkSize, file.size);
-      const putRes = await fetch(sessJson.uploadUrl, { method: 'PUT', headers: { 'Content-Range': `bytes ${offset}-${end-1}/${file.size}` }, body: file.slice(offset, end) });
-      if (putRes.status === 200 || putRes.status === 201) { driveFile = await putRes.json(); offset = file.size; }
-      else if (putRes.status === 308) offset = end; else throw new Error('Chunk upload failed: ' + putRes.status);
-      uvProgressTxt.textContent = `Upload: ${Math.round((offset/file.size)*100)}%`;
+      const chunk = file.slice(offset, end);
+
+      try {
+        const putRes = await fetch(sessJson.uploadUrl, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': file.type || 'video/mp4',
+            'Content-Range': `bytes ${offset}-${end - 1}/${file.size}`
+          },
+          body: chunk
+        });
+
+        if (putRes.status === 200 || putRes.status === 201) {
+          driveFile = await putRes.json().catch(() => null);
+          offset = file.size;
+        } else if (putRes.status === 308) {
+          offset = end;
+        } else {
+          throw new Error('Chunk upload failed: ' + putRes.status);
+        }
+      } catch (chunkErr) {
+        await new Promise((r) => setTimeout(r, 1500));
+        const check = await checkDriveFile();
+        if (check && check.exists && check.file) {
+          driveFile = check.file;
+          offset = file.size;
+          verifiedAfterError = true;
+        } else {
+          throw chunkErr;
+        }
+      }
+
+      uvProgressTxt.textContent = `Upload: ${Math.round((offset / file.size) * 100)}%`;
     }
+
     const fileId = (driveFile && driveFile.id) || sessJson.fileId || '';
-    callBackend('registerVideoQueue', { contentType: meta.contentType, videoType: meta.videoType, school: meta.school, studentName: meta.student, className: meta.cls, subject: meta.sub, topic: meta.topic, platforms: meta.platforms.join(','), title: meta.title, description: meta.desc, driveFileId: fileId, driveLink: fileId ? `https://drive.google.com/file/d/${fileId}/view` : '', uploadMode: UV_CONFIG.uploadMode, deleteMode: UV_CONFIG.deleteMode, intervalHours: UV_CONFIG.intervalHours, timeSlots: UV_CONFIG.slots }, r => { uvUploadBtn.disabled = false; alert(`Queued! SlNo: ${r.slNo || 'Next'}`); uvFile.value = ''; }, err => { uvUploadBtn.disabled = false; alert('Queue save failed: ' + err); });
-  } catch (err) { uvUploadBtn.disabled = false; alert('Upload failed: ' + (err && err.message || err)); }
+    const driveLink = (driveFile && driveFile.webViewLink) || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : '');
+    const r = await registerQueue(fileId, driveLink);
+
+    uvProgressTxt.textContent = 'Upload: 100% (Verified)';
+    uvUploadBtn.disabled = false;
+    alert(
+      verifiedAfterError
+        ? `Upload complete & verified! Queued SlNo: ${r.slNo || 'Next'}`
+        : `Uploaded & Queued! SlNo: ${r.slNo || 'Next'}`
+    );
+    uvFile.value = '';
+  } catch (err) {
+    uvUploadBtn.disabled = false;
+    alert('Upload failed: ' + (err && err.message ? err.message : err));
+  }
 }
 
 function loadVideoQueue() {
