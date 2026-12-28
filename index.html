@@ -21,7 +21,7 @@
     --border: #3b82f6;
   }
 
-  * {
+  *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -70,6 +70,8 @@
   .btn-blue { background: linear-gradient(180deg, #38bdf8, #1d4ed8); color: #fff; }
   .btn-ghost { background: #16265c; border: 1.5px solid #4c6fd8; color: #e2e8f0; }
   .btn-sm { padding: 7px 12px; width: auto; margin-top: 0; font-size: 0.82rem; border-radius: 999px; }
+  .uv-nav-btn.uv-tab-active, .uv-sub-btn.active { outline: 2px solid #fff; filter: brightness(1.12); transform: translateY(-1px); }
+  .uv-card-expanded { border: 2px solid var(--gold) !important; padding: 16px !important; }
   .item-card { background: var(--card-2); border: 1.5px solid #3b82f6; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
   .meta-badge { display: inline-block; background: #071233; color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
   .q-chk-row { display: flex; gap: 10px; align-items: flex-start; }
@@ -285,15 +287,15 @@
     </div>
   </div>
 
-  <!-- UPLOAD VIDEO (PLATFORMS & MODES IN SETTINGS) -->
+  <!-- UPLOAD VIDEO (SIMPLIFIED INTAKE + 4 VERIFY SUB-TABS + SETTINGS) -->
   <div id="tUploadVideo" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
         <div class="card-title" style="margin:0;">🎬 Upload Video Queue (@mysmartodisha)</div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-blue" id="uvSubBtnIntake" onclick="switchUvSubTab('uvIntake', this)">📤 Upload</button>
-          <button type="button" class="btn btn-sm btn-ghost" id="uvSubBtnQueue" onclick="openUvVerifyLocked(this)">📋 Verify & Post</button>
-          <button type="button" class="btn btn-sm btn-gold" id="uvSubBtnSettings" onclick="openUvSettingsLocked(this)">🔐 Settings</button>
+          <button type="button" class="btn btn-sm btn-blue uv-nav-btn uv-tab-active" id="uvNavUpload" onclick="switchUvTopTab('uvIntake')">📤 Upload</button>
+          <button type="button" class="btn btn-sm btn-ghost uv-nav-btn" id="uvNavVerify" onclick="openVerifyAndPostTab('uvSubVideos')">📋 Verify &amp; Post</button>
+          <button type="button" class="btn btn-sm btn-gold uv-nav-btn" id="uvNavSettings" onclick="openUvSettingsLocked(this)">🔐 Settings</button>
         </div>
       </div>
     </div>
@@ -302,39 +304,66 @@
       <div class="card">
         <div class="card-title">📤 Direct-to-Drive Video Intake</div>
         <div class="row2">
-          <div><label>Content Type</label><select id="uvContentType" onchange="toggleUvAcademicFields()"><option value="academic">Academic / Quiz Video</option><option value="other_reel">Other Reel / Event Video</option></select></div>
-          <div><label>Video Type</label><select id="uvVideoType" onchange="updateUvCaptionPreview()"><option value="Short Video">Short Video (9:16)</option><option value="Normal Video">Normal Video (16:9)</option></select></div>
+          <div>
+            <label>Video Type</label>
+            <select id="uvVideoType">
+              <option value="Daily Exam" selected>Daily Exam</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Other Video">Other Video</option>
+            </select>
+          </div>
+          <div>
+            <label>School</label>
+            <select id="uvSchool">
+              <option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option>
+              <option value="St. Xavier's International Play School">St. Xavier's International Play School</option>
+              <option value="Star Tutorial">Star Tutorial</option>
+            </select>
+          </div>
         </div>
         <div class="row2">
-          <div><label>School</label><select id="uvSchool" onchange="updateUvCaptionPreview()"><option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option><option value="St. Xavier's International Play School">St. Xavier's International Play School</option><option value="Star Tutorial">Star Tutorial</option></select></div>
-          <div id="uvStudentWrap"><label>Student Name</label><input id="uvStudent" placeholder="ପିଲାର ନାଁ" oninput="updateUvCaptionPreview()" /></div>
+          <div id="uvStudentWrap"><label>Student Name</label><input id="uvStudent" placeholder="ପିଲାର ନାଁ" /></div>
+          <div><label>Class</label><input id="uvClass" placeholder="e.g. 5 / 8 / UKG" /></div>
         </div>
         <div class="row2" id="uvAcademicRow">
-          <div><label>Class</label><input id="uvClass" placeholder="e.g. 5 / 8 / UKG" oninput="updateUvCaptionPreview()" /></div>
-          <div><label>Subject</label><input id="uvSubject" placeholder="e.g. Math / English / GK" oninput="updateUvCaptionPreview()" /></div>
+          <div><label>Subject</label><input id="uvSubject" placeholder="e.g. Math / English / GK" /></div>
+          <div id="uvTopicWrap"><label>Topic / Event Title</label><input id="uvTopic" placeholder="Topic ବା Reel ବିଷୟ" /></div>
         </div>
-        <div id="uvTopicWrap"><label>Topic / Event Title</label><input id="uvTopic" placeholder="Topic ବା Reel ବିଷୟ" oninput="updateUvCaptionPreview()" /></div>
 
-        <label>Video File (MP4 / MOV)</label>
+        <label>Target Platforms</label>
+        <div class="act-row">
+          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatYT" checked /> YouTube (@mysmartodisha)</label>
+          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatFB" checked /> Facebook Page</label>
+          <label class="act-pill verify-on"><input type="checkbox" id="uvPlatIG" checked /> Instagram</label>
+        </div>
+
+        <label>Video File (MP4 / MOV — No compression required)</label>
         <input id="uvFile" type="file" accept="video/*" />
         <div id="uvProgressWrap" class="hidden" style="margin-top:8px;">
           <div class="summary-bar"><span class="sum-pill" id="uvProgressTxt">Upload: 0%</span></div>
         </div>
 
-        <label>Auto-Generated Title & Description Preview</label>
-        <textarea id="uvCaptionPreview" readonly></textarea>
         <button type="button" class="btn btn-ok" id="uvUploadBtn" onclick="startResumableDriveUpload()">🚀 Upload Video to Drive Queue</button>
       </div>
     </div>
 
-    <div id="uvQueue" class="uv-subpane hidden">
+    <div id="uvVerifyWrap" class="uv-subpane hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div class="card-title" style="margin:0;">📋 VideoQueue — Verify, Post & Links (Staff Locked)</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-ok uv-sub-btn active" data-uv-sub="uvSubVideos" onclick="switchVerifySubTab('uvSubVideos')">🎥 Videos</button>
+            <button type="button" class="btn btn-sm btn-ghost uv-sub-btn" data-uv-sub="uvSubQueue" onclick="switchVerifySubTab('uvSubQueue')">⏳ Queue (<span id="uvQueueCount">0</span>)</button>
+            <button type="button" class="btn btn-sm btn-ghost uv-sub-btn" data-uv-sub="uvSubPublished" onclick="switchVerifySubTab('uvSubPublished')">✅ Published</button>
+            <button type="button" class="btn btn-sm btn-ghost uv-sub-btn" data-uv-sub="uvSubDeleted" onclick="switchVerifySubTab('uvSubDeleted')">🗑️ Deleted</button>
+          </div>
           <button type="button" class="btn btn-sm btn-blue" onclick="loadVideoQueue()">🔄 Refresh</button>
         </div>
       </div>
-      <div id="uvQueueList"></div>
+
+      <div id="uvSubVideos"><div id="uvVideosList"></div></div>
+      <div id="uvSubQueue" class="hidden"><div id="uvQueueList"></div></div>
+      <div id="uvSubPublished" class="hidden"><div id="uvPublishedList"></div></div>
+      <div id="uvSubDeleted" class="hidden"><div id="uvDeletedList"></div></div>
     </div>
 
     <div id="uvSettings" class="uv-subpane hidden">
@@ -345,7 +374,17 @@
           <div><label>Delete Mode (After Upload)</label><select id="uvCfgDeleteMode"><option value="Manual">Manual</option><option value="Automatic">Automatic (Move to Trash)</option></select></div>
         </div>
         <div class="row2">
-          <div><label>Default Interval (Hours)</label><input id="uvCfgInterval" type="number" value="12" min="1" max="168" /></div>
+          <div><label>Default Interval (Hours)</label><input id="uvCfgInterval" type="number" value="12" min="0" max="168" /></div>
+          <div><label>Default Interval (Minutes)</label><input id="uvCfgIntervalMinutes" type="number" value="0" min="0" max="1440" /></div>
+        </div>
+        <div class="row2">
+          <div>
+            <label>Interval Unit</label>
+            <select id="uvCfgIntervalUnit">
+              <option value="hours" selected>Hours</option>
+              <option value="minutes">Minutes</option>
+            </select>
+          </div>
           <div><label>Daily Time Slots (IST)</label><input id="uvCfgSlots" value="07:30, 13:00, 18:30" /></div>
         </div>
         <div class="row2">
@@ -377,9 +416,10 @@
 
         <label>WhatsApp Group Link (Reference / Notify)</label><input id="uvCfgWaGroup" placeholder="https://chat.whatsapp.com/..." />
         <label>Headline Prefix</label><input id="uvCfgHeadline" value="Star Tutorial Quiz | @mysmartodisha" />
+        <label>Default Description Prefix</label><input id="uvCfgDefaultDesc" value="Smart School Learning Showcase" />
         <label>Tagline / Footer Credit</label><input id="uvCfgTagline" value="SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883" />
         <label>Default Hashtags</label><input id="uvCfgHashtags" value="#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation" />
-        <button type="button" class="btn btn-gold" onclick="saveUvSettings()">✅ OK & Save Settings</button>
+        <button type="button" class="btn btn-gold" onclick="saveUvSettings()">✅ OK &amp; Save Settings</button>
       </div>
     </div>
   </div>
@@ -586,12 +626,12 @@ function callBackend(action, payload, onSuccess, onError) {
 }
 
 function verifyRolePassword(role, onVerified) {
-  if (unlockedRoles.has(role) || unlockedRoles.has('MASTER')) return onVerified();
-  const pwd = prompt(`${role} Password Enter କରନ୍ତୁ:`); if (!pwd) return;
+  if (unlockedRoles.has(role) || unlockedRoles.has('MASTER') || hasValidUvAuth_()) return onVerified();
+  const pwd = prompt(`${role} Password Enter କରନ୍ତୁ (6 ଘଣ୍ଟା ପାଇଁ valid ରହିବ):`); if (!pwd) return;
   callBackend('verifyPassword', { role, password: pwd }, res => {
     if (!res || !res.ok) return alert(`ଭୁଲ୍ ${role} Password!`);
     unlockedRoles.add(role);
-    if (res.matchedRole === 'MASTER') unlockedRoles.add('MASTER');
+    if (res.matchedRole === 'MASTER') grantUvAuth6Hours_();
     onVerified();
   }, () => alert('Password verify ହୋଇପାରିଲା ନାହିଁ।'));
 }
@@ -604,8 +644,11 @@ function restoreAddQMeta() { try { const m = JSON.parse(localStorage.getItem(STO
 
 window.addEventListener('DOMContentLoaded', () => {
   ['aq','ln','qz','de'].forEach(p => syncClassDropdown(p==='qz'?'qzSchool':p+'School', p+'Class'));
-  syncClassDropdown('cqPickSchool','cqClass'); applySchoolBg('SSVM'); restoreAddQMeta(); restoreUvConfig(); updateUvCaptionPreview(); loadDailyStudents();
-  try { const savedTab = localStorage.getItem(STORAGE_TAB_KEY); if (savedTab && document.getElementById(savedTab)) openTab(savedTab, document.querySelector(`.cap[data-tab="${savedTab}"]`), true); } catch (e) {}
+  syncClassDropdown('cqPickSchool','cqClass'); applySchoolBg('SSVM'); restoreAddQMeta(); restoreUvConfig(); hydrateUvIntakeDefaults_(); loadDailyStudents();
+  try {
+    const savedTab = localStorage.getItem(STORAGE_TAB_KEY);
+    if (savedTab && document.getElementById(savedTab)) openTab(savedTab, document.querySelector(`.cap[data-tab="${savedTab}"]`), true);
+  } catch (e) {}
 });
 
 function loadDailyStudents() { deStudentSelect.innerHTML = '<option value="">Loading students...</option>'; callBackend('getClassStudents', { school: deSchool.value, className: deClass.value }, names => { deStudentSelect.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + (names||[]).map(n=>`<option value="${n}">${n}</option>`).join(''); }, () => { deStudentSelect.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>'; }); }
@@ -632,7 +675,13 @@ function openTab(id, btn, skipLock) {
     if (id === 'tCreateQ') refreshTopics('cq');
     if (id === 'tQuiz') refreshTopics('qz');
     if (id === 'tDaily') loadDailyStudents();
-    if (id === 'tUploadVideo') { switchUvSubTab('uvIntake', document.getElementById('uvSubBtnIntake')); updateUvCaptionPreview(); }
+    if (id === 'tUploadVideo') {
+      hydrateUvIntakeDefaults_();
+      const st = getUvNavState_();
+      if (st.topTab === 'uvVerifyWrap' && hasValidUvAuth_()) openVerifyAndPostTab(st.subTab || 'uvSubVideos', true);
+      else if (st.topTab === 'uvSettings' && hasValidUvAuth_()) openUvSettingsLocked(null, true);
+      else switchUvTopTab('uvIntake');
+    }
   };
   if (!skipLock && OFFICE_LOCKED_TABS.has(id)) return verifyOfficePassword(proceed);
   proceed();
@@ -647,7 +696,12 @@ function saveNewQuestion() {
   callBackend('addQuestion', payload, r => { isSavingQuestion = false; aqSaveBtn.disabled = false; alert('Saved (Pending) Sl no: ' + (r&&r.slNo||'Next')); ['aqText','aqOpt1','aqOpt2','aqOpt3','aqOpt4'].forEach(i=>document.getElementById(i).value=''); restoreAddQMeta(); }, err => { isSavingQuestion = false; aqSaveBtn.disabled = false; alert('Save failed: ' + err); });
 }
 
-/* ---- UPLOAD VIDEO + SCHOOL-WISE SETTINGS ---- */
+/* ---- UPLOAD VIDEO + 4 SUB-TABS + EXPANDABLE VERIFY + REVERSE PUBLISHED ---- */
+const UV_AUTH_STORAGE_KEY = 'sts_uv_auth_v1';
+const UV_STATE_STORAGE_KEY = 'sts_uv_nav_state_v1';
+const UV_CFG_STORAGE_KEY = 'sts_uv_config_v2';
+const UV_AUTH_TTL_MS = 6 * 60 * 60 * 1000;
+
 const UV_CONFIG = {
   folderId: '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ',
   ytChannelId: 'UCD4tHggih5GYMubZd1U6nKQ',
@@ -656,46 +710,122 @@ const UV_CONFIG = {
   uploadMode: 'Manual',
   deleteMode: 'Manual',
   intervalHours: 12,
+  intervalMinutes: 0,
+  intervalUnit: 'hours',
   slots: '07:30, 13:00, 18:30',
   whatsappGroupLink: '',
   headline: 'Star Tutorial Quiz | @mysmartodisha',
+  defaultDescPrefix: 'Smart School Learning Showcase',
   tagline: "SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883",
   hashtags: '#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation',
+  ytPrivacyStatus: 'public',
   schools: { ssvm: { yt:'', fb:'', ig:'' }, xavier: { yt:'', fb:'', ig:'' }, star: { yt:'', fb:'', ig:'' } }
 };
+
+let uvSettingsUnlocked = false;
 let uvQueueCache = [];
+let uvExpandedVerifyIdx = null;
+const uvVerifyDrafts = {};
+
+function hasValidUvAuth_() {
+  if (uvSettingsUnlocked || unlockedRoles.has('MASTER')) return true;
+  try {
+    const raw = JSON.parse(localStorage.getItem(UV_AUTH_STORAGE_KEY) || 'null');
+    if (raw && raw.expiresAt && Date.now() < Number(raw.expiresAt)) {
+      uvSettingsUnlocked = true;
+      unlockedRoles.add('MASTER');
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function grantUvAuth6Hours_() {
+  uvSettingsUnlocked = true;
+  unlockedRoles.add('MASTER');
+  try {
+    localStorage.setItem(UV_AUTH_STORAGE_KEY, JSON.stringify({ ok: true, expiresAt: Date.now() + UV_AUTH_TTL_MS }));
+  } catch (e) {}
+}
+
+function saveUvNavState_(topTab, subTab) {
+  try { localStorage.setItem(UV_STATE_STORAGE_KEY, JSON.stringify({ topTab: topTab || 'uvIntake', subTab: subTab || 'uvSubVideos' })); } catch (e) {}
+}
+
+function getUvNavState_() {
+  try { return JSON.parse(localStorage.getItem(UV_STATE_STORAGE_KEY) || 'null') || {}; } catch (e) { return {}; }
+}
+
+function setActiveTopNavButton_(topTab) {
+  const map = { uvIntake: 'uvNavUpload', uvVerifyWrap: 'uvNavVerify', uvSettings: 'uvNavSettings' };
+  Object.values(map).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('uv-tab-active');
+  });
+  const active = document.getElementById(map[topTab]);
+  if (active) active.classList.add('uv-tab-active');
+}
+
+function hydrateUvIntakeDefaults_() {
+  if (uvVideoType && !uvVideoType.value) uvVideoType.value = 'Daily Exam';
+}
+
+function switchUvTopTab(topTabId) {
+  document.querySelectorAll('.uv-subpane').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById(topTabId);
+  if (target) target.classList.remove('hidden');
+  setActiveTopNavButton_(topTabId);
+  const st = getUvNavState_();
+  saveUvNavState_(topTabId, st.subTab || 'uvSubVideos');
+}
+
+function openVerifyAndPostTab(subTabId, skipPrompt) {
+  const proceed = () => {
+    switchUvTopTab('uvVerifyWrap');
+    switchVerifySubTab(subTabId || getUvNavState_().subTab || 'uvSubVideos');
+  };
+  if (skipPrompt || hasValidUvAuth_()) return proceed();
+  verifyRolePassword('MASTER', proceed);
+}
+
+function switchVerifySubTab(subId) {
+  const tabs = ['uvSubVideos', 'uvSubQueue', 'uvSubPublished', 'uvSubDeleted'];
+  tabs.forEach(id => {
+    const pane = document.getElementById(id);
+    if (pane) pane.classList.toggle('hidden', id !== subId);
+    const btn = document.querySelector(`[data-uv-sub="${id}"]`);
+    if (btn) btn.classList.toggle('active', id === subId);
+  });
+  saveUvNavState_('uvVerifyWrap', subId);
+  loadVideoQueue();
+}
 
 function applySettingsObj_(s) {
   if (!s || typeof s !== 'object') return;
-  Object.assign(UV_CONFIG, s);
+  const copy = Object.assign({}, s);
+  delete copy.ytPrivacyStatus;
+  Object.assign(UV_CONFIG, copy);
+  UV_CONFIG.ytPrivacyStatus = 'public';
   UV_CONFIG.schools = Object.assign({ ssvm:{yt:'',fb:'',ig:''}, xavier:{yt:'',fb:'',ig:''}, star:{yt:'',fb:'',ig:''} }, s.schools || {});
 }
 
 function restoreUvConfig() {
-  try { const raw = localStorage.getItem('sts_uv_config_v2'); if (raw) applySettingsObj_(JSON.parse(raw)); } catch (e) {}
+  try { const raw = localStorage.getItem(UV_CFG_STORAGE_KEY); if (raw) applySettingsObj_(JSON.parse(raw)); } catch (e) {}
   callBackend('getVideoSettings', {}, remote => {
     if (remote && Object.keys(remote).length) {
       applySettingsObj_(remote);
-      try { localStorage.setItem('sts_uv_config_v2', JSON.stringify(UV_CONFIG)); } catch (e) {}
-      updateUvCaptionPreview();
+      try { localStorage.setItem(UV_CFG_STORAGE_KEY, JSON.stringify(UV_CONFIG)); } catch (e) {}
     }
   }, () => {});
 }
 
-function switchUvSubTab(id, btn) {
-  document.querySelectorAll('.uv-subpane').forEach(p => p.classList.add('hidden'));
-  const t = document.getElementById(id); if (t) t.classList.remove('hidden');
-  if (btn) { document.querySelectorAll('#tUploadVideo .card .btn-sm').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-  if (id === 'uvQueue') loadVideoQueue();
-}
-
-function openUvVerifyLocked(btn) { verifyRolePassword('STAFF', () => switchUvSubTab('uvQueue', btn)); }
-
-function openUvSettingsLocked(btn) {
-  verifyRolePassword('MASTER', () => {
+function openUvSettingsLocked(btn, skipPrompt) {
+  const proceed = () => {
     uvCfgUploadMode.value = UV_CONFIG.uploadMode || 'Manual';
     uvCfgDeleteMode.value = UV_CONFIG.deleteMode || 'Manual';
-    uvCfgInterval.value = UV_CONFIG.intervalHours || 12;
+    uvCfgInterval.value = UV_CONFIG.intervalHours ?? 12;
+    uvCfgIntervalMinutes.value = UV_CONFIG.intervalMinutes ?? 0;
+    uvCfgIntervalUnit.value = UV_CONFIG.intervalUnit || 'hours';
     uvCfgSlots.value = UV_CONFIG.slots || '07:30, 13:00, 18:30';
     uvCfgFolderId.value = UV_CONFIG.folderId || '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ';
     uvCfgYtChannel.value = UV_CONFIG.ytChannelId || 'UCD4tHggih5GYMubZd1U6nKQ';
@@ -704,21 +834,30 @@ function openUvSettingsLocked(btn) {
     uvXavierYt.value = UV_CONFIG.schools.xavier.yt || ''; uvXavierFb.value = UV_CONFIG.schools.xavier.fb || ''; uvXavierIg.value = UV_CONFIG.schools.xavier.ig || '';
     uvStarYt.value = UV_CONFIG.schools.star.yt || ''; uvStarFb.value = UV_CONFIG.schools.star.fb || ''; uvStarIg.value = UV_CONFIG.schools.star.ig || '';
     uvCfgWaGroup.value = UV_CONFIG.whatsappGroupLink || '';
-    uvCfgHeadline.value = UV_CONFIG.headline || ''; uvCfgTagline.value = UV_CONFIG.tagline || ''; uvCfgHashtags.value = UV_CONFIG.hashtags || '';
-    switchUvSubTab('uvSettings', btn);
-  });
+    uvCfgHeadline.value = UV_CONFIG.headline || '';
+    uvCfgDefaultDesc.value = UV_CONFIG.defaultDescPrefix || '';
+    uvCfgTagline.value = UV_CONFIG.tagline || '';
+    uvCfgHashtags.value = UV_CONFIG.hashtags || '';
+    switchUvTopTab('uvSettings');
+  };
+  if (skipPrompt || hasValidUvAuth_()) return proceed();
+  verifyRolePassword('MASTER', proceed);
 }
 
 function saveUvSettings() {
   applySettingsObj_({
-    uploadMode: uvCfgUploadMode.value, deleteMode: uvCfgDeleteMode.value,
-    intervalHours: Math.max(1, Number(uvCfgInterval.value || 12)),
+    uploadMode: uvCfgUploadMode.value,
+    deleteMode: uvCfgDeleteMode.value,
+    intervalHours: Math.max(0, Number(uvCfgInterval.value || 0)),
+    intervalMinutes: Math.max(0, Number(uvCfgIntervalMinutes.value || 0)),
+    intervalUnit: uvCfgIntervalUnit.value || 'hours',
     slots: uvCfgSlots.value.trim() || '07:30, 13:00, 18:30',
     folderId: uvCfgFolderId.value.trim() || UV_CONFIG.folderId,
     ytChannelId: uvCfgYtChannel.value.trim() || UV_CONFIG.ytChannelId,
     workerSessionUrl: uvCfgWorkerUrl.value.trim(),
     whatsappGroupLink: uvCfgWaGroup.value.trim(),
     headline: uvCfgHeadline.value.trim() || UV_CONFIG.headline,
+    defaultDescPrefix: uvCfgDefaultDesc.value.trim(),
     tagline: uvCfgTagline.value.trim() || UV_CONFIG.tagline,
     hashtags: uvCfgHashtags.value.trim() || UV_CONFIG.hashtags,
     schools: {
@@ -727,66 +866,103 @@ function saveUvSettings() {
       star: { yt: uvStarYt.value.trim(), fb: uvStarFb.value.trim(), ig: uvStarIg.value.trim() }
     }
   });
-  try { localStorage.setItem('sts_uv_config_v2', JSON.stringify(UV_CONFIG)); } catch (e) {}
-  callBackend('saveVideoSettings', UV_CONFIG, () => { updateUvCaptionPreview(); alert('Settings saved to Sheet!'); }, () => { updateUvCaptionPreview(); alert('Settings saved locally.'); });
+  try { localStorage.setItem(UV_CFG_STORAGE_KEY, JSON.stringify(UV_CONFIG)); } catch (e) {}
+  callBackend('saveVideoSettings', UV_CONFIG, () => { alert('Settings saved to Sheet!'); }, () => { alert('Settings saved locally.'); });
 }
 
 function getSchoolKey_(school) { const s = String(school || '').toLowerCase(); if (s.includes('xavier')) return 'xavier'; if (s.includes('star')) return 'star'; return 'ssvm'; }
-function toggleUvAcademicFields() { uvAcademicRow.classList.toggle('hidden', uvContentType.value !== 'academic'); updateUvCaptionPreview(); }
 
-function buildUvMetadata() {
-  const contentType = uvContentType.value, videoType = uvVideoType.value, school = uvSchool.value;
-  const student = uvStudent.value.trim() || 'Student', cls = uvClass.value.trim(), sub = uvSubject.value.trim(), topic = uvTopic.value.trim() || 'Learning Showcase';
-  const sLinks = UV_CONFIG.schools[getSchoolKey_(school)] || {};
-  const platforms = ['YT','FB_PAGE','IG'].filter((_, i) => [sLinks.yt, sLinks.fb, sLinks.ig][i]);
-  const title = contentType === 'academic' ? `${cls?'Class '+cls+' ':''}${sub?sub+' ':''}- ${topic} | ${student}` : `${topic} | ${school}`;
-  const desc = [UV_CONFIG.headline, contentType==='academic'?`Student: ${student} | Class: ${cls||'-'} | Subject: ${sub||'-'} | Topic: ${topic}`:`School: ${school} | Reel: ${topic}`, `Targets: ${platforms.length?platforms.join(', '):'Settings ରେ link ଦିଅନ୍ତୁ'} | Mode: ${UV_CONFIG.uploadMode}/${UV_CONFIG.deleteMode}`, UV_CONFIG.tagline, UV_CONFIG.hashtags].join('\n');
-  return { contentType, videoType, school, student, cls, sub, topic, platforms, title, desc };
+function buildAutoTags_(school, cls, sub, topic) {
+  const tags = [];
+  const sNorm = String(school || '').toLowerCase();
+  if (sNorm.includes('saraswati') || sNorm.includes('ssvm') || sNorm.includes('ଶିଶୁ')) tags.push('#ShishuMandirEducation', '#SaraswatiShishuVidyaMandir');
+  else if (sNorm.includes('xavier')) tags.push('#StXavierInternational', '#XavierEducation');
+  else if (sNorm.includes('star')) tags.push('#StarTutorial');
+  const cleanCls = String(cls || '').replace(/class/i, '').trim().replace(/\s+/g, '');
+  const cleanSub = String(sub || '').trim().replace(/[^a-zA-Z0-9]/g, '');
+  const cleanTopic = String(topic || '').trim().replace(/[^a-zA-Z0-9]/g, '');
+  if (cleanCls && cleanSub) tags.push(`#${cleanCls}thClass${cleanSub}`);
+  else if (cleanCls) tags.push(`#Class${cleanCls}`);
+  if (cleanSub) tags.push(`#${cleanSub}`);
+  if (cleanTopic) tags.push(`#${cleanTopic}`);
+  (UV_CONFIG.hashtags || '').split(/\s+/).filter(Boolean).forEach(t => { if (!tags.includes(t)) tags.push(t); });
+  return tags.join(' ');
 }
-function updateUvCaptionPreview() { const m = buildUvMetadata(); uvCaptionPreview.value = `TITLE: ${m.title}\n\n${m.desc}`; }
+
+function buildSmartTitle_(item, seqNum) {
+  const videoType = String(item.videoType || 'Daily Exam').trim();
+  const student = String(item.studentName || '').trim();
+  const cls = String(item.className || '').trim();
+  const sub = String(item.subject || '').trim();
+  const topic = String(item.topic || '').trim();
+  const hasStudentOrClass = Boolean((student && student.toLowerCase() !== 'student') || cls);
+  if (videoType === 'Daily Exam') return ['Smart School Daily Exam', student, cls && `Class ${cls}`, sub, topic].filter(Boolean).join(' | ');
+  if (videoType === 'Quiz') return ['Smart School Quiz', student, cls && `Class ${cls}`, sub, topic].filter(Boolean).join(' | ');
+  if (hasStudentOrClass) return `Smart School Short Video Presented by ${student || 'Student'}${cls ? ` (Class ${cls})` : ''}`;
+  return `Smart School Short Video ${seqNum || item.slNo || 1}`;
+}
+
+function ensureVerifyDraft_(v, idx) {
+  const key = String(v.rowIndex || idx);
+  if (!uvVerifyDrafts[key]) {
+    const autoTags = buildAutoTags_(v.school, v.className, v.subject, v.topic);
+    const descLines = [
+      UV_CONFIG.headline,
+      UV_CONFIG.defaultDescPrefix || '',
+      `School: ${v.school || '-'} | Student: ${v.studentName || '-'} | Class: ${v.className || '-'} | Subject: ${v.subject || '-'} | Topic: ${v.topic || '-'}`,
+      autoTags
+    ].filter(Boolean);
+    uvVerifyDrafts[key] = {
+      title: v.title && !String(v.title).startsWith('- ') ? v.title : buildSmartTitle_(v, idx + 1),
+      description: v.description || descLines.join('\n'),
+      tagline: UV_CONFIG.tagline || '',
+      ratio: '9:16',
+      uploadMode: v.uploadMode || UV_CONFIG.uploadMode || 'Manual',
+      deleteMode: v.deleteMode || UV_CONFIG.deleteMode || 'Manual',
+      cropTopPct: 0,
+      cropBottomPct: 0
+    };
+  }
+  return uvVerifyDrafts[key];
+}
+
+function getIntervalMs_() {
+  if (UV_CONFIG.intervalUnit === 'minutes' && Number(UV_CONFIG.intervalMinutes) > 0) return Number(UV_CONFIG.intervalMinutes) * 60 * 1000;
+  return Math.max(1, Number(UV_CONFIG.intervalHours || 12)) * 60 * 60 * 1000;
+}
+
+function formatSlotTime_(d) { return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
 
 async function startResumableDriveUpload() {
   const file = uvFile.files && uvFile.files[0];
   if (!file) return alert('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
-
   const workerUrl = (UV_CONFIG.workerSessionUrl || 'https://star-tutorial-drive-upload.softech2raj.workers.dev').replace(/\/+$/, '');
   const folderId = UV_CONFIG.folderId || '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ';
-  const meta = buildUvMetadata();
+  const videoType = (uvVideoType.value || 'Daily Exam').trim();
+  const school = (uvSchool.value || 'Saraswati Sishu Vidya Mandir').trim();
+  const student = (uvStudent.value || '').trim();
+  const cls = (uvClass.value || '').trim();
+  const sub = (uvSubject.value || '').trim();
+  const topic = (uvTopic.value || '').trim();
+  const platforms = ['YT','FB_PAGE','IG'].filter((_, i) => [uvPlatYT.checked, uvPlatFB.checked, uvPlatIG.checked][i]);
+  const title = buildSmartTitle_({ videoType, studentName: student, className: cls, subject: sub, topic }, 'New');
+  const desc = [UV_CONFIG.headline, UV_CONFIG.defaultDescPrefix || '', `School: ${school} | Student: ${student||'-'} | Class: ${cls||'-'} | Subject: ${sub||'-'} | Topic: ${topic||'-'}`, buildAutoTags_(school, cls, sub, topic)].filter(Boolean).join('\n');
 
   uvProgressWrap.classList.remove('hidden');
   uvProgressTxt.textContent = 'Checking duplicate...';
   uvUploadBtn.disabled = true;
 
-  const registerQueue = (fileId, driveLink) =>
-    new Promise((resolve) => {
-      callBackend(
-        'registerVideoQueue',
-        {
-          contentType: meta.contentType,
-          videoType: meta.videoType,
-          school: meta.school,
-          studentName: meta.student,
-          className: meta.cls,
-          subject: meta.sub,
-          topic: meta.topic,
-          platforms: meta.platforms.join(','),
-          title: meta.title,
-          description: meta.desc,
-          driveFileId: fileId || '',
-          driveLink: driveLink || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : ''),
-          uploadMode: UV_CONFIG.uploadMode,
-          deleteMode: UV_CONFIG.deleteMode,
-          intervalHours: UV_CONFIG.intervalHours,
-          timeSlots: UV_CONFIG.slots
-        },
-        (r) => resolve(r || {}),
-        () => resolve({})
-      );
-    });
+  const registerQueue = (fileId, driveLink) => new Promise(resolve => {
+    callBackend('registerVideoQueue', {
+      contentType: videoType, videoType, school, studentName: student, className: cls, subject: sub, topic,
+      platforms: (platforms.length ? platforms : ['YT']).join(','), title, description: desc,
+      driveFileId: fileId || '', driveLink: driveLink || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : ''),
+      uploadMode: UV_CONFIG.uploadMode, deleteMode: UV_CONFIG.deleteMode, intervalHours: UV_CONFIG.intervalHours, timeSlots: UV_CONFIG.slots
+    }, r => resolve(r || {}), () => resolve({}));
+  });
 
   const checkDriveFile = async () => {
-    const q = `${workerUrl}/check?name=${encodeURIComponent(file.name)}&size=${file.size}&folderId=${encodeURIComponent(folderId)}`;
-    const res = await fetch(q);
+    const res = await fetch(`${workerUrl}/check?name=${encodeURIComponent(file.name)}&size=${file.size}&folderId=${encodeURIComponent(folderId)}`);
     return res.json().catch(() => ({}));
   };
 
@@ -800,20 +976,9 @@ async function startResumableDriveUpload() {
       uvFile.value = '';
       return;
     }
-
     uvProgressTxt.textContent = 'Upload: 1%';
-    const sessRes = await fetch(`${workerUrl}/session`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        folderId,
-        fileName: file.name,
-        mimeType: file.type || 'video/mp4',
-        fileSize: file.size
-      })
-    });
+    const sessRes = await fetch(`${workerUrl}/session`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ folderId, fileName: file.name, mimeType: file.type || 'video/mp4', fileSize: file.size }) });
     const sessJson = await sessRes.json().catch(() => ({}));
-
     if (sessRes.status === 409 || sessJson.duplicate) {
       const ex = sessJson.file || {};
       await registerQueue(ex.id, ex.webViewLink);
@@ -823,64 +988,32 @@ async function startResumableDriveUpload() {
       uvFile.value = '';
       return;
     }
-
-    if (!sessRes.ok || !sessJson.uploadUrl) {
-      throw new Error(sessJson.error || 'Upload session failed');
-    }
+    if (!sessRes.ok || !sessJson.uploadUrl) throw new Error(sessJson.error || 'Upload session failed');
 
     const chunkSize = 5 * 1024 * 1024;
-    let offset = 0;
-    let driveFile = null;
-    let verifiedAfterError = false;
-
+    let offset = 0, driveFile = null;
     while (offset < file.size) {
       const end = Math.min(offset + chunkSize, file.size);
       const chunk = file.slice(offset, end);
-
       try {
-        const putRes = await fetch(sessJson.uploadUrl, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': file.type || 'video/mp4',
-            'Content-Range': `bytes ${offset}-${end - 1}/${file.size}`
-          },
-          body: chunk
-        });
-
-        if (putRes.status === 200 || putRes.status === 201) {
-          driveFile = await putRes.json().catch(() => null);
-          offset = file.size;
-        } else if (putRes.status === 308) {
-          offset = end;
-        } else {
-          throw new Error('Chunk upload failed: ' + putRes.status);
-        }
+        const putRes = await fetch(sessJson.uploadUrl, { method: 'PUT', headers: { 'Content-Type': file.type || 'video/mp4', 'Content-Range': `bytes ${offset}-${end - 1}/${file.size}` }, body: chunk });
+        if (putRes.status === 200 || putRes.status === 201) { driveFile = await putRes.json().catch(() => null); offset = file.size; }
+        else if (putRes.status === 308) { offset = end; }
+        else throw new Error('Chunk upload failed: ' + putRes.status);
       } catch (chunkErr) {
-        await new Promise((r) => setTimeout(r, 1500));
+        await new Promise(r => setTimeout(r, 1500));
         const check = await checkDriveFile();
-        if (check && check.exists && check.file) {
-          driveFile = check.file;
-          offset = file.size;
-          verifiedAfterError = true;
-        } else {
-          throw chunkErr;
-        }
+        if (check && check.exists && check.file) { driveFile = check.file; offset = file.size; }
+        else throw chunkErr;
       }
-
       uvProgressTxt.textContent = `Upload: ${Math.round((offset / file.size) * 100)}%`;
     }
-
     const fileId = (driveFile && driveFile.id) || sessJson.fileId || '';
     const driveLink = (driveFile && driveFile.webViewLink) || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : '');
     const r = await registerQueue(fileId, driveLink);
-
     uvProgressTxt.textContent = 'Upload: 100% (Verified)';
     uvUploadBtn.disabled = false;
-    alert(
-      verifiedAfterError
-        ? `Upload complete & verified! Queued SlNo: ${r.slNo || 'Next'}`
-        : `Uploaded & Queued! SlNo: ${r.slNo || 'Next'}`
-    );
+    alert(`Uploaded & Queued! SlNo: ${r.slNo || 'Next'}`);
     uvFile.value = '';
   } catch (err) {
     uvUploadBtn.disabled = false;
@@ -889,27 +1022,138 @@ async function startResumableDriveUpload() {
 }
 
 function loadVideoQueue() {
-  uvQueueList.innerHTML = '<div class="card">Loading queue...</div>';
+  if (uvVideosList) uvVideosList.innerHTML = '<div class="card">Loading videos...</div>';
   callBackend('getVideoQueue', {}, rows => {
-    uvQueueCache = rows || [];
-    uvQueueList.innerHTML = uvQueueCache.length ? '' : '<div class="card">Queue ରେ କୌଣସି video ନାହିଁ।</div>';
-    uvQueueCache.forEach((v, idx) => {
-      const div = document.createElement('div'); div.className = 'item-card';
-      div.innerHTML = `<div class="meta-badge">#${v.slNo} • ${v.school} • ${v.videoType} • ${v.verifyStatus} • ${v.uploadMode}/${v.deleteMode}</div><div style="font-weight:800;">${v.title}</div><div style="font-size:0.82rem; color:#cbd5e1; margin-top:4px;">Preview: ${v.driveLink?`<a href="${v.driveLink}" target="_blank" style="color:var(--gold);">Open Drive Video</a>`:'—'}</div><div style="font-size:0.8rem; color:#93c5fd; margin-top:4px;">YT: ${v.ytLink||'—'} | FB: ${v.fbLink||'—'} | IG: ${v.igLink||'—'}</div><div class="act-row"><button type="button" class="btn btn-sm btn-ok" onclick="approveVideoRow(${idx})">✅ Verify</button><button type="button" class="btn btn-sm btn-gold" onclick="postVideoNow(${idx})">📤 Post Now</button><button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button></div>`;
-      uvQueueList.appendChild(div);
-    });
+    uvQueueCache = Array.isArray(rows) ? rows : [];
+    renderVideoQueueBuckets_();
   });
 }
 
-function approveVideoRow(idx) {
+function renderVideoQueueBuckets_() {
+  const unverified = [], queued = [], published = [], deleted = [];
+  uvQueueCache.forEach((v, idx) => {
+    const status = String(v.overallStatus || '').toLowerCase();
+    const vStatus = String(v.verifyStatus || '').toLowerCase();
+    const hasLinks = Boolean(v.ytLink || v.fbLink || v.igLink);
+    if (status.includes('deleted') || status === 'trashed') deleted.push({ v, idx });
+    else if (hasLinks || status.includes('posted') || status.includes('published')) published.push({ v, idx });
+    else if (vStatus === 'approved' || vStatus === 'verified') queued.push({ v, idx });
+    else unverified.push({ v, idx });
+  });
+  if (uvQueueCount) uvQueueCount.textContent = String(queued.length);
+
+  if (uvVideosList) {
+    uvVideosList.innerHTML = unverified.length ? '' : '<div class="card">ନୂଆ unverified video ନାହିଁ।</div>';
+    unverified.forEach(({ v, idx }) => {
+      const d = ensureVerifyDraft_(v, idx);
+      const isExp = uvExpandedVerifyIdx === idx;
+      const card = document.createElement('div');
+      card.className = `item-card ${isExp ? 'uv-card-expanded' : ''}`;
+      card.innerHTML = `
+        <div class="meta-badge">#${v.slNo} • ${v.videoType || 'Daily Exam'} • ${v.school || '-'}</div>
+        <div style="font-weight:800;">${escapeHtml_(d.title)}</div>
+        <div style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;">Student: ${escapeHtml_(v.studentName || '-')} | Class: ${escapeHtml_(v.className || '-')} | Subject: ${escapeHtml_(v.subject || '-')}</div>
+        <div class="act-row" style="gap:8px; flex-wrap:wrap;">
+          <label style="font-size:0.8rem;">Post: <select onchange="setDraftMode_(${idx},'uploadMode',this.value)"><option value="Manual" ${d.uploadMode==='Manual'?'selected':''}>Manual</option><option value="Automatic" ${d.uploadMode==='Automatic'?'selected':''}>Automatic</option></select></label>
+          <label style="font-size:0.8rem;">Delete: <select onchange="setDraftMode_(${idx},'deleteMode',this.value)"><option value="Manual" ${d.deleteMode==='Manual'?'selected':''}>Manual</option><option value="Automatic" ${d.deleteMode==='Automatic'?'selected':''}>Automatic</option></select></label>
+          <button type="button" class="btn btn-sm btn-ok" onclick="toggleVerifyPanel(${idx})">✅ Verify / Expand</button>
+          <button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button>
+        </div>
+        <div class="${isExp ? '' : 'hidden'}" style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.15);">
+          <div style="margin-bottom:8px;">${v.driveLink ? `<a href="${v.driveLink}" target="_blank" style="color:var(--gold); font-weight:700;">▶ Drive ରେ Video ଦେଖନ୍ତୁ</a>` : 'Preview unavailable'}</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            <label style="font-size:0.82rem;">Ratio: <select onchange="setDraftMode_(${idx},'ratio',this.value)"><option value="9:16" ${d.ratio==='9:16'?'selected':''}>Short Video (9:16)</option><option value="16:9" ${d.ratio==='16:9'?'selected':''}>Normal Video (16:9)</option></select></label>
+            <label style="font-size:0.82rem;">Crop Top %: <input type="number" min="0" max="40" value="${d.cropTopPct}" style="width:64px;" oninput="setDraftMode_(${idx},'cropTopPct',Number(this.value||0))"></label>
+            <label style="font-size:0.82rem;">Crop Bottom %: <input type="number" min="0" max="40" value="${d.cropBottomPct}" style="width:64px;" oninput="setDraftMode_(${idx},'cropBottomPct',Number(this.value||0))"></label>
+          </div>
+          <label>Title</label><input type="text" value="${escapeAttr_(d.title)}" oninput="setDraftMode_(${idx},'title',this.value)">
+          <label>Description &amp; Auto Tags</label><textarea rows="4" oninput="setDraftMode_(${idx},'description',this.value)">${escapeHtml_(d.description)}</textarea>
+          <label>Tagline</label><input type="text" value="${escapeAttr_(d.tagline)}" oninput="setDraftMode_(${idx},'tagline',this.value)">
+          <div class="act-row" style="gap:8px; flex-wrap:wrap; align-items:center;">
+            <label style="font-size:0.84rem; display:flex; align-items:center; gap:6px;"><input type="checkbox" id="uvChkVerify_${idx}"> Checklist OK — Verify &amp; Move to Queue</label>
+            <button type="button" class="btn btn-sm btn-ok" onclick="confirmVerifyToQueue(${idx})">✔ Approve to Queue</button>
+            <button type="button" class="btn btn-sm" onclick="toggleVerifyPanel(${idx})">Close</button>
+          </div>
+        </div>
+      `;
+      uvVideosList.appendChild(card);
+    });
+  }
+
+  if (uvQueueList) {
+    uvQueueList.innerHTML = queued.length ? '' : '<div class="card">Queue ରେ କୌଣସି video ନାହିଁ।</div>';
+    const intervalMs = getIntervalMs_(), baseTime = Date.now();
+    queued.slice().reverse().forEach(({ v, idx }, pos) => {
+      const slotDate = new Date(baseTime + (pos + 1) * intervalMs);
+      const d = ensureVerifyDraft_(v, idx);
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `<div class="meta-badge">#${v.slNo} • ${d.ratio} • ${d.uploadMode}/${d.deleteMode} • Slot: ${formatSlotTime_(slotDate)}</div><div style="font-weight:800;">${escapeHtml_(d.title)}</div><div class="act-row"><button type="button" class="btn btn-sm btn-gold" onclick="postVideoNow(${idx})">📤 Post Now</button><button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button></div>`;
+      uvQueueList.appendChild(card);
+    });
+  }
+
+  if (uvPublishedList) {
+    uvPublishedList.innerHTML = published.length ? '' : '<div class="card">Published video ନାହିଁ।</div>';
+    published.slice().reverse().forEach(({ v }) => {
+      const ytHtml = v.ytLink ? `<a href="${v.ytLink}" target="_blank" style="color:#f87171; font-weight:700;">YouTube</a>` : 'YouTube: —';
+      const fbHtml = v.fbLink ? `<a href="${v.fbLink}" target="_blank" style="color:#60a5fa; font-weight:700;">Facebook</a>` : 'Facebook: —';
+      const igHtml = v.igLink ? `<a href="${v.igLink}" target="_blank" style="color:#f472b6; font-weight:700;">Instagram</a>` : 'Instagram: —';
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `<div class="meta-badge">#${v.slNo} • ${v.overallStatus || 'Published'}</div><div style="font-weight:800;">${escapeHtml_(v.title)}</div><div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; font-size:0.9rem;">${ytHtml} | ${fbHtml} | ${igHtml}</div>`;
+      uvPublishedList.appendChild(card);
+    });
+  }
+
+  if (uvDeletedList) {
+    uvDeletedList.innerHTML = deleted.length ? '' : '<div class="card">Deleted video list ଖାଲି ଅଛି।</div>';
+    deleted.slice().reverse().forEach(({ v }) => {
+      const card = document.createElement('div');
+      card.className = 'item-card';
+      card.innerHTML = `<div class="meta-badge">#${v.slNo} • ${v.overallStatus || 'Deleted'}</div><div style="font-weight:800;">${escapeHtml_(v.title)}</div>`;
+      uvDeletedList.appendChild(card);
+    });
+  }
+}
+
+function setDraftMode_(idx, field, val) { const v = uvQueueCache[idx]; if (!v) return; ensureVerifyDraft_(v, idx)[field] = val; }
+function toggleVerifyPanel(idx) { uvExpandedVerifyIdx = (uvExpandedVerifyIdx === idx) ? null : idx; renderVideoQueueBuckets_(); }
+
+function confirmVerifyToQueue(idx) {
   const v = uvQueueCache[idx]; if (!v) return;
-  callBackend('updateVideoQueueStatus', { rowIndex: v.rowIndex, verifyStatus: 'Approved' }, () => {
-    if (String(v.uploadMode || UV_CONFIG.uploadMode).toLowerCase() === 'automatic') callBackend('dispatchVideoPost', { rowIndex: v.rowIndex }, loadVideoQueue);
-    else loadVideoQueue();
+  const chk = document.getElementById(`uvChkVerify_${idx}`);
+  if (chk && !chk.checked) return alert('ପ୍ରଥମେ Checklist OK box ରେ tick କରନ୍ତୁ।');
+  const d = ensureVerifyDraft_(v, idx);
+  callBackend('updateVideoQueueStatus', { rowIndex: v.rowIndex, verifyStatus: 'Approved', uploadMode: d.uploadMode, deleteMode: d.deleteMode, overallStatus: 'Queued' }, () => {
+    v.verifyStatus = 'Approved'; v.uploadMode = d.uploadMode; v.deleteMode = d.deleteMode;
+    v.title = d.title; v.description = d.tagline ? `${d.description}\n\n${d.tagline}` : d.description; v.overallStatus = 'Queued';
+    uvExpandedVerifyIdx = null;
+    if (String(d.uploadMode).toLowerCase() === 'automatic') postVideoNow(idx, true);
+    else switchVerifySubTab('uvSubQueue');
   });
 }
-function postVideoNow(idx) { const v = uvQueueCache[idx]; if (!v || !['approved','verified'].includes(String(v.verifyStatus).toLowerCase())) return alert('ପ୍ରଥମେ Verify କରନ୍ତୁ।'); callBackend('dispatchVideoPost', { rowIndex: v.rowIndex }, loadVideoQueue); }
-function deleteVideoRow(idx) { const v = uvQueueCache[idx]; if (v && confirm('Drive file କୁ Trash କୁ move କରିବେ କି?')) callBackend('deleteVideoQueueRow', { rowIndex: v.rowIndex, driveFileId: v.driveFileId }, loadVideoQueue); }
+
+function postVideoNow(idx, skipConfirm) {
+  const v = uvQueueCache[idx]; if (!v) return;
+  const d = ensureVerifyDraft_(v, idx);
+  if (!skipConfirm && !confirm(`"${d.title}" କୁ post କରିବେ କି?`)) return;
+  const fullDesc = d.tagline ? `${d.description}\n\n${d.tagline}` : d.description;
+  callBackend('dispatchVideoPost', { rowIndex: v.rowIndex, driveFileId: v.driveFileId, title: d.title, description: fullDesc, privacyStatus: 'public' }, res => {
+    if (res && res.ytLink) alert(`YouTube Upload ସଫଳ!\n${res.ytLink}`);
+    switchVerifySubTab('uvSubPublished');
+  }, err => alert('Dispatch failed: ' + err));
+}
+
+function deleteVideoRow(idx) {
+  const v = uvQueueCache[idx];
+  if (v && confirm('Drive file କୁ Trash କୁ move କରି Deleted tab ରେ ରଖିବେ କି?')) {
+    callBackend('deleteVideoQueueRow', { rowIndex: v.rowIndex, driveFileId: v.driveFileId }, () => { v.overallStatus = 'Deleted'; renderVideoQueueBuckets_(); });
+  }
+}
+
+function escapeHtml_(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function escapeAttr_(s) { return escapeHtml_(s).replace(/"/g, '&quot;'); }
 
 function updateBulkSummary(type) { const rows = type==='q'?pendingQRows:pendingGiftRows, map = type==='q'?qActionMap:gActionMap, el = document.getElementById(type==='q'?'qBulkSummary':'gBulkSummary'); let v=0,d=0; Object.values(map).forEach(a=>{if(a==='verify')v++;if(a==='delete')d++;}); el.innerHTML = `<span class="sum-pill">Total: ${rows.length}</span><span class="sum-pill">Verify: ${v}</span><span class="sum-pill">Delete: ${d}</span><span class="sum-pill">Pending: ${Math.max(0,rows.length-v-d)}</span>`; }
 function loadPendingQs() { qActionMap={}; pendingQList.innerHTML='<div class="card">Loading...</div>'; callBackend('getPendingQuestions',{},list=>{ pendingQRows=list||[]; updateBulkSummary('q'); pendingQList.innerHTML=pendingQRows.length?'':'<div class="card">କୌଣସି Pending ପ୍ରଶ୍ନ ନାହିଁ।</div>'; pendingQRows.forEach(q=>{const d=document.createElement('div'); d.className='item-card'; d.innerHTML=`<div class="meta-badge">${q.school} • Class ${q.className} • ${q.subject} • ${q.topic}</div><div style="font-weight:800;">${q.question}</div><div style="font-size:0.84rem; color:#cbd5e1;">1) ${q.opt1} | 2) ${q.opt2}<br>3) ${q.opt3} | 4) ${q.opt4}</div><div style="margin:5px 0; color:var(--ok); font-weight:800;">Answer: ${q.answer}</div><div class="act-row"><label class="act-pill" id="qv_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="verify" onchange="setRowAction('q',${q.rowIndex},'verify')" /> ✅ Verify</label><label class="act-pill" id="qd_${q.rowIndex}"><input type="radio" name="qa_${q.rowIndex}" value="delete" onchange="setRowAction('q',${q.rowIndex},'delete')" /> 🗑️ Delete</label></div>`; pendingQList.appendChild(d);}); }); }
