@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Upload Video Queue — Star Tutorial Quiz</title>
+<style>
+  :root {
+    --bg: #040b24;
+    --card: #0c1b4d;
+    --card-2: #122666;
+    --blue: #00d2ff;
+    --gold: #facc15;
+    --amber: #f59e0b;
+    --ok: #22c55e;
+    --bad: #ef4444;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: #3b82f6;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Nirmala UI, Noto Sans Oriya, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: radial-gradient(circle at 50% 0%, #1e40af, var(--bg) 70%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 14px;
+  }
+
+  .wrap { max-width: 820px; margin: 0 auto; }
+  .tab-pane { display: block; }
+  .hidden { display: none !important; }
+
+  .card {
+    background: rgba(12, 27, 77, 0.94);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .card-title { font-size: 1rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+  label { display: block; font-size: 0.78rem; color: var(--muted); margin: 7px 0 3px; font-weight: 700; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 11px;
+    border-radius: 10px;
+    border: 1.5px solid #3b82f6;
+    background: #14286b;
+    color: #fff;
+    font-size: 0.92rem;
+  }
+  textarea { min-height: 82px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .btn {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 0.92rem;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-gold { background: linear-gradient(180deg, #fde047, #d97706); color: #090d16; }
+  .btn-ok { background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; }
+  .btn-bad { background: linear-gradient(180deg, #f87171, #b91c1c); color: #fff; }
+  .btn-blue { background: linear-gradient(180deg, #38bdf8, #1d4ed8); color: #fff; }
+  .btn-ghost { background: #16265c; border: 1.5px solid #4c6fd8; color: #e2e8f0; }
+  .btn-sm { padding: 7px 12px; width: auto; margin-top: 0; font-size: 0.82rem; border-radius: 999px; }
+
+  .uv-nav-btn.uv-tab-active, .uv-sub-btn.active {
+    outline: 2px solid #fff;
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+  }
+  .uv-card-expanded { border: 2px solid var(--gold) !important; padding: 16px !important; }
+
+  .item-card {
+    background: var(--card-2);
+    border: 1.5px solid #3b82f6;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .meta-badge {
+    display: inline-block;
+    background: #071233;
+    color: var(--blue);
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .platform-checks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .plat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #071233;
+    border: 1px solid var(--gold);
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .plat-chip input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--gold); }
+
+  .act-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .summary-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.78rem; font-weight: 800; }
+  .sum-pill { padding: 4px 10px; border-radius: 999px; background: #0a1433; border: 1px solid #3b82f6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="tUploadVideo" class="tab-pane">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="card-title" style="margin:0;">🎬 Upload Video Queue (@mysmartodisha)</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="uvNavUpload" class="btn btn-sm btn-blue uv-nav-btn uv-tab-active" onclick="switchUvTopTab('uvIntake')">📤 Upload</button>
+          <button type="button" id="uvNavVerify" class="btn btn-sm btn-ghost uv-nav-btn" onclick="openVerifyAndPostTab('uvSubVideos')">📋 Verify &amp; Post</button>
+          <button type="button" id="uvNavSettings" class="btn btn-sm btn-gold uv-nav-btn" onclick="openUvSettingsLocked(this)">🔐 Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-tab 1: Intake (No Platform Selection Here) -->
+    <div id="uvIntake" class="uv-subpane">
+      <div class="card">
+        <div class="card-title">📤 Direct-to-Drive Video Intake</div>
+        <div class="row2">
+          <div>
+            <label>Video Type</label>
+            <select id="uvVideoType">
+              <option value="Daily Exam" selected>Daily Exam</option>
+              <option value="Quiz">Quiz</option>
+              <option value="Other Video">Other Video</option>
+            </select>
+          </div>
+          <div>
+            <label>School</label>
+            <select id="uvSchool">
+              <option value="Saraswati Sishu Vidya Mandir">Saraswati Sishu Vidya Mandir</option>
+              <option value="St. Xavier's International Play School">St. Xavier's International Play School</option>
+              <option value="Star Tutorial">Star Tutorial</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div id="uvStudentWrap"><label>Student Name</label><input id="uvStudent" placeholder="ପିଲାର ନାଁ" /></div>
+          <div><label>Class</label><input id="uvClass" placeholder="e.g. 5 / 8 / UKG" /></div>
+        </div>
+
+        <div class="row2" id="uvAcademicRow">
+          <div><label>Subject</label><input id="uvSubject" placeholder="e.g. Math / English / GK" /></div>
+          <div id="uvTopicWrap"><label>Topic / Event Title</label><input id="uvTopic" placeholder="Topic ବା Reel ବିଷୟ" /></div>
+        </div>
+
+        <label>Video File (MP4 / MOV — Auto-Compressed to Compressed Folder)</label>
+        <input id="uvFile" type="file" accept="video/*" />
+        <div id="uvProgressWrap" class="hidden" style="margin-top:8px;">
+          <div class="summary-bar"><span class="sum-pill" id="uvProgressTxt">Upload: 0%</span></div>
+        </div>
+
+        <button type="button" class="btn btn-ok" id="uvUploadBtn" onclick="startResumableDriveUpload()">🚀 Upload Video to Drive Queue</button>
+      </div>
+    </div>
+
+    <!-- Sub-tab 2: Verify, Queue (Platform Selection), Published (Delete Option) & Deleted -->
+    <div id="uvVerifyWrap" class="uv-subpane hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-ok uv-sub-btn active" data-uv-sub="uvSubVideos" onclick="switchVerifySubTab('uvSubVideos')">🎥 Videos</button>
+            <button type="button" class="btn btn-sm btn-ghost uv-sub-btn" data-uv-sub="uvSubQueue" onclick="switchVerifySubTab('uvSubQueue')">⏳ Queue (<span id="uvQueueCount">0</span>)</button>
+            <button type="button" class="btn btn-sm btn-ghost uv-sub-btn" data-uv-sub="uvSubPublished" onclick="switchVerifySubTab('uvSubPublished')">✅ Published</button>
+            <button type="button" class="btn btn-sm btn-ghost uv-sub-btn" data-uv-sub="uvSubDeleted" onclick="switchVerifySubTab('uvSubDeleted')">🗑️ Deleted</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-blue" onclick="loadVideoQueue()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div id="uvSubVideos"><div id="uvVideosList"></div></div>
+      <div id="uvSubQueue" class="hidden"><div id="uvQueueList"></div></div>
+      <div id="uvSubPublished" class="hidden"><div id="uvPublishedList"></div></div>
+      <div id="uvSubDeleted" class="hidden"><div id="uvDeletedList"></div></div>
+    </div>
+
+    <!-- Sub-tab 3: Master-Password Locked Settings -->
+    <div id="uvSettings" class="uv-subpane hidden">
+      <div class="card">
+        <div class="card-title">🔐 Publishing Settings (Master Password Locked)</div>
+        <div class="row2">
+          <div><label>Upload Mode (After Verify)</label><select id="uvCfgUploadMode"><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></div>
+          <div><label>Delete Mode (After Publish)</label><select id="uvCfgDeleteMode"><option value="Manual">Manual</option><option value="Automatic">Automatic (Move to Trash)</option></select></div>
+        </div>
+        <div class="row2">
+          <div><label>Default Interval (Hours)</label><input id="uvCfgInterval" type="number" value="12" min="0" max="168" /></div>
+          <div><label>Default Interval (Minutes)</label><input id="uvCfgIntervalMinutes" type="number" value="0" min="0" max="1440" /></div>
+        </div>
+        <div class="row2">
+          <div>
+            <label>Interval Unit</label>
+            <select id="uvCfgIntervalUnit">
+              <option value="hours" selected>Hours</option>
+              <option value="minutes">Minutes</option>
+            </select>
+          </div>
+          <div><label>Daily Time Slots (IST)</label><input id="uvCfgSlots" value="07:30, 13:00, 18:30" /></div>
+        </div>
+        <div class="row2">
+          <div><label>Drive Folder ID</label><input id="uvCfgFolderId" value="1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ" /></div>
+          <div><label>YouTube Channel ID</label><input id="uvCfgYtChannel" value="UCD4tHggih5GYMubZd1U6nKQ" /></div>
+        </div>
+        <label>Cloudflare Worker Session URL</label><input id="uvCfgWorkerUrl" placeholder="https://star-tutorial-drive-upload.softech2raj.workers.dev" />
+
+        <div class="item-card" style="margin-top:12px;">
+          <div class="card-title" style="margin-bottom:6px;">🏫 Saraswati Sishu Vidya Mandir (SSVM) Upload Platform</div>
+          <label>YouTube Link / Channel</label><input id="uvSsvmYt" placeholder="https://youtube.com/@..." />
+          <label>Facebook Link / Page</label><input id="uvSsvmFb" placeholder="https://facebook.com/..." />
+          <label>Instagram Link / Profile</label><input id="uvSsvmIg" placeholder="https://instagram.com/..." />
+        </div>
+
+        <div class="item-card">
+          <div class="card-title" style="margin-bottom:6px;">🏫 St. Xavier's International Play School Upload Platform</div>
+          <label>YouTube Link / Channel</label><input id="uvXavierYt" placeholder="https://youtube.com/@..." />
+          <label>Facebook Link / Page</label><input id="uvXavierFb" placeholder="https://facebook.com/..." />
+          <label>Instagram Link / Profile</label><input id="uvXavierIg" placeholder="https://instagram.com/..." />
+        </div>
+
+        <div class="item-card">
+          <div class="card-title" style="margin-bottom:6px;">🏫 Star Tutorial Upload Platform</div>
+          <label>YouTube Link / Channel</label><input id="uvStarYt" placeholder="https://youtube.com/@..." />
+          <label>Facebook Link / Page</label><input id="uvStarFb" placeholder="https://facebook.com/..." />
+          <label>Instagram Link / Profile</label><input id="uvStarIg" placeholder="https://instagram.com/..." />
+        </div>
+
+        <label>WhatsApp Group Link (Reference / Notify)</label><input id="uvCfgWaGroup" placeholder="https://chat.whatsapp.com/..." />
+        <label>Headline Prefix</label><input id="uvCfgHeadline" value="Star Tutorial Quiz | @mysmartodisha" />
+        <label>Default Description Prefix</label><input id="uvCfgDefaultDesc" value="Smart School Learning Showcase" />
+        <label>Tagline / Footer Credit</label><input id="uvCfgTagline" value="SSVM • St. Xavier's • Star Tutorial | 📞 9040004567, 9040022883" />
+        <label>Default Hashtags</label><input id="uvCfgHashtags" value="#mysmartodisha #StarTutorial #SaraswatiShishuVidyaMandir #OdishaEducation" />
+        <button type="button" class="btn btn-gold" onclick="saveUvSettings()">💾 Save Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
+  let unlockedRoles = new Set();
+
+  function callBackend(action, payload, onSuccess, onError) {
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, payload })
+    })
+      .then(r => r.json())
+      .then(res => res && res.ok ? onSuccess(res.data) : (onError ? onError(res && res.error || 'API Error') : alert('Error: ' + (res && res.error || 'API Error'))))
+      .catch(err => onError ? onError(err) : alert('Network Error: ' + err));
+  }
+
+  function verifyRolePassword(role, onVerified) {
+    if (unlockedRoles.has(role) || unlockedRoles.has('MASTER') || (typeof hasValidUvAuth === 'function' && hasValidUvAuth())) {
+      return onVerified();
+    }
+    const pwd = prompt(`${role} Password Enter କରନ୍ତୁ (6 ଘଣ୍ଟା ପାଇଁ valid ରହିବ):`);
+    if (!pwd) return;
+    callBackend('verifyPassword', { role, password: pwd }, res => {
+      if (!res || !res.ok) return alert(`ଭୁଲ୍ ${role} Password!`);
+      unlockedRoles.add(role);
+      if (res.matchedRole === 'MASTER' && typeof grantUvAuth6Hours === 'function') grantUvAuth6Hours();
+      onVerified();
+    }, () => alert('Password verify ହୋଇପାରିଲା ନାହିଁ।'));
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (typeof restoreUvConfig === 'function') restoreUvConfig();
+    if (typeof hydrateUvIntakeDefaults === 'function') hydrateUvIntakeDefaults();
+    if (typeof switchUvTopTab === 'function') switchUvTopTab('uvIntake');
+  });
+</script>
+<script src="upload-video.js"></script>
+</body>
+</html>
