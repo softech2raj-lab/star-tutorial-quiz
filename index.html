@@ -305,7 +305,7 @@
 
     <div id="uvIntake" class="uv-subpane">
       <div class="card">
-        <div class="card-title">📤 Direct-to-Drive Video Intake</div>
+        <div class="card-title">📤 Direct-to-Drive Video Intake (Max 1 Video / Parent / Day)</div>
         <div class="row2">
           <div>
             <label>Video Type</label>
@@ -333,7 +333,7 @@
           <div id="uvTopicWrap"><label>Topic / Event Title</label><input id="uvTopic" placeholder="Topic ବା Reel ବିଷୟ" /></div>
         </div>
 
-        <label>Video File (MP4 / MOV — Auto-Compressed on PC)</label>
+        <label>Video File (MP4 / MOV — Auto-Compressed to Compressed Folder)</label>
         <input id="uvFile" type="file" accept="video/*" />
         <div id="uvProgressWrap" class="hidden" style="margin-top:8px;">
           <div class="summary-bar"><span class="sum-pill" id="uvProgressTxt">Upload: 0%</span></div>
@@ -940,17 +940,17 @@ async function startResumableDriveUpload() {
   const desc = [UV_CONFIG.headline, UV_CONFIG.defaultDescPrefix || '', `School: ${school} | Student: ${student||'-'} | Class: ${cls||'-'} | Subject: ${sub||'-'} | Topic: ${topic||'-'}`, buildAutoTags_(school, cls, sub, topic)].filter(Boolean).join('\n');
 
   uvProgressWrap.classList.remove('hidden');
-  uvProgressTxt.textContent = 'Checking duplicate...';
+  uvProgressTxt.textContent = 'Checking duplicate & daily limit...';
   uvUploadBtn.disabled = true;
 
-  const registerQueue = (fileId, driveLink) => new Promise(resolve => {
+  const registerQueue = (fileId, driveLink) => new Promise((resolve, reject) => {
     callBackend('registerVideoQueue', {
       contentType: videoType, videoType, school, studentName: student, className: cls, subject: sub, topic,
       platforms: defaultPlatformsStr, title, description: desc,
       fileName: file.name, fileSizeBytes: file.size,
       driveFileId: fileId || '', driveLink: driveLink || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : ''),
       uploadMode: UV_CONFIG.uploadMode, deleteMode: UV_CONFIG.deleteMode, intervalHours: UV_CONFIG.intervalHours, timeSlots: UV_CONFIG.slots
-    }, r => resolve(r || {}), () => resolve({}));
+    }, r => resolve(r || {}), err => reject(new Error(String(err || 'Queue registration failed'))));
   });
 
   const checkDriveFile = async () => {
@@ -1009,6 +1009,7 @@ async function startResumableDriveUpload() {
     uvFile.value = '';
   } catch (err) {
     uvUploadBtn.disabled = false;
+    uvProgressTxt.textContent = 'Upload stopped';
     alert('Upload failed: ' + (err && err.message ? err.message : err));
   }
 }
@@ -1097,7 +1098,7 @@ function renderVideoQueueBuckets_() {
       const d = ensureVerifyDraft_(v, idx);
       const card = document.createElement('div');
       card.className = 'item-card';
-      card.innerHTML = `<div class="meta-badge">#${v.slNo} • ${d.ratio} • ${d.uploadMode}/${d.deleteMode} • Slot: ${formatSlotTime_(slotDate)}</div>
+      card.innerHTML = `<div class="meta-badge">#${v.slNo} • ${d.ratio} • ${d.uploadMode}/${d.deleteMode} • ${v.compressStatus || 'PendingCompress'} • Slot: ${formatSlotTime_(slotDate)}</div>
         <div style="font-weight:800;">${escapeHtml_(d.title)}</div>
         ${renderQueuePlatformChecks_(idx, d)}
         <div class="act-row"><button type="button" class="btn btn-sm btn-gold" onclick="postVideoNow(${idx})">📤 Post Now</button><button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button></div>`;
@@ -1160,6 +1161,9 @@ function postVideoNow(idx, skipConfirm) {
   const d = ensureVerifyDraft_(v, idx);
   const selectedPlatforms = (d.platforms && d.platforms.length) ? d.platforms : parsePlatformsList_(v.platforms);
   if (!selectedPlatforms.length) return alert('ଅତିକମରେ ଗୋଟିଏ platform (YouTube / Facebook / Instagram) select କରନ୍ତୁ।');
+  if (!v.compressedFileId && String(v.compressStatus || '').toLowerCase() !== 'compressed') {
+    if (!confirm('Compressed file ଏପର୍ଯ୍ୟନ୍ତ ready ହୋଇନି। Original file ରୁ post କରିବେ କି?')) return;
+  }
   if (!skipConfirm && !confirm(`"${d.title}" କୁ (${selectedPlatforms.join(', ')}) ରେ post କରିବେ କି?`)) return;
   const fullDesc = d.tagline ? `${d.description}\n\n${d.tagline}` : d.description;
   const activeFileId = v.compressedFileId || v.driveFileId;
@@ -1171,7 +1175,7 @@ function postVideoNow(idx, skipConfirm) {
 
 function deletePublishedFolderFile(idx) {
   const v = uvQueueCache[idx]; if (!v) return;
-  if (!confirm('Folder ରୁ ଏହି compressed video file କୁ delete କରିବେ କି?')) return;
+  if (!confirm('Compressed folder ରୁ ଏହି video file କୁ delete କରିବେ କି?')) return;
   const targetId = v.compressedFileId || v.driveFileId;
   callBackend('deleteVideoQueueRow', { rowIndex: v.rowIndex, driveFileId: targetId, folderOnly: true }, () => {
     v.folderFileExists = 'No';
@@ -1183,7 +1187,8 @@ function deletePublishedFolderFile(idx) {
 function deleteVideoRow(idx) {
   const v = uvQueueCache[idx];
   if (v && confirm('Drive file କୁ Trash କୁ move କରି Deleted tab ରେ ରଖିବେ କି?')) {
-    callBackend('deleteVideoQueueRow', { rowIndex: v.rowIndex, driveFileId: v.compressedFileId || v.driveFileId }, () => { v.overallStatus = 'Deleted'; renderVideoQueueBuckets_(); });
+    const targetId = v.compressedFileId || v.driveFileId;
+    callBackend('deleteVideoQueueRow', { rowIndex: v.rowIndex, driveFileId: targetId }, () => { v.overallStatus = 'Deleted'; v.folderFileExists = 'No'; renderVideoQueueBuckets_(); });
   }
 }
 
