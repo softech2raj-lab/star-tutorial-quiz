@@ -1,0 +1,41 @@
+name: Compress VideoQueue Videos
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  repository_dispatch:
+    types: [compress_video]
+  workflow_dispatch:
+
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Google API client libraries
+        run: |
+          pip install --no-cache-dir google-api-python-client google-auth-httplib2 google-auth-oauthlib
+
+      - name: Run VideoQueue compressor
+        env:
+          VIDEO_SHEET_ID: ${{ secrets.VIDEO_SHEET_ID }}
+          VIDEO_QUEUE_FOLDER_ID: ${{ secrets.VIDEO_QUEUE_FOLDER_ID }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          DELETE_ORIGINAL_PERMANENTLY: ${{ vars.DELETE_ORIGINAL_PERMANENTLY || 'false' }}
+          MAX_VIDEOS_PER_RUN: ${{ vars.MAX_VIDEOS_PER_RUN || '3' }}
+        run: python scripts/github_compress_worker.py
