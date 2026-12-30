@@ -1,6 +1,6 @@
-import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,6 +21,8 @@ REFRESH_TOKEN = os.environ.get("GOOGLE_OAUTH_REFRESH_TOKEN", "").strip()
 
 DELETE_ORIGINAL_PERMANENTLY = os.environ.get("DELETE_ORIGINAL_PERMANENTLY", "false").strip().lower() == "true"
 MAX_VIDEOS_PER_RUN = max(1, int(os.environ.get("MAX_VIDEOS_PER_RUN", "3") or "3"))
+VIDEO_MAX_DIRECT_MB = float(os.environ.get("VIDEO_MAX_DIRECT_MB", "49") or "49")
+MAX_DIRECT_BYTES = int(VIDEO_MAX_DIRECT_MB * 1024 * 1024)
 
 SCOPES = [
     "https://www.googleapis.com/auth/drive",
@@ -28,16 +30,16 @@ SCOPES = [
 ]
 
 # VideoQueue 1-based columns (matches Code.gs VIDEO_QUEUE_HEADERS)
-COL_DRIVE_FILE_ID = 14      # N
-COL_DRIVE_LINK = 15         # O
-COL_OVERALL_STATUS = 25     # Y
-COL_FILE_NAME = 26          # Z
-COL_FILE_SIZE_BYTES = 27    # AA
-COL_COMPRESS_STATUS = 28    # AB
-COL_COMPRESSED_FILE_ID = 29 # AC
-COL_COMPRESSED_LINK = 30    # AD
-COL_MAIN_FILE_STATUS = 31   # AE
-COL_FOLDER_EXISTS = 32      # AF
+COL_DRIVE_FILE_ID = 14       # N
+COL_DRIVE_LINK = 15          # O
+COL_OVERALL_STATUS = 25      # Y
+COL_FILE_NAME = 26           # Z
+COL_FILE_SIZE_BYTES = 27     # AA
+COL_COMPRESS_STATUS = 28     # AB
+COL_COMPRESSED_FILE_ID = 29  # AC
+COL_COMPRESSED_LINK = 30     # AD
+COL_MAIN_FILE_STATUS = 31    # AE
+COL_FOLDER_EXISTS = 32       # AF
 
 
 def col_to_a1(col_idx: int) -> str:
@@ -103,25 +105,27 @@ def download_file(drive_service, file_id: str, dest: Path) -> None:
             _, done = downloader.next_chunk()
 
 
-def compress_video(src: Path, dst: Path) -> None:
+def run_ffmpeg_pass(src: Path, dst: Path, height: int, fps: int, crf: int, audio_br: str) -> None:
     cmd = [
         "ffmpeg",
         "-y",
         "-i", str(src),
+        "-vf", f"scale=-2:{height}",
+        "-r", str(fps),
         "-c:v", "libx264",
-        "-crf", "21",
+        "-crf", str(crf),
         "-preset", "medium",
         "-pix_fmt", "yuv420p",
         "-c:a", "aac",
-        "-b:a", "192k",
+        "-b:a", audio_br,
         "-movflags", "+faststart",
         str(dst),
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True)
     if proc.returncode != 0:
-        raise RuntimeError(f"FFmpeg failed: {proc.stderr[-600:]}")
+        raise RuntimeError(f"FFmpeg ({height}p@{fps}fps) failed: {proc.stderr[-600:]}")
     if not dst.exists() or dst.stat().st_size <= 0:
-        raise RuntimeError("Compressed file is empty.")
+        raise RuntimeError(f"Compressed file ({height}p@{fps}fps) is empty.")
 
 
 def main() -> None:
@@ -159,29 +163,90 @@ def main() -> None:
 
             if not orig_id or overall in ("deleted", "trashed"):
                 continue
-            if comp_status == "compressed" and comp_id:
+            if comp_status in ("compressed", "direct", "toolargefile") and (comp_id or comp_status == "toolargefile"):
                 continue
 
-            print(f"[Row {row_idx}] Compressing Drive file {orig_id} ...")
-            update_sheet_cells(sheets_service, row_idx, {COL_COMPRESS_STATUS: "Compressing"})
+            print(f"[Row {row_idx}] Checking Drive file {orig_id} ...")
 
             try:
-                meta = drive_service.files().get(fileId=orig_id, fields="id,name,size,trashed").execute()
+                meta = drive_service.files().get(fileId=orig_id, fields="id,name,size,trashed,webViewLink").execute()
                 if meta.get("trashed"):
                     raise RuntimeError("Original file is in Trash.")
                 orig_name = meta.get("name") or f"{orig_id}.mp4"
                 orig_size = int(meta.get("size") or 0)
+                orig_link = meta.get("webViewLink") or f"https://drive.google.com/file/d/{orig_id}/view"
                 if orig_size <= 0:
                     raise RuntimeError("Original file size is 0.")
 
+                # Rule 1: <= 49 MB -> Direct to Compressed (no re-encode)
+                if orig_size <= MAX_DIRECT_BYTES:
+                    print(f"[Row {row_idx}] {orig_size / (1024*1024):.1f} MB <= {VIDEO_MAX_DIRECT_MB} MB -> Direct")
+                    updates = {
+                        COL_FILE_NAME: orig_name,
+                        COL_FILE_SIZE_BYTES: orig_size,
+                        COL_COMPRESS_STATUS: "Direct",
+                        COL_COMPRESSED_FILE_ID: orig_id,
+                        COL_COMPRESSED_LINK: orig_link,
+                        COL_MAIN_FILE_STATUS: "N/A",
+                        COL_FOLDER_EXISTS: "Yes",
+                    }
+                    if not cell(COL_DRIVE_LINK):
+                        updates[COL_DRIVE_LINK] = orig_link
+                    update_sheet_cells(sheets_service, row_idx, updates)
+                    processed_count += 1
+                    continue
+
+                # Rule 2: > 49 MB -> Pass 1: 720p @ 30fps
+                update_sheet_cells(sheets_service, row_idx, {COL_COMPRESS_STATUS: "Compressing"})
                 out_name = sanitize_filename(orig_name)
                 src_path = tmp_dir / f"row{row_idx}_src_{orig_name}"
-                dst_path = tmp_dir / f"row{row_idx}_cmp_{out_name}"
+                pass1_path = tmp_dir / f"row{row_idx}_720p_{out_name}"
+                pass2_path = tmp_dir / f"row{row_idx}_480p_{out_name}"
 
                 download_file(drive_service, orig_id, src_path)
-                compress_video(src_path, dst_path)
 
-                media = MediaFileUpload(str(dst_path), mimetype="video/mp4", resumable=True)
+                print(f"[Row {row_idx}] Pass 1: 720p @ 30fps ...")
+                run_ffmpeg_pass(src_path, pass1_path, height=720, fps=30, crf=23, audio_br="128k")
+                p1_size = pass1_path.stat().st_size
+
+                chosen_path = None
+                if p1_size <= MAX_DIRECT_BYTES and p1_size < orig_size:
+                    chosen_path = pass1_path
+                else:
+                    # Rule 3: 1 lower step -> 480p @ 24fps (NO loop after this)
+                    print(f"[Row {row_idx}] Pass 1 ({p1_size / (1024*1024):.1f} MB) still > limit -> Pass 2: 480p @ 24fps ...")
+                    run_ffmpeg_pass(src_path, pass2_path, height=480, fps=24, crf=28, audio_br="96k")
+                    p2_size = pass2_path.stat().st_size
+                    if p2_size <= MAX_DIRECT_BYTES and p2_size < orig_size:
+                        chosen_path = pass2_path
+                    elif p2_size >= orig_size and p1_size >= orig_size:
+                        # Size-growth guard: keep original
+                        print(f"[Row {row_idx}] Compressed larger than original -> keeping original")
+                        update_sheet_cells(sheets_service, row_idx, {
+                            COL_FILE_NAME: orig_name,
+                            COL_FILE_SIZE_BYTES: orig_size,
+                            COL_COMPRESS_STATUS: "Direct",
+                            COL_COMPRESSED_FILE_ID: orig_id,
+                            COL_COMPRESSED_LINK: orig_link,
+                            COL_MAIN_FILE_STATUS: "N/A",
+                            COL_FOLDER_EXISTS: "Yes",
+                        })
+                        processed_count += 1
+                        continue
+                    else:
+                        # Rule 4: TooLargeFile (stop, do NOT delete original)
+                        print(f"[Row {row_idx}] Still > {VIDEO_MAX_DIRECT_MB} MB after 2 passes -> TooLargeFile")
+                        update_sheet_cells(sheets_service, row_idx, {
+                            COL_FILE_NAME: orig_name,
+                            COL_FILE_SIZE_BYTES: orig_size,
+                            COL_COMPRESS_STATUS: "TooLargeFile",
+                            COL_MAIN_FILE_STATUS: "Active",
+                            COL_FOLDER_EXISTS: "Yes",
+                        })
+                        processed_count += 1
+                        continue
+
+                media = MediaFileUpload(str(chosen_path), mimetype="video/mp4", resumable=True)
                 uploaded = drive_service.files().create(
                     body={"name": out_name, "parents": [compressed_folder_id]},
                     media_body=media,
@@ -203,7 +268,7 @@ def main() -> None:
                     COL_FOLDER_EXISTS: "Yes",
                 }
                 if not cell(COL_DRIVE_LINK):
-                    updates[COL_DRIVE_LINK] = f"https://drive.google.com/file/d/{orig_id}/view"
+                    updates[COL_DRIVE_LINK] = orig_link
                 update_sheet_cells(sheets_service, row_idx, updates)
 
                 if DELETE_ORIGINAL_PERMANENTLY:
@@ -217,11 +282,11 @@ def main() -> None:
                 processed_count += 1
                 print(f"[Row {row_idx}] Done -> {new_id} ({main_status})")
 
-                try:
-                    src_path.unlink(missing_ok=True)
-                    dst_path.unlink(missing_ok=True)
-                except Exception:
-                    pass
+                for p in (src_path, pass1_path, pass2_path):
+                    try:
+                        p.unlink(missing_ok=True)
+                    except Exception:
+                        pass
             except Exception as exc:
                 print(f"[Row {row_idx}] ERROR: {exc}")
                 update_sheet_cells(sheets_service, row_idx, {COL_COMPRESS_STATUS: "Failed"})
