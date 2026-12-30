@@ -1,7 +1,9 @@
 /**
  * Star Tutorial Quiz — Upload Video Queue Client Module (upload-video.js)
  * Synced with Code.gs (32-col VideoQueue, AB-AF compress tracking, main-file trash)
- * - Platforms selection lives in Verify & Post -> Queue (not in Upload intake)
+ * - Verify & Post locked with STAFF (or OFFICE/MASTER) auth
+ * - Platform checkboxes (YT, FB_PAGE, IG) & Manual/Automatic mode inside Videos & Queue
+ * - confirmVerifyToQueue: Manual -> Queued, Automatic -> AutoScheduled
  * - Supports parent vs staff daily 1-video limit flag
  * - Supports Auto/Manual delete + post-publish Delete Folder File option
  */
@@ -76,6 +78,14 @@ function hasValidUvAuth() {
   return false;
 }
 
+function hasValidStaffAuth() {
+  if (hasValidUvAuth()) return true;
+  if (typeof unlockedRoles !== 'undefined') {
+    return unlockedRoles.has('STAFF') || unlockedRoles.has('OFFICE');
+  }
+  return false;
+}
+
 function grantUvAuth6Hours() {
   uvSettingsUnlocked = true;
   if (typeof unlockedRoles !== 'undefined') unlockedRoles.add('MASTER');
@@ -134,9 +144,9 @@ function openVerifyAndPostTab(subTabId, skipPrompt) {
     switchUvTopTab('uvVerifyWrap');
     switchVerifySubTab(subTabId || getUvNavState().subTab || 'uvSubVideos');
   };
-  if (skipPrompt || hasValidUvAuth()) return proceed();
+  if (skipPrompt || hasValidStaffAuth()) return proceed();
   if (typeof verifyRolePassword === 'function') {
-    verifyRolePassword('MASTER', proceed);
+    verifyRolePassword('STAFF', proceed);
   } else {
     proceed();
   }
@@ -512,6 +522,7 @@ function renderVideoQueueBuckets() {
         <div class="meta-badge">#${v.slNo} • ${v.videoType || 'Daily Exam'} • ${v.school || '-'} • ${v.compressStatus || 'PendingCompress'}</div>
         <div style="font-weight:800;">${uvEscapeHtml(d.title)}</div>
         <div style="font-size:0.8rem; color:#cbd5e1; margin-top:4px;">Student: ${uvEscapeHtml(v.studentName || '-')} | Class: ${uvEscapeHtml(v.className || '-')} | Subject: ${uvEscapeHtml(v.subject || '-')}</div>
+        ${renderQueuePlatformChecks(idx, d)}
         <div class="act-row" style="gap:8px; flex-wrap:wrap;">
           <label style="font-size:0.8rem;">Post: <select onchange="setUvDraftMode(${idx},'uploadMode',this.value)"><option value="Manual" ${d.uploadMode==='Manual'?'selected':''}>Manual</option><option value="Automatic" ${d.uploadMode==='Automatic'?'selected':''}>Automatic</option></select></label>
           <label style="font-size:0.8rem;">Delete: <select onchange="setUvDraftMode(${idx},'deleteMode',this.value)"><option value="Manual" ${d.deleteMode==='Manual'?'selected':''}>Manual</option><option value="Automatic" ${d.deleteMode==='Automatic'?'selected':''}>Automatic</option></select></label>
@@ -544,7 +555,7 @@ function renderVideoQueueBuckets() {
       const card = document.createElement('div');
       card.className = 'item-card';
       card.innerHTML = `
-        <div class="meta-badge">#${v.slNo} • ${d.ratio} • ${d.uploadMode}/${d.deleteMode} • ${v.compressStatus || 'PendingCompress'} • Slot: ${formatSlotTime(slotDate)}</div>
+        <div class="meta-badge">#${v.slNo} • ${d.ratio} • ${d.uploadMode}/${d.deleteMode} • ${v.overallStatus || 'Queued'} • ${v.compressStatus || 'PendingCompress'} • Slot: ${formatSlotTime(slotDate)}</div>
         <div style="font-weight:800;">${uvEscapeHtml(d.title)}</div>
         ${renderQueuePlatformChecks(idx, d)}
         <div class="act-row">
@@ -608,6 +619,8 @@ function confirmVerifyToQueue(idx) {
   const d = ensureVerifyDraft(v, idx);
   const fullDesc = d.tagline ? `${d.description}\n\n${d.tagline}` : d.description;
   const platStr = (d.platforms && d.platforms.length ? d.platforms : UV_DEFAULT_PLATFORMS).join(',');
+  const isAuto = String(d.uploadMode || '').toLowerCase() === 'automatic';
+  const nextOverall = isAuto ? 'AutoScheduled' : 'Queued';
   callBackend('updateVideoQueueStatus', {
     rowIndex: v.rowIndex,
     verifyStatus: 'Approved',
@@ -616,7 +629,7 @@ function confirmVerifyToQueue(idx) {
     platforms: platStr,
     title: d.title,
     description: fullDesc,
-    overallStatus: 'Queued'
+    overallStatus: nextOverall
   }, () => {
     v.verifyStatus = 'Approved';
     v.uploadMode = d.uploadMode;
@@ -624,9 +637,9 @@ function confirmVerifyToQueue(idx) {
     v.platforms = platStr;
     v.title = d.title;
     v.description = fullDesc;
-    v.overallStatus = 'Queued';
+    v.overallStatus = nextOverall;
     uvExpandedVerifyIdx = null;
-    if (String(d.uploadMode).toLowerCase() === 'automatic') postVideoNow(idx, true);
+    if (isAuto) postVideoNow(idx, true);
     else switchVerifySubTab('uvSubQueue');
   });
 }
