@@ -4,6 +4,7 @@
  * - Verify & Post locked with STAFF (or OFFICE/MASTER) auth
  * - Platform checkboxes (YT, FB_PAGE, IG) & Manual/Automatic mode inside Videos & Queue
  * - confirmVerifyToQueue: Manual -> Queued, Automatic -> AutoScheduled
+ * - Duplicate-click lock (uvPostingRows) in postVideoNow()
  * - Supports parent vs staff daily 1-video limit flag
  * - Supports Auto/Manual delete + post-publish Delete Folder File option
  */
@@ -45,6 +46,7 @@ let uvSettingsUnlocked = false;
 let uvQueueCache = [];
 let uvExpandedVerifyIdx = null;
 const uvVerifyDrafts = {};
+const uvPostingRows = new Set();
 
 function uvEscapeHtml(s) {
   return String(s || '')
@@ -552,6 +554,7 @@ function renderVideoQueueBuckets() {
     queued.slice().reverse().forEach(({ v, idx }, pos) => {
       const slotDate = new Date(baseTime + (pos + 1) * intervalMs);
       const d = ensureVerifyDraft(v, idx);
+      const isPosting = uvPostingRows.has(v.rowIndex) || String(v.overallStatus || '').toLowerCase() === 'publishing';
       const card = document.createElement('div');
       card.className = 'item-card';
       card.innerHTML = `
@@ -559,7 +562,7 @@ function renderVideoQueueBuckets() {
         <div style="font-weight:800;">${uvEscapeHtml(d.title)}</div>
         ${renderQueuePlatformChecks(idx, d)}
         <div class="act-row">
-          <button type="button" class="btn btn-sm btn-gold" onclick="postVideoNow(${idx})">📤 Post Now</button>
+          <button type="button" class="btn btn-sm btn-gold" ${isPosting ? 'disabled' : ''} onclick="postVideoNow(${idx}, false, this)">${isPosting ? '⏳ Posting...' : '📤 Post Now'}</button>
           <button type="button" class="btn btn-sm btn-bad" onclick="deleteVideoRow(${idx})">🗑️ Delete</button>
         </div>`;
       uvQueueList.appendChild(card);
@@ -644,16 +647,22 @@ function confirmVerifyToQueue(idx) {
   });
 }
 
-function postVideoNow(idx, skipConfirm) {
+function postVideoNow(idx, skipConfirm, btnEl) {
   const v = uvQueueCache[idx];
   if (!v) return;
+  if (uvPostingRows.has(v.rowIndex)) return alert('ଏହି video ବର୍ତ୍ତମାନ post ହେଉଛି...');
   const d = ensureVerifyDraft(v, idx);
   const selectedPlatforms = (d.platforms && d.platforms.length) ? d.platforms : parsePlatformsList(v.platforms);
   if (!selectedPlatforms.length) return alert('ଅତିକମରେ ଗୋଟିଏ platform (YouTube / Facebook / Instagram) select କରନ୍ତୁ।');
-  if (!v.compressedFileId && String(v.compressStatus || '').toLowerCase() !== 'compressed') {
+  const cStat = String(v.compressStatus || '').toLowerCase();
+  if (!v.compressedFileId && cStat !== 'compressed' && cStat !== 'direct') {
     if (!confirm('Compressed file ଏପର୍ଯ୍ୟନ୍ତ ready ହୋଇନି। Original file ରୁ post କରିବେ କି?')) return;
   }
   if (!skipConfirm && !confirm(`"${d.title}" କୁ (${selectedPlatforms.join(', ')}) ରେ post କରିବେ କି?`)) return;
+
+  uvPostingRows.add(v.rowIndex);
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ Posting...'; }
+
   const fullDesc = d.tagline ? `${d.description}\n\n${d.tagline}` : d.description;
   const activeFileId = v.compressedFileId || v.driveFileId;
   callBackend('dispatchVideoPost', {
@@ -664,9 +673,15 @@ function postVideoNow(idx, skipConfirm) {
     description: fullDesc,
     privacyStatus: 'public'
   }, res => {
+    uvPostingRows.delete(v.rowIndex);
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📤 Post Now'; }
     if (res && res.ytLink) alert(`YouTube Upload ସଫଳ!\n${res.ytLink}`);
     switchVerifySubTab('uvSubPublished');
-  }, err => alert('Dispatch failed: ' + err));
+  }, err => {
+    uvPostingRows.delete(v.rowIndex);
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = '📤 Post Now'; }
+    alert('Dispatch failed: ' + err);
+  });
 }
 
 function deletePublishedFolderFile(idx) {
