@@ -38,4 +38,5 @@ jobs:
           GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
           DELETE_ORIGINAL_PERMANENTLY: ${{ vars.DELETE_ORIGINAL_PERMANENTLY || 'false' }}
           MAX_VIDEOS_PER_RUN: ${{ vars.MAX_VIDEOS_PER_RUN || '3' }}
+          VIDEO_MAX_DIRECT_MB: "49"
         run: python scripts/github_compress_worker.py
