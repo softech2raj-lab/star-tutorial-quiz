@@ -170,7 +170,7 @@
           <div id="uvTopicWrap"><label>Topic / Event Title</label><input id="uvTopic" placeholder="Topic ବା Reel ବିଷୟ" /></div>
         </div>
 
-        <label>Video File (MP4 / MOV — Auto-Compressed to Compressed Folder)</label>
+        <label>Video File (MP4 / MOV — ≤49MB Direct, &gt;49MB Auto-Compress)</label>
         <input id="uvFile" type="file" accept="video/*" />
         <div id="uvProgressWrap" class="hidden" style="margin-top:8px;">
           <div class="summary-bar"><span class="sum-pill" id="uvProgressTxt">Upload: 0%</span></div>
@@ -275,16 +275,31 @@
       .catch(err => onError ? onError(err) : alert('Network Error: ' + err));
   }
 
+  function hasValidStaffOrMasterAuth() {
+    if (unlockedRoles.has('MASTER') || unlockedRoles.has('STAFF') || unlockedRoles.has('OFFICE')) return true;
+    return typeof hasValidUvAuth === 'function' && hasValidUvAuth();
+  }
+
   function verifyRolePassword(role, onVerified) {
-    if (unlockedRoles.has(role) || unlockedRoles.has('MASTER') || (typeof hasValidUvAuth === 'function' && hasValidUvAuth())) {
+    const target = String(role || 'MASTER').toUpperCase();
+    if (unlockedRoles.has('MASTER') || (typeof hasValidUvAuth === 'function' && hasValidUvAuth())) {
       return onVerified();
     }
-    const pwd = prompt(`${role} Password Enter କରନ୍ତୁ (6 ଘଣ୍ଟା ପାଇଁ valid ରହିବ):`);
+    if (target === 'STAFF' && hasValidStaffOrMasterAuth()) {
+      return onVerified();
+    }
+    if (unlockedRoles.has(target)) {
+      return onVerified();
+    }
+    const pwd = prompt(`${target} Password Enter କରନ୍ତୁ (6 ଘଣ୍ଟା ପାଇଁ valid ରହିବ):`);
     if (!pwd) return;
-    callBackend('verifyPassword', { role, password: pwd }, res => {
-      if (!res || !res.ok) return alert(`ଭୁଲ୍ ${role} Password!`);
-      unlockedRoles.add(role);
-      if (res.matchedRole === 'MASTER' && typeof grantUvAuth6Hours === 'function') grantUvAuth6Hours();
+    callBackend('verifyPassword', { role: target, password: pwd }, res => {
+      if (!res || !res.ok) return alert(`ଭୁଲ୍ ${target} Password!`);
+      unlockedRoles.add(target);
+      if (res.matchedRole === 'MASTER') {
+        unlockedRoles.add('MASTER');
+        if (typeof grantUvAuth6Hours === 'function') grantUvAuth6Hours();
+      }
       onVerified();
     }, () => alert('Password verify ହୋଇପାରିଲା ନାହିଁ।'));
   }
