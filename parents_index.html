@@ -21,7 +21,7 @@
     --border: #3b82f6;
   }
 
-  * {
+  *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -291,7 +291,6 @@
   </div>
 </div>
 
-<!-- EXACT 4 CAPSULE TABS MATCHING MOBILE VIEW -->
 <div class="capsules">
   <button class="cap active" data-tab="pQuiz" onclick="openTab('pQuiz', this)">🎮 Quiz</button>
   <button class="cap" data-tab="pLearn" onclick="openTab('pLearn', this)">📚 Learn</button>
@@ -300,7 +299,6 @@
 </div>
 
 <div class="wrap">
-  <!-- 1. QUIZ -->
   <div id="pQuiz" class="tab-pane active">
     <div class="card">
       <div class="card-title">🎮 Quiz Mode (Default 25s Timer • Random / Serial)</div>
@@ -367,14 +365,13 @@
           <div><label>Player 2</label><input id="pqD2Name" /></div>
         </div>
       </div>
-      <button class="btn btn-ok" onclick="openQuizSetup()">▶ Setup Camera & Quiz</button>
+      <button class="btn btn-ok" onclick="openQuizSetup()">▶ Setup Camera &amp; Quiz</button>
     </div>
   </div>
 
-  <!-- 2. LEARN -->
   <div id="pLearn" class="tab-pane">
     <div class="card">
-      <div class="card-title">📚 Learn (Verified Q&A)</div>
+      <div class="card-title">📚 Learn (Verified Q&amp;A)</div>
       <div class="row2">
         <div>
           <label>School</label>
@@ -399,7 +396,7 @@
         <div><label>Topic</label><select id="plTopic"><option value="All">All Topics</option></select></div>
       </div>
       <div class="row2">
-        <button class="btn btn-blue" onclick="loadLearnQs()">OK — Load Q&A</button>
+        <button class="btn btn-blue" onclick="loadLearnQs()">OK — Load Q&amp;A</button>
         <button class="btn btn-gold" onclick="printLearnA4()">🖨️ Print A4</button>
       </div>
     </div>
@@ -410,7 +407,6 @@
     <div id="learnList"></div>
   </div>
 
-  <!-- 3. DAILY EXAM -->
   <div id="pDaily" class="tab-pane">
     <div class="card">
       <div class="card-title">📅 Daily Exam (20 Random Qs • 25s Each)</div>
@@ -425,11 +421,10 @@
         <option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>
       </select>
       <input id="pdName" placeholder="ପିଲାର ସମ୍ପୂର୍ଣ୍ଣ ନାଁ" />
-      <button class="btn btn-gold" onclick="openDailySetup()">▶ Setup Camera & Exam</button>
+      <button class="btn btn-gold" onclick="openDailySetup()">▶ Setup Camera &amp; Exam</button>
     </div>
   </div>
 
-  <!-- 4. WINNERS -->
   <div id="pWinners" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -441,7 +436,6 @@
   </div>
 </div>
 
-<!-- ARENA -->
 <div id="arenaOverlay">
   <div>
     <div class="cam-stage" id="arCamWrap">
@@ -720,7 +714,7 @@ function printLearnA4() {
   if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
   const sch = document.getElementById('plSchool').selectedOptions[0].text, cls = document.getElementById('plClass').value;
   const rows = sel.map((q, i) => `<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.answerText}</td></tr>`).join('');
-  const html = `<div class="learn-a4-sheet"><div class="learn-a4-head"><div class="learn-a4-title">${sch}</div><div style="font-size:12px;font-weight:700;margin-top:3px;">Class: ${cls} | Total Q&A: ${sel.length}</div></div><table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const html = `<div class="learn-a4-sheet"><div class="learn-a4-head"><div class="learn-a4-title">${sch}</div><div style="font-size:12px;font-weight:700;margin-top:3px;">Class: ${cls} | Total Q&amp;A: ${sel.length}</div></div><table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   document.getElementById('printArea').innerHTML = html;
   const win = window.open('', '_blank', 'width=960,height=700');
   if (win && win.document) {
@@ -869,7 +863,7 @@ function startArenaTimer() {
 function lockArenaAnswer(isTimeout) {
   if (ar.locked) return; ar.locked = true; clearInterval(ar.iv); stopSpeechNow();
   const q = ar.qs[ar.idx], ok = !!(ar.sel && ar.sel === q.correct);
-  ['A','B','C','D'].forEach(k => { const b = document.getElementById('ao'+k); if(k===q.correct) b.classList.add('correct'); else if(k===ar.sel && !ok) b.classList.add('wrong'); });
+  ['A','B','C','D'].forEach(k => { const b = document.getElementById('ao'+k); if(k===q.correct) b.classList.add('correct'); else if(k===ar.sel&&!ok) b.classList.add('wrong'); });
   const ov = document.getElementById('arenaOverlay'); clearArenaFeedbackStates();
   if (ok) { if(ar.turn===1) ar.score1++; else ar.score2++; ov.classList.add('state-right'); playSfx('right'); }
   else { ov.classList.add(isTimeout?'state-timeout':'state-wrong'); playSfx('wrong'); }
