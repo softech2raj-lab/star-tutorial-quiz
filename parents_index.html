@@ -34,7 +34,7 @@
     background-image: radial-gradient(circle at 50% 0%, #1e40af, var(--bg) 70%);
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    background-attachment: scroll;
     color: var(--text);
     min-height: 100vh;
     padding-bottom: 64px;
@@ -77,7 +77,7 @@
   }
   .cap.active {
     background: linear-gradient(90deg, var(--gold), var(--amber));
-    color: #071029; border-color: #fff; box-shadow: 0 0 14px rgba(250,204,21,0.55);
+    color: #071029; border-color: #fff; box-shadow: 0 0 12px rgba(250,204,21,0.45);
   }
 
   .wrap { padding: 12px; max-width: 820px; margin: 0 auto; }
@@ -85,7 +85,7 @@
   .tab-pane.active { display: block; }
 
   .card {
-    background: rgba(12, 27, 77, 0.92); border: 1.5px solid var(--border);
+    background: rgba(12, 27, 77, 0.94); border: 1.5px solid var(--border);
     border-radius: 16px; padding: 14px; margin-bottom: 12px;
   }
   .card-title { font-size: 1rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
@@ -130,6 +130,7 @@
   .result-scroll-box {
     max-height: 240px; overflow-y: auto; border: 1.5px solid #3b82f6; border-radius: 12px;
     background: #071233; padding: 8px; margin-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
   }
   .res-rank-row {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
@@ -145,38 +146,36 @@
   }
   .mark-chip.active { background: var(--gold); color: #05091a; }
 
-  /* Competition & Spinning Wheel */
   .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0; }
   .wheel-pointer { font-size: 1.6rem; color: var(--gold); line-height: 1; margin-bottom: -10px; z-index: 2; }
-  #tieWheelCanvas { border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 0 20px rgba(250,204,21,0.55); background: #071233; }
+  #tieWheelCanvas { border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 0 18px rgba(250,204,21,0.45); background: #071233; }
 
   #arenaOverlay {
     display: none; position: fixed; inset: 0; z-index: 200;
-    background-color: transparent;
+    background-color: #040b24;
     background-size: cover; background-position: center;
     flex-direction: column; justify-content: flex-start; gap: 8px;
     padding: 10px 12px 16px; overflow-y: auto;
   }
   #arenaOverlay.show { display: flex; }
-  #arenaOverlay.state-right { animation: blinkGreenArena 0.45s ease 3; background-color: rgba(21, 128, 61, 0.72) !important; }
-  #arenaOverlay.state-wrong, #arenaOverlay.state-timeout { background-color: rgba(153, 27, 27, 0.78) !important; }
+  #arenaOverlay.state-right { animation: blinkGreenArena 0.4s ease 2; background-color: rgba(21, 128, 61, 0.82) !important; }
+  #arenaOverlay.state-wrong, #arenaOverlay.state-timeout { background-color: rgba(153, 27, 27, 0.84) !important; }
 
   @keyframes blinkGreenArena {
-    0%, 100% { background-color: transparent; }
-    50% { background-color: rgba(22, 163, 74, 0.75); }
+    0%, 100% { background-color: rgba(4, 11, 36, 0.9); }
+    50% { background-color: rgba(22, 163, 74, 0.82); }
   }
 
-  .cam-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin: 102px 0 10px; }
+  .cam-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin: 90px 0 10px; }
   .cam-ring {
-    width: 224px; height: 224px; border-radius: 50%; padding: 5px;
+    width: 220px; height: 220px; border-radius: 50%; padding: 5px;
     background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a);
-    box-shadow: 0 0 0 3px rgba(120, 53, 15, 0.85), 0 0 24px rgba(250,204,21,0.8);
-    display: flex; align-items: center; justify-content: center; transition: 0.2s ease;
+    display: flex; align-items: center; justify-content: center;
   }
-  .cam-ring.playing { width: 228px; height: 228px; }
+  .cam-ring.playing { width: 212px; height: 212px; }
   .cam-box {
     width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-    background: rgba(5, 13, 38, 0.45); position: relative; display: flex; align-items: center; justify-content: center;
+    background: rgba(5, 13, 38, 0.55); position: relative; display: flex; align-items: center; justify-content: center;
   }
   .cam-circle { width: 100%; height: 100%; object-fit: cover; }
   .cam-circle.mirror { transform: scaleX(-1); }
@@ -184,43 +183,42 @@
   .cam-status {
     position: absolute; inset: 0; display: none; flex-direction: column;
     align-items: center; justify-content: center; text-align: center;
-    padding: 12px; font-size: 0.75rem; line-height: 1.3; color: #fde68a; background: rgba(7, 17, 46, 0.72);
+    padding: 12px; font-size: 0.75rem; line-height: 1.3; color: #fde68a; background: rgba(7, 17, 46, 0.76);
   }
 
   .player-meta-row { margin-top: -10px; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .arena-player {
-    padding: 3px 12px; border-radius: 999px; background: rgba(76, 29, 149, 0.82);
-    border: 1.5px solid var(--gold); color: #fff; font-size: 0.78rem; font-weight: 900; text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    padding: 3px 12px; border-radius: 999px; background: rgba(76, 29, 149, 0.9);
+    border: 1.5px solid var(--gold); color: #fff; font-size: 0.78rem; font-weight: 900;
   }
   .side-logo-btn {
     width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--gold);
-    background: rgba(12, 27, 77, 0.75); color: #fff; font-size: 0.82rem; font-weight: 900;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.55);
+    background: rgba(12, 27, 77, 0.85); color: #fff; font-size: 0.82rem; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
   .cam-btns { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
 
-  #arenaPlayArea { display: none; margin-top: 18px; }
+  #arenaPlayArea { display: none; margin-top: 14px; }
   #arenaPlayArea.show { display: block; }
-  .arena-date-tag { text-align: center; font-size: 0.72rem; font-weight: 900; color: #fef08a; margin-bottom: 4px; letter-spacing: 0.4px; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
+  .arena-date-tag { text-align: center; font-size: 0.72rem; font-weight: 900; color: #fef08a; margin-bottom: 4px; }
   .arena-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; margin: 4px 0 6px; }
   .pill-timer, .pill-prog, .pill-score {
     padding: 5px 8px; border-radius: 999px; font-weight: 900; text-align: center;
     background: #0c1b4d; border: 2px solid var(--gold); color: #fff;
-    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.35); display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
   }
   .stopwatch-chip { background: rgba(250, 204, 21, 0.18); border: 1px solid var(--gold); color: #fef08a; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; }
   .pill-timer.warn { border-color: #fde047; color: #fef08a; }
   .pill-timer.crit { background: #991b1b; border-color: #fecaca; color: #fff; }
   .arena-q {
-    background: #0c1b4d; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(4, 11, 36, 0.35);
-    border-radius: 18px; padding: 8px 14px; font-size: 0.96rem; font-weight: 800; line-height: 1.28;
-    margin-bottom: 7px; text-align: center; color: #fff;
+    background: #0c1b4d; border: 2px solid var(--gold); border-radius: 18px; padding: 8px 14px;
+    font-size: 0.96rem; font-weight: 800; line-height: 1.28; margin-bottom: 7px; text-align: center; color: #fff;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
   .arena-q.compact-q { font-size: 0.84rem; }
   .arena-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .a-opt {
-    padding: 8px 11px; border-radius: 16px; border: 2px solid var(--gold); box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.32);
+    padding: 8px 11px; border-radius: 16px; border: 2px solid var(--gold);
     background: #1d4ed8; color: #fff; font-size: 0.88rem; font-weight: 800; text-align: left; line-height: 1.24; cursor: pointer;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
@@ -267,20 +265,20 @@
     <div class="brand-sub">📞 9040004567 | 9040022883</div>
   </div>
   <div class="top-controls">
-    <button class="mini-btn" id="audioOnOffBtn" onclick="toggleAudio()">🔊 Audio ON</button>
+    <button type="button" class="mini-btn" id="audioOnOffBtn" onclick="toggleAudio()">🔊 Audio ON</button>
     <input class="vol-range" id="masterVolSlider" type="range" min="0" max="100" value="80" oninput="setMasterVolume(this.value)" title="Volume" />
-    <button class="mini-btn" id="ttsOnOffBtn" onclick="toggleTts()">🗣 Read ON</button>
+    <button type="button" class="mini-btn" id="ttsOnOffBtn" onclick="toggleTts()">🗣 Read ON</button>
     <div class="top-badge">PARENTS</div>
   </div>
 </div>
 
-<!-- 5 CAPSULE TABS: Quiz, Learn, Daily Exam, Upload Video (ONLY Upload - no Verify/Settings), Winners -->
+<!-- 5 CAPSULE TABS -->
 <div class="capsules">
-  <button class="cap active" data-tab="pQuiz" onclick="openTab('pQuiz', this)">🎮 Quiz</button>
-  <button class="cap" data-tab="pLearn" onclick="openTab('pLearn', this)">📚 Learn</button>
-  <button class="cap" data-tab="pDaily" onclick="openTab('pDaily', this)">📅 Daily Exam</button>
-  <button class="cap" data-tab="pUpload" onclick="openTab('pUpload', this)">📤 Upload Video</button>
-  <button class="cap" data-tab="pWinners" onclick="openTab('pWinners', this)">🏅 Winners</button>
+  <button type="button" class="cap active" data-tab="pQuiz" onclick="openTab('pQuiz', this)">🎮 Quiz</button>
+  <button type="button" class="cap" data-tab="pLearn" onclick="openTab('pLearn', this)">📚 Learn</button>
+  <button type="button" class="cap" data-tab="pDaily" onclick="openTab('pDaily', this)">📅 Daily Exam</button>
+  <button type="button" class="cap" data-tab="pUpload" onclick="openTab('pUpload', this)">📤 Upload Video</button>
+  <button type="button" class="cap" data-tab="pWinners" onclick="openTab('pWinners', this)">🏅 Winners</button>
 </div>
 
 <div class="wrap">
@@ -289,8 +287,8 @@
     <div class="card">
       <div class="card-title">🎮 Quiz Mode (Default 25s Timer • Random / Serial)</div>
       <div class="row2">
-        <button class="btn btn-blue" onclick="setQuizMode('single')">👤 Single Person</button>
-        <button class="btn btn-gold" onclick="setQuizMode('dual')">👥 Dual Person</button>
+        <button type="button" class="btn btn-blue" onclick="setQuizMode('single')">👤 Single Person</button>
+        <button type="button" class="btn btn-gold" onclick="setQuizMode('dual')">👥 Dual Person</button>
       </div>
       <div class="row2" style="margin-top:6px;">
         <div>
@@ -337,11 +335,11 @@
       </div>
       <label>Marks / Total Questions</label>
       <div class="chip-row">
-        <button class="mark-chip" onclick="setQuizMarks(10, this)">10</button>
-        <button class="mark-chip active" onclick="setQuizMarks(20, this)">20</button>
-        <button class="mark-chip" onclick="setQuizMarks(25, this)">25</button>
-        <button class="mark-chip" onclick="setQuizMarks(50, this)">50</button>
-        <button class="mark-chip" onclick="setQuizMarks(100, this)">100</button>
+        <button type="button" class="mark-chip" onclick="setQuizMarks(10, this)">10</button>
+        <button type="button" class="mark-chip active" onclick="setQuizMarks(20, this)">20</button>
+        <button type="button" class="mark-chip" onclick="setQuizMarks(25, this)">25</button>
+        <button type="button" class="mark-chip" onclick="setQuizMarks(50, this)">50</button>
+        <button type="button" class="mark-chip" onclick="setQuizMarks(100, this)">100</button>
       </div>
       <input id="pqMarks" type="number" value="20" min="1" max="500" />
       <div id="pqSingleFields"><label>Student Name</label><input id="pqP1Name" placeholder="ପିଲାର ନାଁ" /></div>
@@ -351,7 +349,7 @@
           <div><label>Player 2</label><input id="pqD2Name" /></div>
         </div>
       </div>
-      <button class="btn btn-ok" onclick="openQuizSetup()">▶ Setup Camera &amp; Quiz</button>
+      <button type="button" class="btn btn-ok" onclick="openQuizSetup()">▶ Setup Camera &amp; Quiz</button>
     </div>
   </div>
 
@@ -383,22 +381,21 @@
         <div><label>Topic</label><select id="plTopic"><option value="All">All Topics</option></select></div>
       </div>
       <div class="row2">
-        <button class="btn btn-blue" onclick="loadLearnQs()">OK — Load Q&amp;A</button>
-        <button class="btn btn-gold" onclick="printLearnA4()">🖨️ Print A4</button>
+        <button type="button" class="btn btn-blue" onclick="loadLearnQs()">OK — Load Q&amp;A</button>
+        <button type="button" class="btn btn-gold" onclick="printLearnA4()">🖨️ Print A4</button>
       </div>
     </div>
     <div style="margin-bottom:8px; display:flex; gap:8px;">
-      <button class="btn btn-sm btn-ok" onclick="toggleAllChk('plChk', true)">Select All</button>
-      <button class="btn btn-sm btn-bad" onclick="toggleAllChk('plChk', false)">Clear</button>
+      <button type="button" class="btn btn-sm btn-ok" onclick="toggleAllChk('plChk', true)">Select All</button>
+      <button type="button" class="btn btn-sm btn-bad" onclick="toggleAllChk('plChk', false)">Clear</button>
     </div>
     <div id="learnList"></div>
   </div>
 
-  <!-- 3. DAILY EXAM (Date Range + Result Load Scrolling Box + Admission No) -->
+  <!-- 3. DAILY EXAM -->
   <div id="pDaily" class="tab-pane">
     <div class="card">
       <div class="card-title">📅 Daily Exam (20 Random Qs • 25s Each)</div>
-
       <div class="range-banner" id="pdRangeBanner">
         <div class="range-banner-txt" id="pdRangeHeading">Daily Exam From — To —</div>
         <button type="button" class="btn btn-sm btn-gold" onclick="loadDailyRangeResults('pd')">📊 Result Load</button>
@@ -419,7 +416,7 @@
         <option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>
       </select>
       <input id="pdName" placeholder="ପିଲାର ସମ୍ପୂର୍ଣ୍ଣ ନାଁ" />
-      <button class="btn btn-gold" onclick="openDailySetup()">▶ Start Exam (Setup Camera)</button>
+      <button type="button" class="btn btn-gold" onclick="openDailySetup()">▶ Start Exam (Setup Camera)</button>
     </div>
   </div>
 
@@ -470,8 +467,8 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div class="card-title" style="margin:0;">🏅 Winners &amp; Daily Exam Results</div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-gold btn-sm" onclick="openWinnersMasterSettings()">🔐 Settings</button>
-          <button class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button>
+          <button type="button" class="btn btn-gold btn-sm" onclick="openWinnersMasterSettings()">🔐 Settings</button>
+          <button type="button" class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button>
         </div>
       </div>
 
@@ -481,7 +478,7 @@
           <div><label>From Date</label><input id="pwFromDate" type="date" /></div>
           <div><label>To Date</label><input id="pwToDate" type="date" /></div>
         </div>
-        <button class="btn btn-ok" onclick="saveWinnersDateRange()">✅ OK &amp; Save Date Range</button>
+        <button type="button" class="btn btn-ok" onclick="saveWinnersDateRange()">✅ OK &amp; Save Date Range</button>
       </div>
 
       <div class="range-banner" style="margin-top:10px;">
@@ -492,14 +489,13 @@
       <div id="pwTopWinnerBox" class="hidden"></div>
     </div>
 
-    <!-- Competition Arena Card (Round 1 / Round 2 / Spinning Wheel) -->
     <div id="pwCompCard" class="card hidden">
       <div class="card-title" id="pwCompTitle">⚔️ Competition Between Tied Top Scorers (Round 1 • 10 Qs Each)</div>
       <div id="pwCompParticipants"></div>
       <div id="pwCompWheelWrap" class="wheel-wrap hidden">
         <div class="wheel-pointer">▼</div>
         <canvas id="tieWheelCanvas" width="260" height="260"></canvas>
-        <button class="btn btn-gold btn-sm" id="pwSpinBtn" onclick="spinTieBreakerWheel()">🎡 Spin Wheel to Select Winner</button>
+        <button type="button" class="btn btn-gold btn-sm" id="pwSpinBtn" onclick="spinTieBreakerWheel()">🎡 Spin Wheel to Select Winner</button>
         <div id="pwWheelWinnerTxt" style="font-weight:900; color:#4ade80; font-size:1.05rem;"></div>
       </div>
     </div>
@@ -508,7 +504,7 @@
   </div>
 </div>
 
-<!-- ARENA (Quiz / Daily Exam / Competition) -->
+<!-- ARENA -->
 <div id="arenaOverlay">
   <div>
     <div class="cam-stage" id="arCamWrap">
@@ -526,8 +522,8 @@
       </div>
       <input id="arNativeCamInput" type="file" accept="image/*" capture="user" style="display:none;" onchange="handleNativePhoto(this)" />
       <div class="cam-btns" id="arCamControls">
-        <button class="btn btn-sm btn-gold" onclick="startCamera()">📷 Retry Cam</button>
-        <button class="btn btn-sm btn-ok" id="arSnapBtn" onclick="openNativeCamera()">📸 Snap Photo</button>
+        <button type="button" class="btn btn-sm btn-gold" onclick="startCamera()">📷 Retry Cam</button>
+        <button type="button" class="btn btn-sm btn-ok" id="arSnapBtn" onclick="openNativeCamera()">📸 Snap Photo</button>
       </div>
     </div>
 
@@ -543,10 +539,10 @@
       </div>
       <div class="arena-q" id="arQText" title="">Loading...</div>
       <div class="arena-opts">
-        <button class="a-opt" id="aoA" onclick="pickArenaOpt('A')"><span class="opt-key">A)</span> <span id="aoATxt"></span></button>
-        <button class="a-opt" id="aoB" onclick="pickArenaOpt('B')"><span class="opt-key">B)</span> <span id="aoBTxt"></span></button>
-        <button class="a-opt" id="aoC" onclick="pickArenaOpt('C')"><span class="opt-key">C)</span> <span id="aoCTxt"></span></button>
-        <button class="a-opt" id="aoD" onclick="pickArenaOpt('D')"><span class="opt-key">D)</span> <span id="aoDTxt"></span></button>
+        <button type="button" class="a-opt" id="aoA" onclick="pickArenaOpt('A')"><span class="opt-key">A)</span> <span id="aoATxt"></span></button>
+        <button type="button" class="a-opt" id="aoB" onclick="pickArenaOpt('B')"><span class="opt-key">B)</span> <span id="aoBTxt"></span></button>
+        <button type="button" class="a-opt" id="aoC" onclick="pickArenaOpt('C')"><span class="opt-key">C)</span> <span id="aoCTxt"></span></button>
+        <button type="button" class="a-opt" id="aoD" onclick="pickArenaOpt('D')"><span class="opt-key">D)</span> <span id="aoDTxt"></span></button>
       </div>
     </div>
 
@@ -563,13 +559,13 @@
   </div>
 
   <div class="arena-foot">
-    <button class="btn btn-ok" id="arStartGameBtn" onclick="beginGameQuestions()">▶ Start Game</button>
-    <button class="btn btn-ok" id="arLockBtn" style="display:none;" onclick="lockArenaAnswer(false)">🔒 Lock</button>
-    <button class="btn btn-gold" id="arNextBtn" style="display:none;" onclick="nextArenaQ()">Next ➔</button>
-    <button class="btn btn-blue" id="arSubmitDeBtn" style="display:none;" onclick="submitDailyExamToSheet()">✅ Submit</button>
-    <button class="btn btn-ghost" id="arResetDeBtn" style="display:none;" onclick="resetDailyExam()">🔁 Reset</button>
-    <button class="btn btn-ok" id="arCompDoneBtn" style="display:none;" onclick="finishCompetitionPlayer()">✔ Save Score</button>
-    <button class="btn btn-bad" onclick="closeArena()">✕ Exit</button>
+    <button type="button" class="btn btn-ok" id="arStartGameBtn" onclick="beginGameQuestions()">▶ Start Game</button>
+    <button type="button" class="btn btn-ok" id="arLockBtn" style="display:none;" onclick="lockArenaAnswer(false)">🔒 Lock</button>
+    <button type="button" class="btn btn-gold" id="arNextBtn" style="display:none;" onclick="nextArenaQ()">Next ➔</button>
+    <button type="button" class="btn btn-blue" id="arSubmitDeBtn" style="display:none;" onclick="submitDailyExamToSheet()">✅ Submit</button>
+    <button type="button" class="btn btn-ghost" id="arResetDeBtn" style="display:none;" onclick="resetDailyExam()">🔁 Reset</button>
+    <button type="button" class="btn btn-ok" id="arCompDoneBtn" style="display:none;" onclick="finishCompetitionPlayer()">✔ Save Score</button>
+    <button type="button" class="btn btn-bad" onclick="closeArena()">✕ Exit</button>
   </div>
 </div>
 
@@ -584,7 +580,7 @@ const DRIVE_FOLDER_ID = '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ';
 const SSVM_CLASSES = ['ଅଙ୍କୁର','ଅରୁଣ','ଉଦୟ','1','2','3','4','5','6','7','8','9','10'];
 const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'];
 const DEFAULT_TIMER_SEC = 25;
-const STORAGE_TAB_KEY = 'sts_parents_active_tab_v1';
+const STORAGE_TAB_KEY = 'sts_parents_active_tab_v2';
 
 const BGM_BASE_FACTOR = 0.125;
 const BGM_DUCK_FACTOR = 0.03;
@@ -599,22 +595,31 @@ const AUDIO_MAP = {
   right: BASE_URL + 'audio_right.mp3',
   wrong: BASE_URL + 'audio_wrong.mp3'
 };
-const bgAudio = new Audio(AUDIO_MAP.bg);
-bgAudio.loop = true;
+let bgAudio = null;
 
 const TTS_CONFIG = {
   femaleHints: ['female', 'woman', 'girl', 'zira', 'heera', 'priya', 'kajal', 'shruti', 'swara', 'aditi', 'neerja', 'aria', 'samantha', 'google हिन्दी', 'microsoft'],
   odiaRate: 1.08, odiaPitch: 1.12, englishRate: 1.06, englishPitch: 1.12
 };
-let singleFemaleVoice = null, ttsVoicesLoaded = false, ttsSessionId = 0;
+let singleFemaleVoice = null, ttsSessionId = 0;
 let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
 let learnCache = [], quizMode = 'single', camStream = null, useFrontCam = true;
 let usedQuestionIds = new Set();
 let dailyStudentMap = {};
+let dailyStudentsLoadedFor = '';
+let rangeCfgLoaded = false;
 let deRangeCfg = { fromDate: '', toDate: '' };
 let masterUnlocked = false;
 let compState = { round: 1, players: [], activeIdx: -1, wheelRotation: 0, spinning: false };
-let ar = { type:'quiz', school:'', sourceSchool:'', className:'', admission:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
+let ar = { type:'quiz', school:'', sourceSchool:'', className:'', admission:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:'' };
+
+function getBgAudio_() {
+  if (!bgAudio) {
+    bgAudio = new Audio(AUDIO_MAP.bg);
+    bgAudio.loop = true;
+  }
+  return bgAudio;
+}
 
 function formatDisplayDate(d = new Date()) {
   const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -652,41 +657,46 @@ function isOdiaQuestion(q) {
 }
 function pickSingleFemaleVoice(preferOdia) {
   if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  if (!voices.length) return null;
-  ttsVoicesLoaded = true;
-  const sorted = voices.slice().sort((a, b) => {
-    const score = (v) => {
-      const l = String(v.lang||'').toLowerCase(), n = String(v.name||'').toLowerCase();
-      let s = preferOdia ? ((l.startsWith('or')||l.startsWith('od'))?130:(l==='hi-in'?45:25)) : (l==='en-in'?120:(l.startsWith('en')?100:10));
-      if (TTS_CONFIG.femaleHints.some(h => n.includes(h))) s += 70;
-      if (n.includes('male')||n.includes('ravi')||n.includes('prabhat')||n.includes('david')) s -= 80;
-      return s;
-    };
-    return score(b) - score(a);
-  });
-  singleFemaleVoice = sorted[0] || null;
+  try {
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    const sorted = voices.slice().sort((a, b) => {
+      const score = (v) => {
+        const l = String(v.lang||'').toLowerCase(), n = String(v.name||'').toLowerCase();
+        let s = preferOdia ? ((l.startsWith('or')||l.startsWith('od'))?130:(l==='hi-in'?45:25)) : (l==='en-in'?120:(l.startsWith('en')?100:10));
+        if (TTS_CONFIG.femaleHints.some(h => n.includes(h))) s += 70;
+        if (n.includes('male')||n.includes('ravi')||n.includes('prabhat')||n.includes('david')) s -= 80;
+        return s;
+      };
+      return score(b) - score(a);
+    });
+    singleFemaleVoice = sorted[0] || null;
+  } catch (e) { return null; }
   return singleFemaleVoice;
 }
-if ('speechSynthesis' in window) { pickSingleFemaleVoice(true); window.speechSynthesis.onvoiceschanged = () => pickSingleFemaleVoice(true); }
 
-function stopSpeechNow() { ttsSessionId++; if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+function stopSpeechNow() {
+  ttsSessionId++;
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+}
 function speakLine(text, preferOdia) {
   if (!ttsEnabled || !('speechSynthesis' in window)) return;
   stopSpeechNow();
   const session = ttsSessionId, clean = cleanSpeechText(text);
   if (!clean) return;
-  const v = pickSingleFemaleVoice(preferOdia) || singleFemaleVoice;
-  const u = new SpeechSynthesisUtterance(clean);
-  if (v) { u.voice = v; u.lang = v.lang || (preferOdia?'or-IN':'en-IN'); }
-  else u.lang = preferOdia ? 'or-IN' : 'en-IN';
-  u.rate = preferOdia ? TTS_CONFIG.odiaRate : TTS_CONFIG.englishRate;
-  u.pitch = preferOdia ? TTS_CONFIG.odiaPitch : TTS_CONFIG.englishPitch;
-  u.volume = Math.max(0.3, Math.min(1, masterVol));
-  playBgm('duck');
-  u.onend = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
-  u.onerror = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
-  window.speechSynthesis.speak(u);
+  try {
+    const v = pickSingleFemaleVoice(preferOdia) || singleFemaleVoice;
+    const u = new SpeechSynthesisUtterance(clean);
+    if (v) { u.voice = v; u.lang = v.lang || (preferOdia?'or-IN':'en-IN'); }
+    else u.lang = preferOdia ? 'or-IN' : 'en-IN';
+    u.rate = preferOdia ? TTS_CONFIG.odiaRate : TTS_CONFIG.englishRate;
+    u.pitch = preferOdia ? TTS_CONFIG.odiaPitch : TTS_CONFIG.englishPitch;
+    u.volume = Math.max(0.3, Math.min(1, masterVol));
+    playBgm('duck');
+    u.onend = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
+    u.onerror = () => { if (session === ttsSessionId && audioEnabled) playBgm('wait'); };
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
 }
 function speakQuestionObj(q) {
   if (!ttsEnabled || !q) return;
@@ -699,23 +709,68 @@ function speakQuestionObj(q) {
 }
 function speakCurrentArenaQ() { if (ar.qs && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]); }
 
-function setMasterVolume(val) { masterVol = Math.max(0, Math.min(1, Number(val)/100)); if (audioEnabled && !bgAudio.paused) bgAudio.volume = masterVol * BGM_BASE_FACTOR; }
-function toggleAudio() { audioEnabled = !audioEnabled; document.getElementById('audioOnOffBtn').textContent = audioEnabled?'🔊 Audio ON':'🔇 Audio OFF'; if(!audioEnabled) bgAudio.pause(); else playBgm('timer'); }
-function toggleTts() { ttsEnabled = !ttsEnabled; document.getElementById('ttsOnOffBtn').textContent = ttsEnabled?'🗣 Read ON':'🔇 Read OFF'; if(!ttsEnabled) stopSpeechNow(); }
-function playBgm(stage) { if(!audioEnabled){ bgAudio.pause(); return; } bgAudio.volume = Math.max(0, Math.min(1, masterVol * (stage==='duck'?BGM_DUCK_FACTOR:BGM_BASE_FACTOR))); bgAudio.play().catch(()=>{}); }
-function playSfx(kind) { if(!audioEnabled) return; const s = new Audio(AUDIO_MAP[kind]||AUDIO_MAP.right); s.volume = Math.max(0, Math.min(1, masterVol)); playBgm('duck'); s.play().catch(()=>{}); s.onended = () => { if(audioEnabled) playBgm(ar.locked?'wait':'timer'); }; }
+function setMasterVolume(val) {
+  masterVol = Math.max(0, Math.min(1, Number(val)/100));
+  if (audioEnabled && bgAudio && !bgAudio.paused) bgAudio.volume = masterVol * BGM_BASE_FACTOR;
+}
+function toggleAudio() {
+  audioEnabled = !audioEnabled;
+  const btn = document.getElementById('audioOnOffBtn');
+  if (btn) btn.textContent = audioEnabled ? '🔊 Audio ON' : '🔇 Audio OFF';
+  if (!audioEnabled) { if (bgAudio) bgAudio.pause(); }
+  else playBgm('timer');
+}
+function toggleTts() {
+  ttsEnabled = !ttsEnabled;
+  const btn = document.getElementById('ttsOnOffBtn');
+  if (btn) btn.textContent = ttsEnabled ? '🗣 Read ON' : '🔇 Read OFF';
+  if (!ttsEnabled) stopSpeechNow();
+}
+function playBgm(stage) {
+  if (!audioEnabled) { if (bgAudio) bgAudio.pause(); return; }
+  const a = getBgAudio_();
+  a.volume = Math.max(0, Math.min(1, masterVol * (stage === 'duck' ? BGM_DUCK_FACTOR : BGM_BASE_FACTOR)));
+  a.play().catch(()=>{});
+}
+function playSfx(kind) {
+  if (!audioEnabled) return;
+  try {
+    const s = new Audio(AUDIO_MAP[kind] || AUDIO_MAP.right);
+    s.volume = Math.max(0, Math.min(1, masterVol));
+    playBgm('duck');
+    s.play().catch(()=>{});
+    s.onended = () => { if (audioEnabled) playBgm(ar.locked ? 'wait' : 'timer'); };
+  } catch (e) {}
+}
 
 function applySchoolBg(schoolVal) {
   const bg = BG_MAP[schoolVal] || BG_MAP.SSVM;
   document.body.style.backgroundImage = `url('${bg}')`;
-  document.getElementById('arenaOverlay').style.backgroundImage = `url('${bg}')`;
+  const arOv = document.getElementById('arenaOverlay');
+  if (arOv) arOv.style.backgroundImage = `url('${bg}')`;
 }
 
 function callBackend(action, payload, onSuccess, onError) {
-  fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action,payload}) })
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 18000) : null;
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action, payload }),
+    signal: ctrl ? ctrl.signal : undefined
+  })
     .then(r => r.json())
-    .then(res => { if (res && res.ok) onSuccess(res.data); else if (onError) onError(res && res.error ? res.error : 'API Error'); else alert('Error: ' + (res && res.error ? res.error : 'API Error')); })
-    .catch(err => { if (onError) onError(err); else alert('Network Error: ' + err); });
+    .then(res => {
+      if (timer) clearTimeout(timer);
+      if (res && res.ok) onSuccess(res.data);
+      else if (onError) onError(res && res.error ? res.error : 'API Error');
+      else alert('Error: ' + (res && res.error ? res.error : 'API Error'));
+    })
+    .catch(err => {
+      if (timer) clearTimeout(timer);
+      if (onError) onError(err);
+      else console.warn('Network Error:', action, err);
+    });
 }
 
 function normalizeSchoolCode_(raw) {
@@ -728,125 +783,164 @@ function normalizeSchoolCode_(raw) {
 }
 
 function syncClassDropdown(schoolId, classId, preferredVal) {
-  const sch = document.getElementById(schoolId).value;
+  const schEl = document.getElementById(schoolId);
   const clsEl = document.getElementById(classId);
-  const arr = sch === 'SSVM' ? SSVM_CLASSES : XAVIER_CLASSES;
-  const prev = preferredVal || clsEl.value;
+  if (!schEl || !clsEl) return;
+  const arr = schEl.value === 'SSVM' ? SSVM_CLASSES : XAVIER_CLASSES;
+  const prev = preferredVal !== undefined ? String(preferredVal).trim() : clsEl.value;
   clsEl.innerHTML = arr.map(c => `<option value="${c}">${c}</option>`).join('');
-  if (arr.includes(prev)) clsEl.value = prev;
+  if (prev && arr.includes(prev)) clsEl.value = prev;
 }
+
 function onSchoolChange(schoolId, classId, prefix) {
-  const val = document.getElementById(schoolId).value;
+  const el = document.getElementById(schoolId);
+  if (!el) return;
   syncClassDropdown(schoolId, classId);
-  applySchoolBg(val);
-  if (prefix === 'pq') document.getElementById('pqStarSourceWrap').classList.toggle('hidden', val !== 'Star Tutorial');
+  applySchoolBg(el.value);
+  if (prefix === 'pq') {
+    const w = document.getElementById('pqStarSourceWrap');
+    if (w) w.classList.toggle('hidden', el.value !== 'Star Tutorial');
+  }
 }
+
 function openTab(id, btn) {
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.cap').forEach(c => c.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if (btn) btn.classList.add('active');
-  try { localStorage.setItem(STORAGE_TAB_KEY, id); } catch (e) {}
-  if (id === 'pLearn') refreshTopics('pl');
-  if (id === 'pQuiz') refreshTopics('pq');
-  if (id === 'pDaily') { loadDailyStudents(); refreshDateRangeHeadings(); }
-  if (id === 'pUpload') { prefillFromParentsPortal(); }
-  if (id === 'pWinners') { loadWinners(); refreshDateRangeHeadings(); }
+  try {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.cap').forEach(c => c.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) target.classList.add('active');
+    const activeBtn = btn || document.querySelector(`.cap[data-tab="${id}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
+    try { localStorage.setItem(STORAGE_TAB_KEY, id); } catch (e) {}
+
+    // Lazy background loads (never block tab switch)
+    setTimeout(() => {
+      if (id === 'pLearn') refreshTopics('pl');
+      else if (id === 'pQuiz') refreshTopics('pq');
+      else if (id === 'pDaily') {
+        loadDailyStudents();
+        if (!rangeCfgLoaded) refreshDateRangeHeadings();
+      } else if (id === 'pUpload') {
+        prefillFromParentsPortal();
+      } else if (id === 'pWinners') {
+        loadWinners();
+        if (!rangeCfgLoaded) refreshDateRangeHeadings();
+      }
+    }, 0);
+  } catch (e) {
+    console.error('openTab error:', e);
+  }
 }
+
 function toggleAllChk(cls, val) { document.querySelectorAll('.'+cls).forEach(el => el.checked = val); }
 
 function refreshTopics(prefix) {
-  let s = document.getElementById(prefix+'School').value;
-  if (prefix === 'pq' && s === 'Star Tutorial') s = document.getElementById('pqStarSource').value;
-  const c = document.getElementById(prefix+'Class').value;
-  const sub = document.getElementById(prefix+'Subject').value;
+  const schEl = document.getElementById(prefix+'School');
+  const clsEl = document.getElementById(prefix+'Class');
+  const subEl = document.getElementById(prefix+'Subject');
   const topEl = document.getElementById(prefix+'Topic');
+  if (!schEl || !clsEl || !subEl || !topEl) return;
+  let s = schEl.value;
+  if (prefix === 'pq' && s === 'Star Tutorial') {
+    const srcEl = document.getElementById('pqStarSource');
+    if (srcEl) s = srcEl.value;
+  }
   topEl.innerHTML = '<option value="All">Loading...</option>';
-  callBackend('getTopics', { school:s, className:c, subject:sub }, list => {
+  callBackend('getTopics', { school:s, className:clsEl.value, subject:subEl.value }, list => {
     topEl.innerHTML = '<option value="All">All Topics</option>' + (list||[]).map(t=>`<option value="${t}">${t}</option>`).join('');
   }, () => { topEl.innerHTML = '<option value="All">All Topics</option>'; });
 }
 
 function loadDailyStudents() {
-  const s = document.getElementById('pdSchool').value, c = document.getElementById('pdClass').value;
+  const schEl = document.getElementById('pdSchool');
+  const clsEl = document.getElementById('pdClass');
   const sel = document.getElementById('pdStudentSelect');
+  if (!schEl || !clsEl || !sel) return;
+  const cacheKey = `${schEl.value}|${clsEl.value}`;
+  if (dailyStudentsLoadedFor === cacheKey && sel.options.length > 1) return;
   sel.innerHTML = '<option value="">Loading students...</option>';
-  callBackend('getClassStudentDetails', { school:s, className:c }, list => {
+  callBackend('getClassStudentDetails', { school:schEl.value, className:clsEl.value }, list => {
     dailyStudentMap = {};
+    dailyStudentsLoadedFor = cacheKey;
     const arr = Array.isArray(list) ? list : [];
     sel.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + arr.map(st => {
       dailyStudentMap[st.name] = st.admission || '';
       return `<option value="${st.name}">${st.name}${st.admission ? ' (' + st.admission + ')' : ''}</option>`;
     }).join('');
-    const curName = (document.getElementById('pdName').value || '').trim();
+    const nameEl = document.getElementById('pdName');
+    const admEl = document.getElementById('pdAdmission');
+    const curName = (nameEl && nameEl.value ? nameEl.value : '').trim();
     if (curName) {
       const found = arr.find(st => String(st.name).trim().toLowerCase() === curName.toLowerCase());
       if (found) {
         sel.value = found.name;
-        if (!document.getElementById('pdAdmission').value && found.admission) {
-          document.getElementById('pdAdmission').value = found.admission;
-        }
+        if (admEl && !admEl.value && found.admission) admEl.value = found.admission;
       }
     }
   }, () => { sel.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>'; });
 }
+
 function syncDailyStudentInput() {
-  const v = document.getElementById('pdStudentSelect').value;
-  if (v) {
-    document.getElementById('pdName').value = v;
-    if (dailyStudentMap[v]) document.getElementById('pdAdmission').value = dailyStudentMap[v];
-  }
+  const sel = document.getElementById('pdStudentSelect');
+  if (!sel || !sel.value) return;
+  const nameEl = document.getElementById('pdName');
+  const admEl = document.getElementById('pdAdmission');
+  if (nameEl) nameEl.value = sel.value;
+  if (admEl && dailyStudentMap[sel.value]) admEl.value = dailyStudentMap[sel.value];
 }
 
 function prefillFromParentsPortal() {
-  const qs = new URLSearchParams(window.location.search);
-  let cached = {};
-  try { cached = JSON.parse(localStorage.getItem('pp_learn_student') || '{}') || {}; } catch (e) {}
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    let cached = {};
+    try { cached = JSON.parse(localStorage.getItem('pp_learn_student') || '{}') || {}; } catch (e) { cached = {}; }
 
-  const stuName = (qs.get('name') || cached.name || cached.studentName || '').trim();
-  const stuAdm = (qs.get('admission') || qs.get('adm') || cached.admission || cached.admNo || '').trim();
-  const stuClassRaw = (qs.get('class') || cached.class || cached.className || '').trim();
-  const clsDigits = stuClassRaw.replace(/^class\s*/i, '').trim();
-  const schoolCode = normalizeSchoolCode_(qs.get('school') || cached.school || '');
+    const stuName = (qs.get('name') || cached.name || cached.studentName || '').trim();
+    const stuAdm = (qs.get('admission') || qs.get('adm') || cached.admission || cached.admNo || '').trim();
+    const stuClassRaw = (qs.get('class') || cached.class || cached.className || '').trim();
+    const clsDigits = stuClassRaw.replace(/^class\s*/i, '').trim();
+    const schoolCode = normalizeSchoolCode_(qs.get('school') || cached.school || '');
 
-  if (schoolCode) {
-    ['pqSchool', 'plSchool', 'pdSchool', 'puSchool'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el && Array.from(el.options).some(o => o.value === schoolCode)) {
-        el.value = schoolCode;
-      }
-    });
-    applySchoolBg(schoolCode);
-    document.getElementById('pqStarSourceWrap').classList.toggle('hidden', schoolCode !== 'Star Tutorial');
-  }
-
-  ['pq','pl','pd','pu'].forEach(p => syncClassDropdown(p+'School', p+'Class'));
-
-  if (clsDigits) {
-    ['pqClass', 'plClass', 'pdClass', 'puClass'].forEach(id => {
-      const classSel = document.getElementById(id);
-      if (!classSel) return;
-      const opt = Array.from(classSel.options).find(o => {
-        const v = (o.value || o.text || '').toLowerCase().replace(/^class\s*/i, '').trim();
-        return v === clsDigits.toLowerCase() || v === stuClassRaw.toLowerCase();
+    if (schoolCode) {
+      ['pqSchool', 'plSchool', 'pdSchool', 'puSchool'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && Array.from(el.options).some(o => o.value === schoolCode)) el.value = schoolCode;
       });
-      if (opt) classSel.value = opt.value;
-    });
-  }
+      applySchoolBg(schoolCode);
+      const wrap = document.getElementById('pqStarSourceWrap');
+      if (wrap) wrap.classList.toggle('hidden', schoolCode !== 'Star Tutorial');
+    }
 
-  if (stuName) {
-    ['pqP1Name', 'pqD1Name', 'pdName', 'puStudent'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el && !el.value) el.value = stuName;
-    });
-  }
-  if (stuAdm) {
-    const admEl = document.getElementById('pdAdmission');
-    if (admEl && !admEl.value) admEl.value = stuAdm;
+    ['pq','pl','pd','pu'].forEach(p => syncClassDropdown(p+'School', p+'Class'));
+
+    if (clsDigits) {
+      ['pqClass', 'plClass', 'pdClass', 'puClass'].forEach(id => {
+        const classSel = document.getElementById(id);
+        if (!classSel) return;
+        const opt = Array.from(classSel.options).find(o => {
+          const v = (o.value || o.text || '').toLowerCase().replace(/^class\s*/i, '').trim();
+          return v === clsDigits.toLowerCase() || v === stuClassRaw.toLowerCase();
+        });
+        if (opt) classSel.value = opt.value;
+      });
+    }
+
+    if (stuName) {
+      ['pqP1Name', 'pqD1Name', 'pdName', 'puStudent'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = stuName;
+      });
+    }
+    if (stuAdm) {
+      const admEl = document.getElementById('pdAdmission');
+      if (admEl && !admEl.value) admEl.value = stuAdm;
+    }
+  } catch (e) {
+    console.warn('prefillFromParentsPortal error:', e);
   }
 }
 
-/* ---- PARENT UPLOAD VIDEO (Direct-to-Drive, Max 1/day, NO Verify/Settings) ---- */
+/* ---- PARENT UPLOAD VIDEO ---- */
 async function startParentVideoUpload() {
   const fileEl = document.getElementById('puFile');
   const file = fileEl && fileEl.files && fileEl.files[0];
@@ -918,9 +1012,10 @@ async function startParentVideoUpload() {
   }
 }
 
-/* ---- DAILY EXAM DATE RANGE + RESULT LOAD + WINNERS MASTER SETTINGS ---- */
+/* ---- DAILY EXAM DATE RANGE + WINNERS ---- */
 function refreshDateRangeHeadings() {
   callBackend('getDailyExamSettings', {}, cfg => {
+    rangeCfgLoaded = true;
     deRangeCfg = cfg || { fromDate: '', toDate: '' };
     const text = (deRangeCfg.fromDate && deRangeCfg.toDate)
       ? `Daily Exam From ${formatYmdToPretty(deRangeCfg.fromDate)} To ${formatYmdToPretty(deRangeCfg.toDate)}`
@@ -954,8 +1049,9 @@ function saveWinnersDateRange() {
   const fromDate = document.getElementById('pwFromDate').value;
   const toDate = document.getElementById('pwToDate').value;
   if (!fromDate || !toDate) return alert('From Date ଓ To Date ଉଭୟ select କରନ୍ତୁ।');
-  callBackend('saveDailyExamSettings', { fromDate, toDate }, res => {
+  callBackend('saveDailyExamSettings', { fromDate, toDate }, () => {
     deRangeCfg = { fromDate, toDate };
+    rangeCfgLoaded = true;
     refreshDateRangeHeadings();
     document.getElementById('pwSettingsPanel').classList.add('hidden');
     alert('Daily Exam Date Range Saved!');
@@ -993,25 +1089,20 @@ function loadDailyRangeResults(prefix) {
         </div>`;
         document.getElementById('pwCompCard').classList.add('hidden');
       } else {
+        window._lastTiedWinners = res.topWinners;
         topBox.innerHTML = `<div class="item-card" style="border-color:var(--gold);">
           <div class="meta-badge">🤝 TIE — ${res.topWinners.length} STUDENTS HIGHEST (${res.highestMark} MARK)</div>
           <div style="margin:6px 0; font-size:0.86rem;">${res.topWinners.map(w => `<b>${w.name}</b> (Adm: ${w.admission||'—'}, Cls: ${w.className||'—'})`).join(' • ')}</div>
-          <button class="btn btn-gold" onclick='startCompetitionBetweenThem(${JSON.stringify(res.topWinners).replace(/'/g,"&#39;")})'>⚔️ Competition Between Them</button>
+          <button type="button" class="btn btn-gold" onclick="startCompetitionBetweenThem(window._lastTiedWinners)">⚔️ Competition Between Them</button>
         </div>`;
       }
     }
   });
 }
 
-/* ---- TIE-BREAKER COMPETITION (10 Qs Round 1 -> Round 2 -> Spinning Wheel) ---- */
 function startCompetitionBetweenThem(topList) {
-  compState = {
-    round: 1,
-    players: topList.map(p => ({ ...p, status: 'pending', score: null })),
-    activeIdx: -1,
-    wheelRotation: 0,
-    spinning: false
-  };
+  if (!Array.isArray(topList) || !topList.length) return;
+  compState = { round: 1, players: topList.map(p => ({ ...p, status: 'pending', score: null })), activeIdx: -1, wheelRotation: 0, spinning: false };
   document.getElementById('pwCompCard').classList.remove('hidden');
   document.getElementById('pwCompWheelWrap').classList.add('hidden');
   renderCompParticipants();
@@ -1024,8 +1115,8 @@ function renderCompParticipants() {
     let badge = p.status === 'absent' ? '❌ Absent' : (p.status === 'done' ? `✅ Score: ${p.score}/10` : '⏳ Pending');
     const btns = p.status === 'pending'
       ? `<div style="display:flex; gap:6px; margin-top:6px;">
-          <button class="btn btn-sm btn-ok" onclick="launchCompPlayerQuiz(${idx})">▶ Present (Start 10 Qs)</button>
-          <button class="btn btn-sm btn-bad" onclick="markCompAbsent(${idx})">✖ Absent</button>
+          <button type="button" class="btn btn-sm btn-ok" onclick="launchCompPlayerQuiz(${idx})">▶ Present (Start 10 Qs)</button>
+          <button type="button" class="btn btn-sm btn-bad" onclick="markCompAbsent(${idx})">✖ Absent</button>
         </div>`
       : '';
     return `<div class="item-card"><div style="font-weight:800;">${p.name} (Adm: ${p.admission||'—'} • Class ${p.className||'—'}) — <span style="color:var(--gold);">${badge}</span></div>${btns}</div>`;
@@ -1082,8 +1173,7 @@ function evaluateCompRound() {
 }
 
 function showTieBreakerWheel(list) {
-  const wrap = document.getElementById('pwCompWheelWrap');
-  wrap.classList.remove('hidden');
+  document.getElementById('pwCompWheelWrap').classList.remove('hidden');
   document.getElementById('pwWheelWinnerTxt').textContent = '';
   drawTieWheel(list, compState.wheelRotation);
 }
@@ -1370,15 +1460,19 @@ function submitDailyExamToSheet() {
     closeArena();
   });
 }
-function closeArena() { clearInterval(ar.iv); stopStopwatch(); stopCamera(); bgAudio.pause(); stopSpeechNow(); clearArenaFeedbackStates(); document.getElementById('arenaOverlay').classList.remove('show'); }
+function closeArena() { clearInterval(ar.iv); stopStopwatch(); stopCamera(); if (bgAudio) bgAudio.pause(); stopSpeechNow(); clearArenaFeedbackStates(); document.getElementById('arenaOverlay').classList.remove('show'); }
 
 window.addEventListener('DOMContentLoaded', () => {
+  ar.examDate = formatDisplayDate();
   ['pq','pl','pd','pu'].forEach(p => syncClassDropdown(p+'School', p+'Class'));
   applySchoolBg('SSVM');
   prefillFromParentsPortal();
-  loadDailyStudents();
-  refreshDateRangeHeadings();
-  try { const saved = localStorage.getItem(STORAGE_TAB_KEY); if (saved && document.getElementById(saved)) openTab(saved, document.querySelector(`.cap[data-tab="${saved}"]`)); } catch (e) {}
+  try {
+    const saved = localStorage.getItem(STORAGE_TAB_KEY);
+    if (saved && document.getElementById(saved)) {
+      openTab(saved, document.querySelector(`.cap[data-tab="${saved}"]`));
+    }
+  } catch (e) {}
 });
 </script>
 </body>
