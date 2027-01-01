@@ -1286,10 +1286,17 @@ function startCamera() {
   videoEl.classList.toggle('mirror', useFrontCam); photoEl.style.display = 'none'; videoEl.style.display = 'block';
   statusEl.style.display = 'flex'; statusEl.innerHTML = '📷 Starting live video...'; snapBtn.style.outline = '';
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { statusEl.innerHTML = '⚠️ Camera API unavailable.'; snapBtn.style.outline = '3px solid #fef08a'; return; }
-  const list = [{ video:{facingMode:{ideal:useFrontCam?'user':'environment'},width:{ideal:640},height:{ideal:640}},audio:false }, { video:{facingMode:useFrontCam?'user':'environment'},audio:false }, { video:true,audio:false }];
+  const list = [
+    { video: { facingMode: { ideal: useFrontCam ? 'user' : 'environment' }, width: { ideal: 640 }, height: { ideal: 640 } }, audio: false },
+    { video: { facingMode: useFrontCam ? 'user' : 'environment' }, audio: false },
+    { video: true, audio: false }
+  ];
   const tryC = (i) => {
     if (i >= list.length) { statusEl.innerHTML = '⚠️ Camera denied.'; snapBtn.style.outline = '3px solid #fef08a'; return; }
-    navigator.mediaDevices.getUserMedia(list[i]).then(st => { camStream = st; videoEl.srcObject = st; videoEl.setAttribute('playsinline',''); videoEl.muted = true; videoEl.play().then(()=>{statusEl.style.display='none';}).catch(()=>{statusEl.style.display='none';}); }).catch(()=>tryC(i+1));
+    navigator.mediaDevices.getUserMedia(list[i]).then(st => {
+      camStream = st; videoEl.srcObject = st; videoEl.setAttribute('playsinline',''); videoEl.muted = true;
+      videoEl.play().then(() => { statusEl.style.display = 'none'; }).catch(() => { statusEl.style.display = 'none'; });
+    }).catch(() => tryC(i+1));
   };
   tryC(0);
 }
