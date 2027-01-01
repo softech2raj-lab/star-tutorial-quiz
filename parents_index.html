@@ -90,7 +90,7 @@
   }
   .card-title { font-size: 1rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
   label { display: block; font-size: 0.78rem; color: var(--muted); margin: 7px 0 3px; font-weight: 700; }
-  input, select {
+  input, select, textarea {
     width: 100%; padding: 10px 11px; border-radius: 10px;
     border: 1.5px solid #3b82f6; background: #14286b; color: #fff; font-size: 0.92rem;
   }
@@ -101,6 +101,7 @@
     width: 100%; padding: 11px 14px; border-radius: 12px; border: none;
     font-size: 0.92rem; font-weight: 900; cursor: pointer; margin-top: 10px;
   }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .btn-gold { background: linear-gradient(180deg, #fde047, #d97706); color: #090d16; }
   .btn-ok { background: linear-gradient(180deg, #4ade80, #15803d); color: #fff; }
   .btn-bad { background: linear-gradient(180deg, #f87171, #b91c1c); color: #fff; }
@@ -118,6 +119,24 @@
   }
   .q-chk-row { display: flex; gap: 10px; align-items: flex-start; }
   .q-chk-row input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+  .summary-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 0.78rem; font-weight: 800; }
+  .sum-pill { padding: 4px 10px; border-radius: 999px; background: #0a1433; border: 1px solid #3b82f6; }
+
+  .range-banner {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #071233; border: 1.5px solid var(--gold); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px;
+  }
+  .range-banner-txt { font-size: 0.86rem; font-weight: 900; color: var(--gold); }
+  .result-scroll-box {
+    max-height: 240px; overflow-y: auto; border: 1.5px solid #3b82f6; border-radius: 12px;
+    background: #071233; padding: 8px; margin-bottom: 10px;
+  }
+  .res-rank-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 7px 9px; border-bottom: 1px solid rgba(59,130,246,0.28); font-size: 0.84rem;
+  }
+  .res-rank-row:last-child { border-bottom: none; }
+  .res-rank-mark { font-weight: 900; color: #4ade80; white-space: nowrap; }
 
   .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
   .mark-chip {
@@ -125,6 +144,11 @@
     background: var(--card-2); color: var(--gold); font-weight: 800; cursor: pointer;
   }
   .mark-chip.active { background: var(--gold); color: #05091a; }
+
+  /* Competition & Spinning Wheel */
+  .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 0; }
+  .wheel-pointer { font-size: 1.6rem; color: var(--gold); line-height: 1; margin-bottom: -10px; z-index: 2; }
+  #tieWheelCanvas { border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 0 20px rgba(250,204,21,0.55); background: #071233; }
 
   #arenaOverlay {
     display: none; position: fixed; inset: 0; z-index: 200;
@@ -142,10 +166,7 @@
     50% { background-color: rgba(22, 163, 74, 0.75); }
   }
 
-  .cam-stage {
-    position: relative; display: flex; flex-direction: column; align-items: center;
-    margin: 102px 0 10px;
-  }
+  .cam-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin: 102px 0 10px; }
   .cam-ring {
     width: 224px; height: 224px; border-radius: 50%; padding: 5px;
     background: conic-gradient(#fef08a, #f59e0b, #b45309, #fde047, #fef08a);
@@ -166,65 +187,41 @@
     padding: 12px; font-size: 0.75rem; line-height: 1.3; color: #fde68a; background: rgba(7, 17, 46, 0.72);
   }
 
-  .player-meta-row {
-    margin-top: -10px; z-index: 4;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
+  .player-meta-row { margin-top: -10px; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .arena-player {
-    padding: 3px 12px; border-radius: 999px;
-    background: rgba(76, 29, 149, 0.82);
-    border: 1.5px solid var(--gold); color: #fff; font-size: 0.78rem; font-weight: 900;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    padding: 3px 12px; border-radius: 999px; background: rgba(76, 29, 149, 0.82);
+    border: 1.5px solid var(--gold); color: #fff; font-size: 0.78rem; font-weight: 900; text-shadow: 0 1px 4px rgba(0,0,0,0.9);
   }
   .side-logo-btn {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1.5px solid var(--gold); background: rgba(12, 27, 77, 0.75);
-    color: #fff; font-size: 0.82rem; font-weight: 900; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.55);
+    width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--gold);
+    background: rgba(12, 27, 77, 0.75); color: #fff; font-size: 0.82rem; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.55);
   }
   .cam-btns { display: flex; gap: 7px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
 
   #arenaPlayArea { display: none; margin-top: 18px; }
   #arenaPlayArea.show { display: block; }
-
-  .arena-date-tag {
-    text-align: center; font-size: 0.72rem; font-weight: 900; color: #fef08a;
-    margin-bottom: 4px; letter-spacing: 0.4px; text-shadow: 0 1px 4px rgba(0,0,0,0.95);
-  }
-
+  .arena-date-tag { text-align: center; font-size: 0.72rem; font-weight: 900; color: #fef08a; margin-bottom: 4px; letter-spacing: 0.4px; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
   .arena-stats { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 6px; margin: 4px 0 6px; }
   .pill-timer, .pill-prog, .pill-score {
     padding: 5px 8px; border-radius: 999px; font-weight: 900; text-align: center;
     background: #0c1b4d; border: 2px solid var(--gold); color: #fff;
-    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.35);
-    display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.35); display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
   }
-  .stopwatch-chip {
-    background: rgba(250, 204, 21, 0.18); border: 1px solid var(--gold);
-    color: #fef08a; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px;
-  }
+  .stopwatch-chip { background: rgba(250, 204, 21, 0.18); border: 1px solid var(--gold); color: #fef08a; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; }
   .pill-timer.warn { border-color: #fde047; color: #fef08a; }
   .pill-timer.crit { background: #991b1b; border-color: #fecaca; color: #fff; }
-
   .arena-q {
-    background: #0c1b4d;
-    border: 2px solid var(--gold);
-    box-shadow: 0 0 0 3px rgba(4, 11, 36, 0.35);
-    border-radius: 18px; padding: 8px 14px;
-    font-size: 0.96rem; font-weight: 800; line-height: 1.28;
+    background: #0c1b4d; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(4, 11, 36, 0.35);
+    border-radius: 18px; padding: 8px 14px; font-size: 0.96rem; font-weight: 800; line-height: 1.28;
     margin-bottom: 7px; text-align: center; color: #fff;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
   .arena-q.compact-q { font-size: 0.84rem; }
-
   .arena-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .a-opt {
-    padding: 8px 11px; border-radius: 16px; border: 2px solid var(--gold);
-    box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.32);
-    background: #1d4ed8; color: #fff;
-    font-size: 0.88rem; font-weight: 800; text-align: left; line-height: 1.24;
-    cursor: pointer;
+    padding: 8px 11px; border-radius: 16px; border: 2px solid var(--gold); box-shadow: 0 0 0 2px rgba(4, 11, 36, 0.32);
+    background: #1d4ed8; color: #fff; font-size: 0.88rem; font-weight: 800; text-align: left; line-height: 1.24; cursor: pointer;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
   .a-opt.compact-opt { font-size: 0.76rem; }
@@ -234,38 +231,24 @@
   .a-opt.wrong { background: #991b1b !important; border-color: #fecaca !important; }
 
   #arenaResultCard {
-    display: none; background: #0c1b4d;
-    border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px;
-    text-align: center; margin: 18px 0 8px;
+    display: none; background: #0c1b4d; border: 3px solid var(--gold); border-radius: 22px; padding: 18px 14px; text-align: center; margin: 18px 0 8px;
   }
   #arenaResultCard.show { display: block; }
   .res-name { font-size: 1.25rem; font-weight: 900; color: #fff; }
-  .res-score-box {
-    margin: 12px auto; padding: 12px 18px; border-radius: 16px;
-    background: linear-gradient(90deg, #facc15, #f59e0b); color: #090d16;
-    font-size: 1.8rem; font-weight: 900; display: inline-block;
-  }
+  .res-score-box { margin: 12px auto; padding: 12px 18px; border-radius: 16px; background: linear-gradient(90deg, #facc15, #f59e0b); color: #090d16; font-size: 1.8rem; font-weight: 900; display: inline-block; }
   .res-pct { font-size: 1.15rem; font-weight: 900; color: #4ade80; margin-top: 6px; }
   .res-time { font-size: 0.96rem; font-weight: 900; color: #38bdf8; margin-top: 4px; }
   .res-level { font-size: 0.96rem; font-weight: 900; color: #fef08a; margin-top: 6px; }
   .res-remark { font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin-top: 8px; line-height: 1.45; }
-
   .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
   .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
 
   #printArea { display: none; }
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
-    html, body {
-      width: 100% !important; height: auto !important; overflow: visible !important;
-      background: #fff !important; padding: 0 !important; margin: 0 !important;
-      -webkit-print-color-adjust: exact; print-color-adjust: exact;
-    }
+    html, body { width: 100% !important; height: auto !important; overflow: visible !important; background: #fff !important; padding: 0 !important; margin: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .body-overlay, #arenaOverlay { display: none !important; }
-    #printArea {
-      display: block !important; position: static !important; visibility: visible !important;
-      width: 100% !important; color: #000 !important; background: #fff !important;
-    }
+    #printArea { display: block !important; position: static !important; visibility: visible !important; width: 100% !important; color: #000 !important; background: #fff !important; }
     .learn-a4-sheet { border: 1.5px solid #000; padding: 8px 10px; background: #fff; color: #000; }
     .learn-a4-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 8px; }
     .learn-a4-title { font-size: 16px; font-weight: 900; }
@@ -291,10 +274,12 @@
   </div>
 </div>
 
+<!-- 5 CAPSULE TABS: Quiz, Learn, Daily Exam, Upload Video (ONLY Upload - no Verify/Settings), Winners -->
 <div class="capsules">
   <button class="cap active" data-tab="pQuiz" onclick="openTab('pQuiz', this)">🎮 Quiz</button>
   <button class="cap" data-tab="pLearn" onclick="openTab('pLearn', this)">📚 Learn</button>
   <button class="cap" data-tab="pDaily" onclick="openTab('pDaily', this)">📅 Daily Exam</button>
+  <button class="cap" data-tab="pUpload" onclick="openTab('pUpload', this)">📤 Upload Video</button>
   <button class="cap" data-tab="pWinners" onclick="openTab('pWinners', this)">🏅 Winners</button>
 </div>
 
@@ -409,38 +394,121 @@
     <div id="learnList"></div>
   </div>
 
-  <!-- 3. DAILY EXAM -->
+  <!-- 3. DAILY EXAM (Date Range + Result Load Scrolling Box + Admission No) -->
   <div id="pDaily" class="tab-pane">
     <div class="card">
       <div class="card-title">📅 Daily Exam (20 Random Qs • 25s Each)</div>
+
+      <div class="range-banner" id="pdRangeBanner">
+        <div class="range-banner-txt" id="pdRangeHeading">Daily Exam From — To —</div>
+        <button type="button" class="btn btn-sm btn-gold" onclick="loadDailyRangeResults('pd')">📊 Result Load</button>
+      </div>
+      <div id="pdRangeResultsBox" class="result-scroll-box hidden"></div>
+
       <label>School</label>
       <select id="pdSchool" onchange="onSchoolChange('pdSchool','pdClass','pd'); loadDailyStudents();">
         <option value="SSVM">ସରସ୍ୱତୀ ଶିଶୁ ବିଦ୍ୟା ମନ୍ଦିର, ଡୁମୁଡୁମା ଫେଜ୍-୨</option>
         <option value="Xavier">St. Xavier's International Play School, Dumduma Phase 2</option>
       </select>
-      <label>Class</label><select id="pdClass" onchange="loadDailyStudents()"></select>
+      <div class="row2">
+        <div><label>Class</label><select id="pdClass" onchange="loadDailyStudents()"></select></div>
+        <div><label>Admission Number</label><input id="pdAdmission" placeholder="e.g. 1500" /></div>
+      </div>
       <label>Student Name (Class List)</label>
       <select id="pdStudentSelect" onchange="syncDailyStudentInput()">
         <option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>
       </select>
       <input id="pdName" placeholder="ପିଲାର ସମ୍ପୂର୍ଣ୍ଣ ନାଁ" />
-      <button class="btn btn-gold" onclick="openDailySetup()">▶ Setup Camera &amp; Exam</button>
+      <button class="btn btn-gold" onclick="openDailySetup()">▶ Start Exam (Setup Camera)</button>
     </div>
   </div>
 
-  <!-- 4. WINNERS -->
+  <!-- 4. UPLOAD VIDEO (Parents ONLY — NO Verify & Post, NO Settings) -->
+  <div id="pUpload" class="tab-pane">
+    <div class="card">
+      <div class="card-title">📤 Upload Video (Max 1 Video / Day)</div>
+      <div class="row2">
+        <div>
+          <label>School</label>
+          <select id="puSchool" onchange="onSchoolChange('puSchool','puClass','pu');">
+            <option value="SSVM">Saraswati Sishu Vidya Mandir</option>
+            <option value="Xavier">St. Xavier's International Play School</option>
+            <option value="Star Tutorial">Star Tutorial</option>
+          </select>
+        </div>
+        <div><label>Class</label><select id="puClass"></select></div>
+      </div>
+      <label>Student Name</label>
+      <input id="puStudent" placeholder="ପିଲାର ନାଁ" />
+      <div class="row2">
+        <div>
+          <label>Subject (Optional)</label>
+          <select id="puSubject">
+            <option value="">-- Select Subject --</option>
+            <option>MIL</option><option>Math</option><option>English</option>
+            <option>Science</option><option>History</option><option>Geography</option>
+            <option>SST</option><option>Hindi</option><option>Sanskrit</option><option>GK</option>
+          </select>
+        </div>
+        <div>
+          <label>Topic / Event Title (Optional)</label>
+          <input id="puTopic" placeholder="Topic ବା Video ବିଷୟ" />
+        </div>
+      </div>
+      <label>Video File (MP4 / MOV)</label>
+      <input id="puFile" type="file" accept="video/*" />
+      <div id="puProgressWrap" class="hidden" style="margin-top:8px;">
+        <div class="summary-bar"><span class="sum-pill" id="puProgressTxt">Upload: 0%</span></div>
+      </div>
+      <button type="button" class="btn btn-ok" id="puUploadBtn" onclick="startParentVideoUpload()">🚀 Upload Video</button>
+    </div>
+  </div>
+
+  <!-- 5. WINNERS + MASTER SETTINGS + TIE-BREAKER COMPETITION & SPINNING WHEEL -->
   <div id="pWinners" class="tab-pane">
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div class="card-title" style="margin:0;">🏅 Winners List</div>
-        <button class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div class="card-title" style="margin:0;">🏅 Winners &amp; Daily Exam Results</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" onclick="openWinnersMasterSettings()">🔐 Settings</button>
+          <button class="btn btn-blue btn-sm" onclick="loadWinners()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div id="pwSettingsPanel" class="hidden" style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(250,204,21,0.35);">
+        <div class="card-title" style="font-size:0.92rem;">📅 Daily Exam Date Range (Master Password Locked)</div>
+        <div class="row2">
+          <div><label>From Date</label><input id="pwFromDate" type="date" /></div>
+          <div><label>To Date</label><input id="pwToDate" type="date" /></div>
+        </div>
+        <button class="btn btn-ok" onclick="saveWinnersDateRange()">✅ OK &amp; Save Date Range</button>
+      </div>
+
+      <div class="range-banner" style="margin-top:10px;">
+        <div class="range-banner-txt" id="pwRangeHeading">Daily Exam From — To —</div>
+        <button type="button" class="btn btn-sm btn-gold" onclick="loadDailyRangeResults('pw')">📊 Result Load</button>
+      </div>
+      <div id="pwRangeResultsBox" class="result-scroll-box hidden"></div>
+      <div id="pwTopWinnerBox" class="hidden"></div>
+    </div>
+
+    <!-- Competition Arena Card (Round 1 / Round 2 / Spinning Wheel) -->
+    <div id="pwCompCard" class="card hidden">
+      <div class="card-title" id="pwCompTitle">⚔️ Competition Between Tied Top Scorers (Round 1 • 10 Qs Each)</div>
+      <div id="pwCompParticipants"></div>
+      <div id="pwCompWheelWrap" class="wheel-wrap hidden">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="tieWheelCanvas" width="260" height="260"></canvas>
+        <button class="btn btn-gold btn-sm" id="pwSpinBtn" onclick="spinTieBreakerWheel()">🎡 Spin Wheel to Select Winner</button>
+        <div id="pwWheelWinnerTxt" style="font-weight:900; color:#4ade80; font-size:1.05rem;"></div>
       </div>
     </div>
+
     <div id="winnersList"></div>
   </div>
 </div>
 
-<!-- ARENA -->
+<!-- ARENA (Quiz / Daily Exam / Competition) -->
 <div id="arenaOverlay">
   <div>
     <div class="cam-stage" id="arCamWrap">
@@ -500,6 +568,7 @@
     <button class="btn btn-gold" id="arNextBtn" style="display:none;" onclick="nextArenaQ()">Next ➔</button>
     <button class="btn btn-blue" id="arSubmitDeBtn" style="display:none;" onclick="submitDailyExamToSheet()">✅ Submit</button>
     <button class="btn btn-ghost" id="arResetDeBtn" style="display:none;" onclick="resetDailyExam()">🔁 Reset</button>
+    <button class="btn btn-ok" id="arCompDoneBtn" style="display:none;" onclick="finishCompetitionPlayer()">✔ Save Score</button>
     <button class="btn btn-bad" onclick="closeArena()">✕ Exit</button>
   </div>
 </div>
@@ -510,6 +579,8 @@
 <script>
 const BASE_URL = 'https://softech2raj-lab.github.io/star-tutorial-quiz/';
 const API_URL  = 'https://script.google.com/macros/s/AKfycbypquz9Wokv7-BHh7lx8XJlZrceN54We0wPrUMRNMk3sHL8Iqh9MVVkRYhTF1aprrZlrQ/exec';
+const WORKER_URL = 'https://star-tutorial-drive-upload.softech2raj.workers.dev';
+const DRIVE_FOLDER_ID = '1h6Zi9GpPSa4wFe4W3F0xID4O8BXRqIKJ';
 const SSVM_CLASSES = ['ଅଙ୍କୁର','ଅରୁଣ','ଉଦୟ','1','2','3','4','5','6','7','8','9','10'];
 const XAVIER_CLASSES = ['Play','Nursery','LKG','UKG','1','2','3','4','5','6','7','8','9','10'];
 const DEFAULT_TIMER_SEC = 25;
@@ -539,18 +610,25 @@ let singleFemaleVoice = null, ttsVoicesLoaded = false, ttsSessionId = 0;
 let audioEnabled = true, masterVol = 0.8, ttsEnabled = true;
 let learnCache = [], quizMode = 'single', camStream = null, useFrontCam = true;
 let usedQuestionIds = new Set();
-let ar = { type:'quiz', school:'', sourceSchool:'', className:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
+let dailyStudentMap = {};
+let deRangeCfg = { fromDate: '', toDate: '' };
+let masterUnlocked = false;
+let compState = { round: 1, players: [], activeIdx: -1, wheelRotation: 0, spinning: false };
+let ar = { type:'quiz', school:'', sourceSchool:'', className:'', admission:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
 
 function formatDisplayDate(d = new Date()) {
   const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
+function formatYmdToPretty(ymd) {
+  if (!ymd) return '—';
+  const m = String(ymd).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return ymd;
+  return `${m[3]}/${m[2]}/${m[1]}`;
+}
 function formatStopwatch(sec) {
   const s = Math.max(0, Number(sec || 0));
   return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-}
-function getDailyExamKey(school, className, studentName) {
-  return `sts_daily_exam_${new Date().toISOString().slice(0,10)}_${school}_${className}_${studentName.trim().toLowerCase()}`;
 }
 function getPercentageRemark(pct, studentName, useOdia) {
   const name = String(studentName || 'Student').trim();
@@ -621,12 +699,6 @@ function speakQuestionObj(q) {
 }
 function speakCurrentArenaQ() { if (ar.qs && ar.qs[ar.idx]) speakQuestionObj(ar.qs[ar.idx]); }
 
-async function preCacheAudio() {
-  if (!('caches' in window)) return;
-  try { const c = await caches.open('star-tutorial-audio-v1'); await Promise.allSettled(Object.values(AUDIO_MAP).map(u => c.add(u))); } catch (e) {}
-}
-preCacheAudio();
-
 function setMasterVolume(val) { masterVol = Math.max(0, Math.min(1, Number(val)/100)); if (audioEnabled && !bgAudio.paused) bgAudio.volume = masterVol * BGM_BASE_FACTOR; }
 function toggleAudio() { audioEnabled = !audioEnabled; document.getElementById('audioOnOffBtn').textContent = audioEnabled?'🔊 Audio ON':'🔇 Audio OFF'; if(!audioEnabled) bgAudio.pause(); else playBgm('timer'); }
 function toggleTts() { ttsEnabled = !ttsEnabled; document.getElementById('ttsOnOffBtn').textContent = ttsEnabled?'🗣 Read ON':'🔇 Read OFF'; if(!ttsEnabled) stopSpeechNow(); }
@@ -677,8 +749,9 @@ function openTab(id, btn) {
   try { localStorage.setItem(STORAGE_TAB_KEY, id); } catch (e) {}
   if (id === 'pLearn') refreshTopics('pl');
   if (id === 'pQuiz') refreshTopics('pq');
-  if (id === 'pDaily') loadDailyStudents();
-  if (id === 'pWinners') loadWinners();
+  if (id === 'pDaily') { loadDailyStudents(); refreshDateRangeHeadings(); }
+  if (id === 'pUpload') { prefillFromParentsPortal(); }
+  if (id === 'pWinners') { loadWinners(); refreshDateRangeHeadings(); }
 }
 function toggleAllChk(cls, val) { document.querySelectorAll('.'+cls).forEach(el => el.checked = val); }
 
@@ -698,17 +771,32 @@ function loadDailyStudents() {
   const s = document.getElementById('pdSchool').value, c = document.getElementById('pdClass').value;
   const sel = document.getElementById('pdStudentSelect');
   sel.innerHTML = '<option value="">Loading students...</option>';
-  callBackend('getClassStudents', { school:s, className:c }, names => {
-    const list = names || [];
-    sel.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + list.map(n=>`<option value="${n}">${n}</option>`).join('');
+  callBackend('getClassStudentDetails', { school:s, className:c }, list => {
+    dailyStudentMap = {};
+    const arr = Array.isArray(list) ? list : [];
+    sel.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + arr.map(st => {
+      dailyStudentMap[st.name] = st.admission || '';
+      return `<option value="${st.name}">${st.name}${st.admission ? ' (' + st.admission + ')' : ''}</option>`;
+    }).join('');
     const curName = (document.getElementById('pdName').value || '').trim();
     if (curName) {
-      const match = list.find(n => String(n).trim().toLowerCase() === curName.toLowerCase());
-      if (match) sel.value = match;
+      const found = arr.find(st => String(st.name).trim().toLowerCase() === curName.toLowerCase());
+      if (found) {
+        sel.value = found.name;
+        if (!document.getElementById('pdAdmission').value && found.admission) {
+          document.getElementById('pdAdmission').value = found.admission;
+        }
+      }
     }
   }, () => { sel.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>'; });
 }
-function syncDailyStudentInput() { const v = document.getElementById('pdStudentSelect').value; if (v) document.getElementById('pdName').value = v; }
+function syncDailyStudentInput() {
+  const v = document.getElementById('pdStudentSelect').value;
+  if (v) {
+    document.getElementById('pdName').value = v;
+    if (dailyStudentMap[v]) document.getElementById('pdAdmission').value = dailyStudentMap[v];
+  }
+}
 
 function prefillFromParentsPortal() {
   const qs = new URLSearchParams(window.location.search);
@@ -716,12 +804,13 @@ function prefillFromParentsPortal() {
   try { cached = JSON.parse(localStorage.getItem('pp_learn_student') || '{}') || {}; } catch (e) {}
 
   const stuName = (qs.get('name') || cached.name || cached.studentName || '').trim();
+  const stuAdm = (qs.get('admission') || qs.get('adm') || cached.admission || cached.admNo || '').trim();
   const stuClassRaw = (qs.get('class') || cached.class || cached.className || '').trim();
   const clsDigits = stuClassRaw.replace(/^class\s*/i, '').trim();
   const schoolCode = normalizeSchoolCode_(qs.get('school') || cached.school || '');
 
   if (schoolCode) {
-    ['pqSchool', 'plSchool', 'pdSchool'].forEach(id => {
+    ['pqSchool', 'plSchool', 'pdSchool', 'puSchool'].forEach(id => {
       const el = document.getElementById(id);
       if (el && Array.from(el.options).some(o => o.value === schoolCode)) {
         el.value = schoolCode;
@@ -731,37 +820,331 @@ function prefillFromParentsPortal() {
     document.getElementById('pqStarSourceWrap').classList.toggle('hidden', schoolCode !== 'Star Tutorial');
   }
 
-  syncClassDropdown('pqSchool', 'pqClass');
-  syncClassDropdown('plSchool', 'plClass');
-  syncClassDropdown('pdSchool', 'pdClass');
+  ['pq','pl','pd','pu'].forEach(p => syncClassDropdown(p+'School', p+'Class'));
 
   if (clsDigits) {
-    ['pqClass', 'plClass', 'pdClass'].forEach(id => {
+    ['pqClass', 'plClass', 'pdClass', 'puClass'].forEach(id => {
       const classSel = document.getElementById(id);
       if (!classSel) return;
       const opt = Array.from(classSel.options).find(o => {
         const v = (o.value || o.text || '').toLowerCase().replace(/^class\s*/i, '').trim();
         return v === clsDigits.toLowerCase() || v === stuClassRaw.toLowerCase();
       });
-      if (opt) {
-        classSel.value = opt.value;
-        classSel.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+      if (opt) classSel.value = opt.value;
     });
   }
 
   if (stuName) {
-    ['#pqP1Name', '#pqD1Name', '#pdName', '#studentName', '#name', 'input[name*="name" i]'].forEach(sel => {
-      const nameInput = document.querySelector(sel);
-      if (nameInput && !nameInput.value) {
-        nameInput.value = stuName;
-        nameInput.dispatchEvent(new Event('input', { bubbles: true }));
-        nameInput.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+    ['pqP1Name', 'pqD1Name', 'pdName', 'puStudent'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el.value) el.value = stuName;
     });
+  }
+  if (stuAdm) {
+    const admEl = document.getElementById('pdAdmission');
+    if (admEl && !admEl.value) admEl.value = stuAdm;
   }
 }
 
+/* ---- PARENT UPLOAD VIDEO (Direct-to-Drive, Max 1/day, NO Verify/Settings) ---- */
+async function startParentVideoUpload() {
+  const fileEl = document.getElementById('puFile');
+  const file = fileEl && fileEl.files && fileEl.files[0];
+  if (!file) return alert('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
+
+  const school = document.getElementById('puSchool').value;
+  const cls = document.getElementById('puClass').value;
+  const student = document.getElementById('puStudent').value.trim();
+  const sub = document.getElementById('puSubject').value.trim();
+  const topic = document.getElementById('puTopic').value.trim();
+  if (!student) return alert('ପିଲାର ନାଁ ଲେଖନ୍ତୁ।');
+
+  const progWrap = document.getElementById('puProgressWrap');
+  const progTxt = document.getElementById('puProgressTxt');
+  const btn = document.getElementById('puUploadBtn');
+  progWrap.classList.remove('hidden');
+  progTxt.textContent = 'Checking duplicate & daily limit...';
+  btn.disabled = true;
+
+  const title = ['Smart School Short Video', student, cls && `Class ${cls}`, sub, topic].filter(Boolean).join(' | ');
+  const desc = `School: ${school} | Student: ${student} | Class: ${cls}${sub ? ' | Subject: ' + sub : ''}${topic ? ' | Topic: ' + topic : ''}`;
+
+  try {
+    const sessRes = await fetch(`${WORKER_URL}/session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ folderId: DRIVE_FOLDER_ID, fileName: file.name, mimeType: file.type || 'video/mp4', fileSize: file.size })
+    });
+    const sessJson = await sessRes.json().catch(() => ({}));
+    if (!sessRes.ok || !sessJson.uploadUrl) throw new Error(sessJson.error || 'Upload session failed');
+
+    const chunkSize = 5 * 1024 * 1024;
+    let offset = 0, driveFile = null;
+    while (offset < file.size) {
+      const end = Math.min(offset + chunkSize, file.size);
+      const putRes = await fetch(sessJson.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type || 'video/mp4', 'Content-Range': `bytes ${offset}-${end - 1}/${file.size}` },
+        body: file.slice(offset, end)
+      });
+      if (putRes.status === 200 || putRes.status === 201) { driveFile = await putRes.json().catch(() => null); offset = file.size; }
+      else if (putRes.status === 308) offset = end;
+      else throw new Error('Chunk upload failed: ' + putRes.status);
+      progTxt.textContent = `Upload: ${Math.round((offset / file.size) * 100)}%`;
+    }
+
+    const fileId = (driveFile && driveFile.id) || sessJson.fileId || '';
+    const driveLink = (driveFile && driveFile.webViewLink) || (fileId ? `https://drive.google.com/file/d/${fileId}/view` : '');
+
+    callBackend('parent_registerVideoQueue', {
+      contentType: 'Short Video', videoType: 'Short Video', school, studentName: student,
+      className: cls, subject: sub, topic, platforms: 'YT,FB_PAGE,IG',
+      title, description: desc, fileName: file.name, fileSizeBytes: file.size,
+      driveFileId: fileId, driveLink, source: 'parents', bypassDailyLimit: false
+    }, r => {
+      btn.disabled = false;
+      progTxt.textContent = 'Upload: 100% (Submitted)';
+      alert(r && r.duplicate ? 'ଏହି video ପୂର୍ବରୁ upload ହୋଇସାରିଛି!' : 'Video ସଫଳତାର ସହ upload ହୋଇଗଲା!');
+      fileEl.value = '';
+    }, err => {
+      btn.disabled = false;
+      progTxt.textContent = 'Upload blocked / error';
+      alert(String(err));
+    });
+  } catch (err) {
+    btn.disabled = false;
+    progTxt.textContent = 'Upload stopped';
+    alert('Upload failed: ' + (err && err.message ? err.message : err));
+  }
+}
+
+/* ---- DAILY EXAM DATE RANGE + RESULT LOAD + WINNERS MASTER SETTINGS ---- */
+function refreshDateRangeHeadings() {
+  callBackend('getDailyExamSettings', {}, cfg => {
+    deRangeCfg = cfg || { fromDate: '', toDate: '' };
+    const text = (deRangeCfg.fromDate && deRangeCfg.toDate)
+      ? `Daily Exam From ${formatYmdToPretty(deRangeCfg.fromDate)} To ${formatYmdToPretty(deRangeCfg.toDate)}`
+      : 'Daily Exam Date Range: Not Set';
+    const pdH = document.getElementById('pdRangeHeading');
+    const pwH = document.getElementById('pwRangeHeading');
+    if (pdH) pdH.textContent = text;
+    if (pwH) pwH.textContent = text;
+  }, () => {});
+}
+
+function openWinnersMasterSettings() {
+  if (masterUnlocked) {
+    document.getElementById('pwSettingsPanel').classList.toggle('hidden');
+    document.getElementById('pwFromDate').value = deRangeCfg.fromDate || '';
+    document.getElementById('pwToDate').value = deRangeCfg.toDate || '';
+    return;
+  }
+  const pwd = prompt('Master Password Enter କରନ୍ତୁ:');
+  if (!pwd) return;
+  callBackend('verifyPassword', { role: 'MASTER', password: pwd }, res => {
+    if (!res || !res.ok) return alert('ଭୁଲ୍ Master Password!');
+    masterUnlocked = true;
+    document.getElementById('pwSettingsPanel').classList.remove('hidden');
+    document.getElementById('pwFromDate').value = deRangeCfg.fromDate || '';
+    document.getElementById('pwToDate').value = deRangeCfg.toDate || '';
+  });
+}
+
+function saveWinnersDateRange() {
+  const fromDate = document.getElementById('pwFromDate').value;
+  const toDate = document.getElementById('pwToDate').value;
+  if (!fromDate || !toDate) return alert('From Date ଓ To Date ଉଭୟ select କରନ୍ତୁ।');
+  callBackend('saveDailyExamSettings', { fromDate, toDate }, res => {
+    deRangeCfg = { fromDate, toDate };
+    refreshDateRangeHeadings();
+    document.getElementById('pwSettingsPanel').classList.add('hidden');
+    alert('Daily Exam Date Range Saved!');
+  });
+}
+
+function loadDailyRangeResults(prefix) {
+  if (!deRangeCfg.fromDate || !deRangeCfg.toDate) {
+    return alert('ପ୍ରଥମେ Winners -> Settings (Master Password) ରେ Date Range set କରନ୍ତୁ।');
+  }
+  const box = document.getElementById(prefix + 'RangeResultsBox');
+  box.classList.remove('hidden');
+  box.innerHTML = '<div style="padding:8px; color:var(--gold);">Loading results...</div>';
+  callBackend('loadDailyExamRangeResults', { fromDate: deRangeCfg.fromDate, toDate: deRangeCfg.toDate }, res => {
+    const list = (res && res.results) || [];
+    if (!list.length) {
+      box.innerHTML = '<div style="padding:8px;">ଏହି date range ରେ କୌଣସି Daily Exam result ନାହିଁ।</div>';
+      return;
+    }
+    box.innerHTML = list.map((r, i) => `
+      <div class="res-rank-row">
+        <div><b>${i+1}. ${r.name}</b> <span style="color:#cbd5e1;">(Adm: ${r.admission || '—'} • Class ${r.className || '—'})</span></div>
+        <div class="res-rank-mark">${r.totalMark} Mark</div>
+      </div>
+    `).join('');
+
+    if (prefix === 'pw' && res.topWinners && res.topWinners.length) {
+      const topBox = document.getElementById('pwTopWinnerBox');
+      topBox.classList.remove('hidden');
+      if (res.topWinners.length === 1) {
+        const w = res.topWinners[0];
+        topBox.innerHTML = `<div class="item-card" style="border-color:var(--gold);">
+          <div class="meta-badge">🥇 TOP WINNER (${formatYmdToPretty(res.fromDate)} - ${formatYmdToPretty(res.toDate)})</div>
+          <div style="font-size:1.05rem; font-weight:900;">${w.name} (Adm: ${w.admission || '—'} • Class ${w.className || '—'}) — <span style="color:#4ade80;">${w.totalMark} Mark</span></div>
+        </div>`;
+        document.getElementById('pwCompCard').classList.add('hidden');
+      } else {
+        topBox.innerHTML = `<div class="item-card" style="border-color:var(--gold);">
+          <div class="meta-badge">🤝 TIE — ${res.topWinners.length} STUDENTS HIGHEST (${res.highestMark} MARK)</div>
+          <div style="margin:6px 0; font-size:0.86rem;">${res.topWinners.map(w => `<b>${w.name}</b> (Adm: ${w.admission||'—'}, Cls: ${w.className||'—'})`).join(' • ')}</div>
+          <button class="btn btn-gold" onclick='startCompetitionBetweenThem(${JSON.stringify(res.topWinners).replace(/'/g,"&#39;")})'>⚔️ Competition Between Them</button>
+        </div>`;
+      }
+    }
+  });
+}
+
+/* ---- TIE-BREAKER COMPETITION (10 Qs Round 1 -> Round 2 -> Spinning Wheel) ---- */
+function startCompetitionBetweenThem(topList) {
+  compState = {
+    round: 1,
+    players: topList.map(p => ({ ...p, status: 'pending', score: null })),
+    activeIdx: -1,
+    wheelRotation: 0,
+    spinning: false
+  };
+  document.getElementById('pwCompCard').classList.remove('hidden');
+  document.getElementById('pwCompWheelWrap').classList.add('hidden');
+  renderCompParticipants();
+}
+
+function renderCompParticipants() {
+  document.getElementById('pwCompTitle').textContent = `⚔️ Round ${compState.round} Competition (10 Questions Each)`;
+  const box = document.getElementById('pwCompParticipants');
+  box.innerHTML = compState.players.map((p, idx) => {
+    let badge = p.status === 'absent' ? '❌ Absent' : (p.status === 'done' ? `✅ Score: ${p.score}/10` : '⏳ Pending');
+    const btns = p.status === 'pending'
+      ? `<div style="display:flex; gap:6px; margin-top:6px;">
+          <button class="btn btn-sm btn-ok" onclick="launchCompPlayerQuiz(${idx})">▶ Present (Start 10 Qs)</button>
+          <button class="btn btn-sm btn-bad" onclick="markCompAbsent(${idx})">✖ Absent</button>
+        </div>`
+      : '';
+    return `<div class="item-card"><div style="font-weight:800;">${p.name} (Adm: ${p.admission||'—'} • Class ${p.className||'—'}) — <span style="color:var(--gold);">${badge}</span></div>${btns}</div>`;
+  }).join('');
+
+  const allDone = compState.players.length > 0 && compState.players.every(p => p.status !== 'pending');
+  if (allDone) evaluateCompRound();
+}
+
+function markCompAbsent(idx) {
+  compState.players[idx].status = 'absent';
+  compState.players[idx].score = -1;
+  renderCompParticipants();
+}
+
+function launchCompPlayerQuiz(idx) {
+  const p = compState.players[idx];
+  compState.activeIdx = idx;
+  callBackend('getCompetitionQuestions', { school: p.school || 'SSVM', className: p.className || 'All', count: 10 }, qs => {
+    if (!qs || !qs.length) return alert('Competition ପାଇଁ Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
+    ar = { type: 'comp', school: p.school || 'SSVM', sourceSchool: p.school || 'SSVM', className: p.className || '', admission: p.admission || '', p1: p.name, p2: '', qs, idx: 0, score1: 0, score2: 0, turn: 1, sel: null, locked: false, timer: 25, timerEnabled: true, iv: null, swIv: null, elapsedSec: 0, examDate: formatDisplayDate() };
+    enterArenaSetupMode(`${p.name} — Round ${compState.round} (10 Qs)`, false);
+  });
+}
+
+function finishCompetitionPlayer() {
+  const idx = compState.activeIdx;
+  if (idx >= 0 && compState.players[idx]) {
+    compState.players[idx].status = 'done';
+    compState.players[idx].score = ar.score1;
+  }
+  closeArena();
+  renderCompParticipants();
+}
+
+function evaluateCompRound() {
+  const active = compState.players.filter(p => p.status === 'done');
+  if (!active.length) return alert('ସମସ୍ତେ Absent ଥିଲେ — Winner declare ହୋଇପାରିଲା ନାହିଁ।');
+  const maxScore = Math.max(...active.map(p => p.score));
+  const winners = active.filter(p => p.score === maxScore);
+
+  if (winners.length === 1) {
+    declareFinalCompWinner(winners[0], `Round ${compState.round} Highest (${winners[0].score}/10)`);
+  } else if (compState.round === 1) {
+    alert(`Round 1 ପରେ ${winners.length} ଜଣ ସମାନ ମାର୍କ (${maxScore}/10) ରଖିଛନ୍ତି! ଏବେ Round 2 (10 Qs) ଆରମ୍ଭ ହେଉଛି।`);
+    compState.round = 2;
+    compState.players = winners.map(w => ({ ...w, status: 'pending', score: null }));
+    renderCompParticipants();
+  } else {
+    alert(`Round 2 ପରେ ବି ${winners.length} ଜଣ ସମାନ ମାର୍କ (${maxScore}/10) ରଖିଛନ୍ତି! ଏବେ Spinning Wheel ବୁଲି Winner select କରିବ।`);
+    compState.players = winners;
+    showTieBreakerWheel(winners);
+  }
+}
+
+function showTieBreakerWheel(list) {
+  const wrap = document.getElementById('pwCompWheelWrap');
+  wrap.classList.remove('hidden');
+  document.getElementById('pwWheelWinnerTxt').textContent = '';
+  drawTieWheel(list, compState.wheelRotation);
+}
+
+function drawTieWheel(list, rot) {
+  const canvas = document.getElementById('tieWheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const n = list.length, cx = 130, cy = 130, r = 122;
+  const colors = ['#1d4ed8', '#d97706', '#15803d', '#9333ea', '#b91c1c', '#0e7490'];
+  ctx.clearRect(0, 0, 260, 260);
+  const step = (2 * Math.PI) / n;
+  list.forEach((p, i) => {
+    const start = rot + i * step;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, start, start + step); ctx.closePath();
+    ctx.fillStyle = colors[i % colors.length]; ctx.fill();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + step / 2);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(String(p.name).slice(0, 14), r - 12, 5);
+    ctx.restore();
+  });
+}
+
+function spinTieBreakerWheel() {
+  if (compState.spinning) return;
+  const list = compState.players;
+  if (!list.length) return;
+  compState.spinning = true;
+  document.getElementById('pwSpinBtn').disabled = true;
+  const extra = (5 + Math.random() * 4) * 2 * Math.PI;
+  const startRot = compState.wheelRotation;
+  const duration = 3500;
+  const t0 = performance.now();
+  const anim = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    const ease = 1 - Math.pow(1 - p, 3);
+    compState.wheelRotation = startRot + extra * ease;
+    drawTieWheel(list, compState.wheelRotation);
+    if (p < 1) requestAnimationFrame(anim);
+    else {
+      compState.spinning = false;
+      const n = list.length;
+      const step = (2 * Math.PI) / n;
+      const norm = ((3 * Math.PI / 2 - compState.wheelRotation) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+      const winIdx = Math.floor(norm / step) % n;
+      const winner = list[winIdx];
+      document.getElementById('pwWheelWinnerTxt').textContent = `🎉 WINNER: ${winner.name} (Adm: ${winner.admission||'—'})`;
+      declareFinalCompWinner(winner, 'Spinning Wheel Tie-Breaker Winner');
+    }
+  };
+  requestAnimationFrame(anim);
+}
+
+function declareFinalCompWinner(w, details) {
+  callBackend('addCompetitionWinner', { name: w.name, className: w.className || '', prize: 'Daily Exam Winner', details }, () => {
+    alert(`🎉 Final Winner: ${w.name} (${details})`);
+    loadWinners();
+  });
+}
+
+/* ---- LEARN / WINNERS / ARENA / PRINT ---- */
 function loadLearnQs() {
   const s = document.getElementById('plSchool').value, c = document.getElementById('plClass').value;
   const sub = document.getElementById('plSubject').value, top = document.getElementById('plTopic').value;
@@ -817,7 +1200,7 @@ function startCamera() {
   videoEl.classList.toggle('mirror', useFrontCam); photoEl.style.display = 'none'; videoEl.style.display = 'block';
   statusEl.style.display = 'flex'; statusEl.innerHTML = '📷 Starting live video...'; snapBtn.style.outline = '';
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { statusEl.innerHTML = '⚠️ Camera API unavailable.'; snapBtn.style.outline = '3px solid #fef08a'; return; }
-  const list = [{ video:{facingMode:{ideal:useFrontCam?'user':'environment'},width:{ideal:640},height:{ideal:640}},audio:false }, { video:{facingMode:useFrontCam?'user':'environment'},audio:false }, { video:true,audio:false }];
+  const list = [{ video:{facingMode:{ideal:useFrontCam?'user':'environment'},width:{ideal:640},height:{ideal:640}},audio:false }, { video:{facingMode:{ideal:useFrontCam?'user':'environment'},audio:false }, { video:true,audio:false }];
   const tryC = (i) => {
     if (i >= list.length) { statusEl.innerHTML = '⚠️ Camera denied.'; snapBtn.style.outline = '3px solid #fef08a'; return; }
     navigator.mediaDevices.getUserMedia(list[i]).then(st => { camStream = st; videoEl.srcObject = st; videoEl.setAttribute('playsinline',''); videoEl.muted = true; videoEl.play().then(()=>{statusEl.style.display='none';}).catch(()=>{statusEl.style.display='none';}); }).catch(()=>tryC(i+1));
@@ -855,6 +1238,7 @@ function enterArenaSetupMode(playerText, showCam) {
   document.getElementById('arNextBtn').style.display = 'none';
   document.getElementById('arSubmitDeBtn').style.display = 'none';
   document.getElementById('arResetDeBtn').style.display = 'none';
+  document.getElementById('arCompDoneBtn').style.display = 'none';
   if (showCam) startCamera(); else stopCamera();
 }
 
@@ -886,21 +1270,24 @@ function openQuizSetup() {
     if (!selectedQs.length) return;
     const p1 = quizMode==='single' ? (document.getElementById('pqP1Name').value.trim()||'Student') : (document.getElementById('pqD1Name').value.trim()||'Player 1');
     const p2 = quizMode==='dual' ? (document.getElementById('pqD2Name').value.trim()||'Player 2') : '';
-    ar = { type:'quiz', school:s, sourceSchool, className:c, p1, p2, qs:selectedQs, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:timerSec, timerEnabled, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
+    ar = { type:'quiz', school:s, sourceSchool, className:c, admission:'', p1, p2, qs:selectedQs, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:timerSec, timerEnabled, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
     enterArenaSetupMode(p2?`${p1} vs ${p2} - Class ${c}`:`${p1} - Class ${c}`, quizMode==='single');
   });
 }
 
 function openDailySetup() {
-  const s = document.getElementById('pdSchool').value, c = document.getElementById('pdClass').value, n = document.getElementById('pdName').value.trim();
+  const s = document.getElementById('pdSchool').value;
+  const c = document.getElementById('pdClass').value;
+  const n = document.getElementById('pdName').value.trim();
+  const adm = document.getElementById('pdAdmission').value.trim();
   if (!n) return alert('ପିଲାର ନାଁ ବାଛନ୍ତୁ କିମ୍ବା ଲେଖନ୍ତୁ।');
-  try { const saved = JSON.parse(localStorage.getItem(getDailyExamKey(s,c,n))||'null'); if (saved) return alert(`ଆପଣ ଆଜି (${saved.date}) Daily Exam ଦେଇସାରିଛନ୍ତି! Score: ${saved.score}/${saved.total}`); } catch (e) {}
+  if (!adm) return alert('Admission Number ଲେଖନ୍ତୁ।');
   applySchoolBg(s);
-  callBackend('startDailyExam', { school:s, className:c, studentName:n }, res => {
-    if (res.alreadySubmitted) return alert(`ଆପଣ ଆଜି Daily Exam Submit କରିସାରିଛନ୍ତି! (Score: ${res.score}/${res.total})`);
+  callBackend('startDailyExam', { school:s, className:c, studentName:n, admission:adm }, res => {
+    if (res.alreadySubmitted) return alert(`Today's exam is over and your mark is ${res.score}. ଆପଣ ଆସନ୍ତାକାଲି exam ଦେଇପାରିବେ।`);
     if (!res.questions || !res.questions.length) return alert('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।');
-    ar = { type:'daily', school:s, sourceSchool:s, className:c, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
-    enterArenaSetupMode(`${n} - Class ${c}`, true);
+    ar = { type:'daily', school:s, sourceSchool:s, className:c, admission:adm, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
+    enterArenaSetupMode(`${n} (Adm: ${adm}) - Class ${c}`, true);
   });
 }
 
@@ -913,13 +1300,14 @@ function beginGameQuestions() {
 function renderArenaQ() {
   clearArenaFeedbackStates(); const q = ar.qs[ar.idx]; ar.sel = null; ar.locked = false;
   document.getElementById('arExamDateTag').textContent = ar.type==='daily' ? `📅 ${ar.examDate}` : '';
-  document.getElementById('arPlayerInfo').textContent = ar.p2 ? `${ar.p1} (${ar.score1}) vs ${ar.p2} (${ar.score2}) • Turn: ${ar.turn===1?ar.p1:ar.p2}` : `${ar.p1} - Class ${ar.className}`;
+  document.getElementById('arPlayerInfo').textContent = ar.p2 ? `${ar.p1} (${ar.score1}) vs ${ar.p2} (${ar.score2}) • Turn: ${ar.turn===1?ar.p1:ar.p2}` : `${ar.p1}${ar.admission ? ' ('+ar.admission+')' : ''} - Class ${ar.className}`;
   document.getElementById('arProgress').textContent = `Q ${ar.idx+1}/${ar.qs.length}`;
   document.getElementById('arScore').textContent = ar.p2 ? `${ar.score1} - ${ar.score2}` : `Score: ${ar.score1}`;
   const qEl = document.getElementById('arQText'); qEl.textContent = q.question; qEl.title = q.question; qEl.classList.toggle('compact-q', String(q.question||'').length > 68);
   ['A','B','C','D'].forEach(k => { const b = document.getElementById('ao'+k), txt = q.options[k]||''; b.className = 'a-opt'+(txt.length>26?' compact-opt':''); document.getElementById('ao'+k+'Txt').textContent = txt; });
   document.getElementById('arLockBtn').style.display='inline-block'; document.getElementById('arNextBtn').style.display='none';
   document.getElementById('arSubmitDeBtn').style.display='none'; document.getElementById('arResetDeBtn').style.display='none';
+  document.getElementById('arCompDoneBtn').style.display='none';
   speakQuestionObj(q); startArenaTimer();
 }
 
@@ -959,27 +1347,37 @@ function showResultSummaryCard() {
     speakLine(`${rem1.text} ${rem2.text}`, useOdia);
   } else {
     const pct = Math.round((ar.score1/total)*100), rem = getPercentageRemark(pct, ar.p1, useOdia);
-    document.getElementById('resName').textContent = `${ar.p1} - Class ${ar.className}`; document.getElementById('resScore').textContent = `Total Mark: ${ar.score1} / ${total}`;
+    document.getElementById('resName').textContent = `${ar.p1}${ar.admission ? ' (Adm: '+ar.admission+')' : ''} - Class ${ar.className}`;
+    document.getElementById('resScore').textContent = `Total Mark: ${ar.score1} / ${total}`;
     document.getElementById('resPct').textContent = `${pct}% ଠିକ୍ ଉତ୍ତର (${ar.score1}/${total})`; document.getElementById('resLevel').textContent = `${pct}% — ${rem.level}`;
     document.getElementById('resRemark').textContent = rem.text;
     speakLine(useOdia ? `${ar.p1} ଆପଣ ${pct} ପ୍ରତିଶତ ମାର୍କ ରଖିଛନ୍ତି। ${rem.text}` : `${pct} percent. ${rem.text}`, useOdia);
   }
   if (ar.type === 'daily') {
-    try { localStorage.setItem(getDailyExamKey(ar.school, ar.className, ar.p1), JSON.stringify({date:ar.examDate,score:ar.score1,total,elapsedSec:ar.elapsedSec})); } catch (e) {}
-    document.getElementById('arSubmitDeBtn').style.display='inline-block'; document.getElementById('arResetDeBtn').style.display='inline-block';
+    document.getElementById('arSubmitDeBtn').style.display='inline-block';
+    document.getElementById('arResetDeBtn').style.display='inline-block';
+  } else if (ar.type === 'comp') {
+    document.getElementById('arCompDoneBtn').style.display='inline-block';
   }
 }
 
 function nextArenaQ() { if (ar.idx >= ar.qs.length - 1) { showResultSummaryCard(); return; } ar.idx++; if(ar.p2) ar.turn = ar.turn===1?2:1; playBgm('timer'); renderArenaQ(); }
 function resetDailyExam() { stopStopwatch(); ar.idx=0; ar.score1=0; ar.score2=0; ar.elapsedSec=0; for(let i=ar.qs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ar.qs[i],ar.qs[j]]=[ar.qs[j],ar.qs[i]]; } beginGameQuestions(); }
-function submitDailyExamToSheet() { callBackend('submitDailyExam', { school:ar.school, className:ar.className, studentName:ar.p1, score:ar.score1, total:ar.qs.length, elapsedSec:ar.elapsedSec }, res => { if(!res.success) return alert(res.message); alert(`Submitted! Score: ${ar.score1}/${ar.qs.length} • Time: ${formatStopwatch(ar.elapsedSec)}`); closeArena(); }); }
+function submitDailyExamToSheet() {
+  callBackend('submitDailyExam', { school:ar.school, className:ar.className, studentName:ar.p1, admission:ar.admission, score:ar.score1, total:ar.qs.length, elapsedSec:ar.elapsedSec }, res => {
+    if (!res || !res.success) return alert((res && res.message) || 'Submit failed.');
+    alert(`Submitted!\nToday's Score: ${res.score}/${ar.qs.length}\nMonthly Total: ${res.monthlyTotal}\nSession Whole Total: ${res.wholeTotal}`);
+    closeArena();
+  });
+}
 function closeArena() { clearInterval(ar.iv); stopStopwatch(); stopCamera(); bgAudio.pause(); stopSpeechNow(); clearArenaFeedbackStates(); document.getElementById('arenaOverlay').classList.remove('show'); }
 
 window.addEventListener('DOMContentLoaded', () => {
-  syncClassDropdown('pqSchool','pqClass'); syncClassDropdown('plSchool','plClass'); syncClassDropdown('pdSchool','pdClass');
+  ['pq','pl','pd','pu'].forEach(p => syncClassDropdown(p+'School', p+'Class'));
   applySchoolBg('SSVM');
   prefillFromParentsPortal();
   loadDailyStudents();
+  refreshDateRangeHeadings();
   try { const saved = localStorage.getItem(STORAGE_TAB_KEY); if (saved && document.getElementById(saved)) openTab(saved, document.querySelector(`.cap[data-tab="${saved}"]`)); } catch (e) {}
 });
 </script>
