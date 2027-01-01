@@ -813,7 +813,6 @@ function openTab(id, btn) {
     if (activeBtn) activeBtn.classList.add('active');
     try { localStorage.setItem(STORAGE_TAB_KEY, id); } catch (e) {}
 
-    // Lazy background loads (never block tab switch)
     setTimeout(() => {
       if (id === 'pLearn') refreshTopics('pl');
       else if (id === 'pQuiz') refreshTopics('pq');
