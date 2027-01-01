@@ -420,7 +420,7 @@
     </div>
   </div>
 
-  <!-- 4. UPLOAD VIDEO (Parents ONLY — NO Verify & Post, NO Settings) -->
+  <!-- 4. UPLOAD VIDEO -->
   <div id="pUpload" class="tab-pane">
     <div class="card">
       <div class="card-title">📤 Upload Video (Max 1 Video / Day)</div>
@@ -461,7 +461,7 @@
     </div>
   </div>
 
-  <!-- 5. WINNERS + MASTER SETTINGS + TIE-BREAKER COMPETITION & SPINNING WHEEL -->
+  <!-- 5. WINNERS -->
   <div id="pWinners" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -939,7 +939,6 @@ function prefillFromParentsPortal() {
   }
 }
 
-/* ---- PARENT UPLOAD VIDEO ---- */
 async function startParentVideoUpload() {
   const fileEl = document.getElementById('puFile');
   const file = fileEl && fileEl.files && fileEl.files[0];
@@ -1011,7 +1010,6 @@ async function startParentVideoUpload() {
   }
 }
 
-/* ---- DAILY EXAM DATE RANGE + WINNERS ---- */
 function refreshDateRangeHeadings() {
   callBackend('getDailyExamSettings', {}, cfg => {
     rangeCfgLoaded = true;
@@ -1233,7 +1231,6 @@ function declareFinalCompWinner(w, details) {
   });
 }
 
-/* ---- LEARN / WINNERS / ARENA / PRINT ---- */
 function loadLearnQs() {
   const s = document.getElementById('plSchool').value, c = document.getElementById('plClass').value;
   const sub = document.getElementById('plSubject').value, top = document.getElementById('plTopic').value;
@@ -1289,7 +1286,7 @@ function startCamera() {
   videoEl.classList.toggle('mirror', useFrontCam); photoEl.style.display = 'none'; videoEl.style.display = 'block';
   statusEl.style.display = 'flex'; statusEl.innerHTML = '📷 Starting live video...'; snapBtn.style.outline = '';
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { statusEl.innerHTML = '⚠️ Camera API unavailable.'; snapBtn.style.outline = '3px solid #fef08a'; return; }
-  const list = [{ video:{facingMode:{ideal:useFrontCam?'user':'environment'},width:{ideal:640},height:{ideal:640}},audio:false }, { video:{facingMode:{ideal:useFrontCam?'user':'environment'},audio:false }, { video:true,audio:false }];
+  const list = [{ video:{facingMode:{ideal:useFrontCam?'user':'environment'},width:{ideal:640},height:{ideal:640}},audio:false }, { video:{facingMode:useFrontCam?'user':'environment'},audio:false }, { video:true,audio:false }];
   const tryC = (i) => {
     if (i >= list.length) { statusEl.innerHTML = '⚠️ Camera denied.'; snapBtn.style.outline = '3px solid #fef08a'; return; }
     navigator.mediaDevices.getUserMedia(list[i]).then(st => { camStream = st; videoEl.srcObject = st; videoEl.setAttribute('playsinline',''); videoEl.muted = true; videoEl.play().then(()=>{statusEl.style.display='none';}).catch(()=>{statusEl.style.display='none';}); }).catch(()=>tryC(i+1));
