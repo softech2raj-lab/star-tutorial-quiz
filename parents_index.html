@@ -299,6 +299,7 @@
 </div>
 
 <div class="wrap">
+  <!-- 1. QUIZ -->
   <div id="pQuiz" class="tab-pane active">
     <div class="card">
       <div class="card-title">🎮 Quiz Mode (Default 25s Timer • Random / Serial)</div>
@@ -369,6 +370,7 @@
     </div>
   </div>
 
+  <!-- 2. LEARN -->
   <div id="pLearn" class="tab-pane">
     <div class="card">
       <div class="card-title">📚 Learn (Verified Q&amp;A)</div>
@@ -407,6 +409,7 @@
     <div id="learnList"></div>
   </div>
 
+  <!-- 3. DAILY EXAM -->
   <div id="pDaily" class="tab-pane">
     <div class="card">
       <div class="card-title">📅 Daily Exam (20 Random Qs • 25s Each)</div>
@@ -425,6 +428,7 @@
     </div>
   </div>
 
+  <!-- 4. WINNERS -->
   <div id="pWinners" class="tab-pane">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -436,6 +440,7 @@
   </div>
 </div>
 
+<!-- ARENA -->
 <div id="arenaOverlay">
   <div>
     <div class="cam-stage" id="arCamWrap">
@@ -641,6 +646,15 @@ function callBackend(action, payload, onSuccess, onError) {
     .catch(err => { if (onError) onError(err); else alert('Network Error: ' + err); });
 }
 
+function normalizeSchoolCode_(raw) {
+  const s = String(raw || '').trim().toLowerCase();
+  if (!s) return '';
+  if (s.includes('xavier')) return 'Xavier';
+  if (s.includes('star')) return 'Star Tutorial';
+  if (s === 'ssvm' || s.includes('saraswati') || s.includes('ଶିଶୁ')) return 'SSVM';
+  return '';
+}
+
 function syncClassDropdown(schoolId, classId, preferredVal) {
   const sch = document.getElementById(schoolId).value;
   const clsEl = document.getElementById(classId);
@@ -685,10 +699,68 @@ function loadDailyStudents() {
   const sel = document.getElementById('pdStudentSelect');
   sel.innerHTML = '<option value="">Loading students...</option>';
   callBackend('getClassStudents', { school:s, className:c }, names => {
-    sel.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + (names||[]).map(n=>`<option value="${n}">${n}</option>`).join('');
+    const list = names || [];
+    sel.innerHTML = '<option value="">-- Class ପିଲାଙ୍କ ନାଁ ବାଛନ୍ତୁ ବା ତଳେ ଲେଖନ୍ତୁ --</option>' + list.map(n=>`<option value="${n}">${n}</option>`).join('');
+    const curName = (document.getElementById('pdName').value || '').trim();
+    if (curName) {
+      const match = list.find(n => String(n).trim().toLowerCase() === curName.toLowerCase());
+      if (match) sel.value = match;
+    }
   }, () => { sel.innerHTML = '<option value="">-- ତଳେ ନାଁ ଲେଖନ୍ତୁ --</option>'; });
 }
 function syncDailyStudentInput() { const v = document.getElementById('pdStudentSelect').value; if (v) document.getElementById('pdName').value = v; }
+
+function prefillFromParentsPortal() {
+  const qs = new URLSearchParams(window.location.search);
+  let cached = {};
+  try { cached = JSON.parse(localStorage.getItem('pp_learn_student') || '{}') || {}; } catch (e) {}
+
+  const stuName = (qs.get('name') || cached.name || cached.studentName || '').trim();
+  const stuClassRaw = (qs.get('class') || cached.class || cached.className || '').trim();
+  const clsDigits = stuClassRaw.replace(/^class\s*/i, '').trim();
+  const schoolCode = normalizeSchoolCode_(qs.get('school') || cached.school || '');
+
+  if (schoolCode) {
+    ['pqSchool', 'plSchool', 'pdSchool'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && Array.from(el.options).some(o => o.value === schoolCode)) {
+        el.value = schoolCode;
+      }
+    });
+    applySchoolBg(schoolCode);
+    document.getElementById('pqStarSourceWrap').classList.toggle('hidden', schoolCode !== 'Star Tutorial');
+  }
+
+  syncClassDropdown('pqSchool', 'pqClass');
+  syncClassDropdown('plSchool', 'plClass');
+  syncClassDropdown('pdSchool', 'pdClass');
+
+  if (clsDigits) {
+    ['pqClass', 'plClass', 'pdClass'].forEach(id => {
+      const classSel = document.getElementById(id);
+      if (!classSel) return;
+      const opt = Array.from(classSel.options).find(o => {
+        const v = (o.value || o.text || '').toLowerCase().replace(/^class\s*/i, '').trim();
+        return v === clsDigits.toLowerCase() || v === stuClassRaw.toLowerCase();
+      });
+      if (opt) {
+        classSel.value = opt.value;
+        classSel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+
+  if (stuName) {
+    ['#pqP1Name', '#pqD1Name', '#pdName', '#studentName', '#name', 'input[name*="name" i]'].forEach(sel => {
+      const nameInput = document.querySelector(sel);
+      if (nameInput && !nameInput.value) {
+        nameInput.value = stuName;
+        nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+        nameInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+}
 
 function loadLearnQs() {
   const s = document.getElementById('plSchool').value, c = document.getElementById('plClass').value;
@@ -905,7 +977,9 @@ function closeArena() { clearInterval(ar.iv); stopStopwatch(); stopCamera(); bgA
 
 window.addEventListener('DOMContentLoaded', () => {
   syncClassDropdown('pqSchool','pqClass'); syncClassDropdown('plSchool','plClass'); syncClassDropdown('pdSchool','pdClass');
-  applySchoolBg('SSVM'); loadDailyStudents();
+  applySchoolBg('SSVM');
+  prefillFromParentsPortal();
+  loadDailyStudents();
   try { const saved = localStorage.getItem(STORAGE_TAB_KEY); if (saved && document.getElementById(saved)) openTab(saved, document.querySelector(`.cap[data-tab="${saved}"]`)); } catch (e) {}
 });
 </script>
