@@ -241,11 +241,29 @@
   .arena-foot { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
   .arena-foot .btn { flex: 1; margin-top: 0; padding: 11px 10px; font-size: 0.9rem; border-radius: 999px; }
 
+  /* Custom Clean Notice Modal (No browser domain/says header) */
+  #cleanNoticeModal {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(2, 6, 23, 0.72); align-items: center; justify-content: center; padding: 16px;
+  }
+  #cleanNoticeModal.show { display: flex; }
+  .clean-notice-box {
+    width: 100%; max-width: 380px; background: #0c1b4d;
+    border: 2px solid var(--gold); border-radius: 18px; padding: 18px 16px;
+    color: var(--text); text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+  }
+  .clean-notice-msg { font-size: 0.98rem; font-weight: 800; line-height: 1.5; white-space: pre-line; }
+  .clean-notice-btn {
+    margin-top: 14px; padding: 9px 24px; border-radius: 999px; border: none;
+    background: linear-gradient(180deg, #fde047, #d97706); color: #090d16;
+    font-weight: 900; font-size: 0.92rem; cursor: pointer;
+  }
+
   #printArea { display: none; }
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
     html, body { width: 100% !important; height: auto !important; overflow: visible !important; background: #fff !important; padding: 0 !important; margin: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .body-overlay, #arenaOverlay { display: none !important; }
+    .body-overlay, #arenaOverlay, #cleanNoticeModal { display: none !important; }
     #printArea { display: block !important; position: static !important; visibility: visible !important; width: 100% !important; color: #000 !important; background: #fff !important; }
     .learn-a4-sheet { border: 1.5px solid #000; padding: 8px 10px; background: #fff; color: #000; }
     .learn-a4-head { text-align: center; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 8px; }
@@ -570,6 +588,14 @@
 </div>
 
 </div>
+
+<div id="cleanNoticeModal">
+  <div class="clean-notice-box">
+    <div class="clean-notice-msg" id="cleanNoticeMsg"></div>
+    <button type="button" class="clean-notice-btn" onclick="closeCleanNotice()">OK</button>
+  </div>
+</div>
+
 <div id="printArea"></div>
 
 <script>
@@ -612,6 +638,18 @@ let deRangeCfg = { fromDate: '', toDate: '' };
 let masterUnlocked = false;
 let compState = { round: 1, players: [], activeIdx: -1, wheelRotation: 0, spinning: false };
 let ar = { type:'quiz', school:'', sourceSchool:'', className:'', admission:'', p1:'', p2:'', qs:[], idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:'' };
+
+function showCleanNotice(msg) {
+  const el = document.getElementById('cleanNoticeMsg');
+  const modal = document.getElementById('cleanNoticeModal');
+  if (!el || !modal) return;
+  el.textContent = String(msg || '');
+  modal.classList.add('show');
+}
+function closeCleanNotice() {
+  const modal = document.getElementById('cleanNoticeModal');
+  if (modal) modal.classList.remove('show');
+}
 
 function getBgAudio_() {
   if (!bgAudio) {
@@ -764,7 +802,7 @@ function callBackend(action, payload, onSuccess, onError) {
       if (timer) clearTimeout(timer);
       if (res && res.ok) onSuccess(res.data);
       else if (onError) onError(res && res.error ? res.error : 'API Error');
-      else alert('Error: ' + (res && res.error ? res.error : 'API Error'));
+      else showCleanNotice('Error: ' + (res && res.error ? res.error : 'API Error'));
     })
     .catch(err => {
       if (timer) clearTimeout(timer);
@@ -942,14 +980,14 @@ function prefillFromParentsPortal() {
 async function startParentVideoUpload() {
   const fileEl = document.getElementById('puFile');
   const file = fileEl && fileEl.files && fileEl.files[0];
-  if (!file) return alert('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
+  if (!file) return showCleanNotice('ପ୍ରଥମେ Video file select କରନ୍ତୁ।');
 
   const school = document.getElementById('puSchool').value;
   const cls = document.getElementById('puClass').value;
   const student = document.getElementById('puStudent').value.trim();
   const sub = document.getElementById('puSubject').value.trim();
   const topic = document.getElementById('puTopic').value.trim();
-  if (!student) return alert('ପିଲାର ନାଁ ଲେଖନ୍ତୁ।');
+  if (!student) return showCleanNotice('ପିଲାର ନାଁ ଲେଖନ୍ତୁ।');
 
   const progWrap = document.getElementById('puProgressWrap');
   const progTxt = document.getElementById('puProgressTxt');
@@ -996,17 +1034,17 @@ async function startParentVideoUpload() {
     }, r => {
       btn.disabled = false;
       progTxt.textContent = 'Upload: 100% (Submitted)';
-      alert(r && r.duplicate ? 'ଏହି video ପୂର୍ବରୁ upload ହୋଇସାରିଛି!' : 'Video ସଫଳତାର ସହ upload ହୋଇଗଲା!');
+      showCleanNotice(r && r.duplicate ? 'ଏହି video ପୂର୍ବରୁ upload ହୋଇସାରିଛି!' : 'Video ସଫଳତାର ସହ upload ହୋଇଗଲା!');
       fileEl.value = '';
     }, err => {
       btn.disabled = false;
       progTxt.textContent = 'Upload blocked / error';
-      alert(String(err));
+      showCleanNotice(String(err));
     });
   } catch (err) {
     btn.disabled = false;
     progTxt.textContent = 'Upload stopped';
-    alert('Upload failed: ' + (err && err.message ? err.message : err));
+    showCleanNotice('Upload failed: ' + (err && err.message ? err.message : err));
   }
 }
 
@@ -1034,7 +1072,7 @@ function openWinnersMasterSettings() {
   const pwd = prompt('Master Password Enter କରନ୍ତୁ:');
   if (!pwd) return;
   callBackend('verifyPassword', { role: 'MASTER', password: pwd }, res => {
-    if (!res || !res.ok) return alert('ଭୁଲ୍ Master Password!');
+    if (!res || !res.ok) return showCleanNotice('ଭୁଲ୍ Master Password!');
     masterUnlocked = true;
     document.getElementById('pwSettingsPanel').classList.remove('hidden');
     document.getElementById('pwFromDate').value = deRangeCfg.fromDate || '';
@@ -1045,19 +1083,19 @@ function openWinnersMasterSettings() {
 function saveWinnersDateRange() {
   const fromDate = document.getElementById('pwFromDate').value;
   const toDate = document.getElementById('pwToDate').value;
-  if (!fromDate || !toDate) return alert('From Date ଓ To Date ଉଭୟ select କରନ୍ତୁ।');
+  if (!fromDate || !toDate) return showCleanNotice('From Date ଓ To Date ଉଭୟ select କରନ୍ତୁ।');
   callBackend('saveDailyExamSettings', { fromDate, toDate }, () => {
     deRangeCfg = { fromDate, toDate };
     rangeCfgLoaded = true;
     refreshDateRangeHeadings();
     document.getElementById('pwSettingsPanel').classList.add('hidden');
-    alert('Daily Exam Date Range Saved!');
+    showCleanNotice('Daily Exam Date Range Saved!');
   });
 }
 
 function loadDailyRangeResults(prefix) {
   if (!deRangeCfg.fromDate || !deRangeCfg.toDate) {
-    return alert('ପ୍ରଥମେ Winners -> Settings (Master Password) ରେ Date Range set କରନ୍ତୁ।');
+    return showCleanNotice('ପ୍ରଥମେ Winners -> Settings (Master Password) ରେ Date Range set କରନ୍ତୁ।');
   }
   const box = document.getElementById(prefix + 'RangeResultsBox');
   box.classList.remove('hidden');
@@ -1133,7 +1171,7 @@ function launchCompPlayerQuiz(idx) {
   const p = compState.players[idx];
   compState.activeIdx = idx;
   callBackend('getCompetitionQuestions', { school: p.school || 'SSVM', className: p.className || 'All', count: 10 }, qs => {
-    if (!qs || !qs.length) return alert('Competition ପାଇଁ Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
+    if (!qs || !qs.length) return showCleanNotice('Competition ପାଇଁ Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
     ar = { type: 'comp', school: p.school || 'SSVM', sourceSchool: p.school || 'SSVM', className: p.className || '', admission: p.admission || '', p1: p.name, p2: '', qs, idx: 0, score1: 0, score2: 0, turn: 1, sel: null, locked: false, timer: 25, timerEnabled: true, iv: null, swIv: null, elapsedSec: 0, examDate: formatDisplayDate() };
     enterArenaSetupMode(`${p.name} — Round ${compState.round} (10 Qs)`, false);
   });
@@ -1151,19 +1189,19 @@ function finishCompetitionPlayer() {
 
 function evaluateCompRound() {
   const active = compState.players.filter(p => p.status === 'done');
-  if (!active.length) return alert('ସମସ୍ତେ Absent ଥିଲେ — Winner declare ହୋଇପାରିଲା ନାହିଁ।');
+  if (!active.length) return showCleanNotice('ସମସ୍ତେ Absent ଥିଲେ — Winner declare ହୋଇପାରିଲା ନାହିଁ।');
   const maxScore = Math.max(...active.map(p => p.score));
   const winners = active.filter(p => p.score === maxScore);
 
   if (winners.length === 1) {
     declareFinalCompWinner(winners[0], `Round ${compState.round} Highest (${winners[0].score}/10)`);
   } else if (compState.round === 1) {
-    alert(`Round 1 ପରେ ${winners.length} ଜଣ ସମାନ ମାର୍କ (${maxScore}/10) ରଖିଛନ୍ତି! ଏବେ Round 2 (10 Qs) ଆରମ୍ଭ ହେଉଛି।`);
+    showCleanNotice(`Round 1 ପରେ ${winners.length} ଜଣ ସମାନ ମାର୍କ (${maxScore}/10) ରଖିଛନ୍ତି! ଏବେ Round 2 (10 Qs) ଆରମ୍ଭ ହେଉଛି।`);
     compState.round = 2;
     compState.players = winners.map(w => ({ ...w, status: 'pending', score: null }));
     renderCompParticipants();
   } else {
-    alert(`Round 2 ପରେ ବି ${winners.length} ଜଣ ସମାନ ମାର୍କ (${maxScore}/10) ରଖିଛନ୍ତି! ଏବେ Spinning Wheel ବୁଲି Winner select କରିବ।`);
+    showCleanNotice(`Round 2 ପରେ ବି ${winners.length} ଜଣ ସମାନ ମାର୍କ (${maxScore}/10) ରଖିଛନ୍ତି! ଏବେ Spinning Wheel ବୁଲି Winner select କରିବ।`);
     compState.players = winners;
     showTieBreakerWheel(winners);
   }
@@ -1226,7 +1264,7 @@ function spinTieBreakerWheel() {
 
 function declareFinalCompWinner(w, details) {
   callBackend('addCompetitionWinner', { name: w.name, className: w.className || '', prize: 'Daily Exam Winner', details }, () => {
-    alert(`🎉 Final Winner: ${w.name} (${details})`);
+    showCleanNotice(`🎉 Final Winner: ${w.name} (${details})`);
     loadWinners();
   });
 }
@@ -1252,7 +1290,7 @@ function loadLearnQs() {
 
 function printLearnA4() {
   const sel = [...document.querySelectorAll('.plChk:checked')].map(e => learnCache[+e.dataset.idx]).filter(Boolean);
-  if (!sel.length) return alert('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
+  if (!sel.length) return showCleanNotice('ପ୍ରଶ୍ନ select କରନ୍ତୁ।');
   const sch = document.getElementById('plSchool').selectedOptions[0].text, cls = document.getElementById('plClass').value;
   const rows = sel.map((q, i) => `<tr><td style="width:36px;">${i+1}.</td><td>${q.question}</td><td style="width:36%; font-weight:700;">${q.answerText}</td></tr>`).join('');
   const html = `<div class="learn-a4-sheet"><div class="learn-a4-head"><div class="learn-a4-title">${sch}</div><div style="font-size:12px;font-weight:700;margin-top:3px;">Class: ${cls} | Total Q&amp;A: ${sel.length}</div></div><table class="qa-table"><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -1358,7 +1396,7 @@ function openQuizSetup() {
   const timerSec = Math.max(5, parseInt(document.getElementById('pqTimerSec').value||String(DEFAULT_TIMER_SEC),10));
   applySchoolBg(s);
   callBackend('getVerifiedQuestions', { school:sourceSchool, className:c, subject:sub, topic:top }, list => {
-    if (!list || !list.length) return alert('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
+    if (!list || !list.length) return showCleanNotice('Verified ପ୍ରଶ୍ନ ମିଳିଲା ନାହିଁ।');
     const selectedQs = pickNonRepeatingQuestions(list, marks, orderMode);
     if (!selectedQs.length) return;
     const p1 = quizMode==='single' ? (document.getElementById('pqP1Name').value.trim()||'Student') : (document.getElementById('pqD1Name').value.trim()||'Player 1');
@@ -1373,12 +1411,12 @@ function openDailySetup() {
   const c = document.getElementById('pdClass').value;
   const n = document.getElementById('pdName').value.trim();
   const adm = document.getElementById('pdAdmission').value.trim();
-  if (!n) return alert('ପିଲାର ନାଁ ବାଛନ୍ତୁ କିମ୍ବା ଲେଖନ୍ତୁ।');
-  if (!adm) return alert('Admission Number ଲେଖନ୍ତୁ।');
+  if (!n) return showCleanNotice('ପିଲାର ନାଁ ବାଛନ୍ତୁ କିମ୍ବା ଲେଖନ୍ତୁ।');
+  if (!adm) return showCleanNotice('Admission Number ଲେଖନ୍ତୁ।');
   applySchoolBg(s);
   callBackend('startDailyExam', { school:s, className:c, studentName:n, admission:adm }, res => {
-    if (res.alreadySubmitted) return alert(`Today's exam is over and your mark is ${res.score}. ଆପଣ ଆସନ୍ତାକାଲି exam ଦେଇପାରିବେ।`);
-    if (!res.questions || !res.questions.length) return alert('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।');
+    if (res.alreadySubmitted) return showCleanNotice(`Today's exam is over and your mark is ${res.score}. ଆପଣ ଆସନ୍ତାକାଲି exam ଦେଇପାରିବେ।`);
+    if (!res.questions || !res.questions.length) return showCleanNotice('ଏହି Class ପାଇଁ Verified ପ୍ରଶ୍ନ ନାହିଁ।');
     ar = { type:'daily', school:s, sourceSchool:s, className:c, admission:adm, p1:n, p2:'', qs:res.questions, idx:0, score1:0, score2:0, turn:1, sel:null, locked:false, timer:DEFAULT_TIMER_SEC, timerEnabled:true, iv:null, swIv:null, elapsedSec:0, examDate:formatDisplayDate() };
     enterArenaSetupMode(`${n} (Adm: ${adm}) - Class ${c}`, true);
   });
@@ -1458,8 +1496,8 @@ function nextArenaQ() { if (ar.idx >= ar.qs.length - 1) { showResultSummaryCard(
 function resetDailyExam() { stopStopwatch(); ar.idx=0; ar.score1=0; ar.score2=0; ar.elapsedSec=0; for(let i=ar.qs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ar.qs[i],ar.qs[j]]=[ar.qs[j],ar.qs[i]]; } beginGameQuestions(); }
 function submitDailyExamToSheet() {
   callBackend('submitDailyExam', { school:ar.school, className:ar.className, studentName:ar.p1, admission:ar.admission, score:ar.score1, total:ar.qs.length, elapsedSec:ar.elapsedSec }, res => {
-    if (!res || !res.success) return alert((res && res.message) || 'Submit failed.');
-    alert(`Submitted!\nToday's Score: ${res.score}/${ar.qs.length}\nMonthly Total: ${res.monthlyTotal}\nSession Whole Total: ${res.wholeTotal}`);
+    if (!res || !res.success) return showCleanNotice((res && res.message) || 'Submit failed.');
+    showCleanNotice(`Submitted!\nToday's Score: ${res.score}/${ar.qs.length}\nMonthly Total: ${res.monthlyTotal}\nSession Whole Total: ${res.wholeTotal}`);
     closeArena();
   });
 }
